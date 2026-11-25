@@ -562,6 +562,15 @@ class TranslationManager {
         return String(value).replace(/"/g, '&quot;');
     }
 
+    escapeHtml(value) {
+        return String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     renderTextWithGlossary(text) {
         if (!text) {
             return '';
@@ -764,6 +773,11 @@ class TranslationManager {
 
         let text = String(value);
 
+        text = text.replace(/\bEpic Quest\s+<([^<>]+)>/gi, (match, title) => {
+            const safeTitle = this.escapeHtml(title.trim());
+            return `<span class="epic-quest-reference"><img src="/images/epic-quest-icon.png" alt="" aria-hidden="true"><span>Epic Quest &lt;${safeTitle}&gt;</span></span>`;
+        });
+
         // Hyperlinks first ({{url|text}})
         if (this.parseHyperlinks) {
             text = this.parseHyperlinks(text);
@@ -924,6 +938,14 @@ class TranslationManager {
             if (translation) {
                 const base = this.findBaseObjectForKey(key);
                 el.innerHTML = this.renderWithBase(translation, base);
+            }
+        });
+
+        context.querySelectorAll('[data-translate-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-translate-placeholder');
+            const translation = this.getTranslation(key);
+            if (translation) {
+                el.setAttribute('placeholder', translation);
             }
         });
 

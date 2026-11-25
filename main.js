@@ -1,6 +1,75 @@
 import { data } from '/EHD.js';
-import './scroll-color.js';
 import './table-briefing.js';
+
+const progressionRegionThemes = {
+    varnimyr: 'red',
+    pruinaum: 'yellow',
+    'pruinaum-outskirts': 'yellow',
+    abyss: 'purple',
+    serpentium: 'mint',
+    'doom-aporia': 'blue',
+    'nebulon-region': 'green',
+    'nebulon-raid': 'green'
+};
+
+document.querySelectorAll('.progression-phase > .progression-region-title').forEach((heading) => {
+    const region = document.createElement('section');
+    const theme = progressionRegionThemes[heading.id];
+    region.className = `progression-region${theme ? ` progression-region--${theme}` : ''}`;
+    region.setAttribute('aria-labelledby', heading.id);
+    heading.before(region);
+
+    let node = heading;
+    while (node && (
+        node === heading
+        || node.nodeType !== Node.ELEMENT_NODE
+        || !node.matches('h2, h3.progression-region-title')
+    )) {
+        const next = node.nextSibling;
+        region.appendChild(node);
+        node = next;
+    }
+});
+
+function updateCurrentProgressionStage() {
+    const headings = [...document.querySelectorAll('.progression-phase > h2')];
+    const groups = [...document.querySelectorAll('.progression-nav-group')];
+    if (!headings.length || headings.length !== groups.length) return;
+
+    const activationLine = 150;
+    let activeIndex = 0;
+    headings.forEach((heading, index) => {
+        if (heading.getBoundingClientRect().top <= activationLine) {
+            activeIndex = index;
+        }
+    });
+
+    groups.forEach((group, index) => {
+        const summary = group.querySelector(':scope > summary');
+        if (index === activeIndex) {
+            summary?.setAttribute('aria-current', 'location');
+        } else {
+            summary?.removeAttribute('aria-current');
+        }
+    });
+}
+
+let progressionStageUpdateQueued = false;
+function queueCurrentProgressionStageUpdate() {
+    if (progressionStageUpdateQueued) return;
+
+    progressionStageUpdateQueued = true;
+    window.requestAnimationFrame(() => {
+        progressionStageUpdateQueued = false;
+        updateCurrentProgressionStage();
+    });
+}
+
+if (document.querySelector('.progression-layout')) {
+    queueCurrentProgressionStageUpdate();
+    window.addEventListener('scroll', queueCurrentProgressionStageUpdate, { passive: true });
+    window.addEventListener('resize', queueCurrentProgressionStageUpdate);
+}
 
 window.addEventListener('resize', ajustarAltura);
 

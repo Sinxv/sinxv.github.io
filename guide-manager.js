@@ -1239,7 +1239,12 @@ function handleEscapeKey(event) {
             closeImageLightbox();
             return;
         }
-        closeGuide();
+        if (document.body.dataset.page === 'calculators' && closeInlineCalculator()) {
+            return;
+        }
+        if (document.getElementById(GUIDE_OVERLAY_ID)) {
+            closeGuide();
+        }
     }
 }
 
@@ -1512,44 +1517,31 @@ function setupControlPanelListeners(panel, modal) {
 function createGuideModal(entry) {
     const overlay = createElement('div', { id: GUIDE_OVERLAY_ID, class: 'guide-modal-overlay' }, []);
     const modal = createElement('div', { id: GUIDE_MODAL_ID, class: 'guide-modal' }, []);
-    const calculatorsPage = document.body.dataset.page === 'calculators';
-    if (calculatorsPage) {
-        modal.classList.add('calculator-modal');
-    }
 
     const closeButton = createElement('button', { 
         type: 'button', 
         class: 'guide-modal-close', 
-        'aria-label': calculatorsPage ? 'Close calculator' : 'Close guide'
+        'aria-label': 'Close guide'
     }, ['×']);
     closeButton.addEventListener('click', closeGuide);
     modal.appendChild(closeButton);
 
     const scrollContent = createElement('div', { class: 'guide-modal-scroll' }, []);
-    if (calculatorsPage) {
-        const titleText = getTranslation(entry.titleKey) || entry.id;
-        scrollContent.appendChild(createElement('h2', { class: 'calculator-modal-title' }, [titleText]));
+    const content = renderGuideContent(entry);
+    scrollContent.appendChild(content);
 
-        const calculatorHost = createElement('div', { class: 'guide-calculator-host' }, []);
-        scrollContent.appendChild(calculatorHost);
-        renderCalculatorWidget(entry, calculatorHost);
-    } else {
-        const content = renderGuideContent(entry);
-        scrollContent.appendChild(content);
+    if (entry.simulatorType === 'undertow-parry') {
+        const simHost = document.createElement('div');
+        simHost.className = 'guide-simulator-host';
+        content.appendChild(simHost);
+        renderParrySimulator(simHost, entry.simulatorOptions || {});
+    }
 
-        if (entry.simulatorType === 'undertow-parry') {
-            const simHost = document.createElement('div');
-            simHost.className = 'guide-simulator-host';
-            content.appendChild(simHost);
-            renderParrySimulator(simHost, entry.simulatorOptions || {});
-        }
-
-        if (entry.simulatorType === 'undertow-radio') {
-            const simHost = document.createElement('div');
-            simHost.className = 'guide-simulator-host';
-            content.appendChild(simHost);
-            renderRadioSimulator(simHost, entry.simulatorOptions || {});
-        }
+    if (entry.simulatorType === 'undertow-radio') {
+        const simHost = document.createElement('div');
+        simHost.className = 'guide-simulator-host';
+        content.appendChild(simHost);
+        renderRadioSimulator(simHost, entry.simulatorOptions || {});
     }
 
     modal.appendChild(scrollContent);
@@ -2025,6 +2017,11 @@ function updateMetaTag(property, content) {
 }
 
 function handlePopState(event) {
+    if (document.body.dataset.page === 'calculators') {
+        handleHashChange();
+        return;
+    }
+
     if (event.state && event.state.guideId) {
         openGuide(event.state.guideId);
     } else {
@@ -2035,6 +2032,16 @@ function handlePopState(event) {
 // Also handle hash changes (for when someone navigates via hash directly)
 function handleHashChange() {
     const hash = window.location.hash.replace('#', '');
+    if (document.body.dataset.page === 'calculators') {
+        const calculator = guideData.find(item => item.id === hash && item.calculatorType);
+        if (calculator) {
+            showInlineCalculator(calculator);
+        } else {
+            closeInlineCalculator(false);
+        }
+        return;
+    }
+
     if (hash) {
         const entry = guideData.find(item => item.id === hash);
         if (entry) {
@@ -2058,6 +2065,11 @@ function openGuide(guideId) {
     const entry = guideData.find(item => item.id === guideId);
     if (!entry) {
         console.warn(`Guide not found: ${guideId}`);
+        return;
+    }
+
+    if (document.body.dataset.page === 'calculators' && entry.calculatorType) {
+        showInlineCalculator(entry);
         return;
     }
 
@@ -2102,6 +2114,70 @@ function closeGuide() {
     window.history.pushState({}, '', window.location.pathname);
 }
 
+function showInlineCalculator(entry) {
+    const widgetSection = document.getElementById('calculator-widget-section');
+    const widgetHost = document.getElementById('calculator-widget-host');
+    const listContainer = document.getElementById('guide-list');
+    if (!widgetSection || !widgetHost || !listContainer) return;
+
+    closeInlineCalculator(false);
+    widgetSection.hidden = false;
+
+    listContainer.querySelectorAll('.guide-card-trigger').forEach(button => {
+        const isSelected = button.dataset.guideId === entry.id;
+        button.setAttribute('aria-expanded', String(isSelected));
+        button.closest('.guide-card')?.classList.toggle('is-selected', isSelected);
+    });
+
+    widgetHost.querySelectorAll('.calculator-widget-panel').forEach(panel => {
+        panel.hidden = panel.dataset.calculatorId !== entry.id;
+    });
+
+    let panel = Array.from(widgetHost.querySelectorAll('.calculator-widget-panel'))
+        .find(item => item.dataset.calculatorId === entry.id);
+    if (!panel) {
+        panel = createElement('div', {
+            class: 'calculator-widget-panel',
+            id: `calculator-widget-${entry.id}`,
+            dataset: { calculatorId: entry.id }
+        }, []);
+        widgetHost.appendChild(panel);
+        renderCalculatorWidget(entry, panel);
+    }
+
+    if (window.location.hash !== `#${entry.id}`) {
+        window.history.replaceState({ calculatorId: entry.id }, '', `${window.location.pathname}#${entry.id}`);
+    }
+
+    widgetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function closeInlineCalculator(clearHash = true) {
+    const widgetSection = document.getElementById('calculator-widget-section');
+    if (!widgetSection || widgetSection.hidden) return false;
+
+    widgetSection.hidden = true;
+    document.querySelectorAll('.guide-card-trigger[aria-expanded="true"]').forEach(button => {
+        button.setAttribute('aria-expanded', 'false');
+        button.closest('.guide-card')?.classList.remove('is-selected');
+    });
+
+    if (clearHash && window.location.hash) {
+        window.history.replaceState({}, '', window.location.pathname);
+    }
+    return true;
+}
+
+function toggleInlineCalculator(entry) {
+    const widgetSection = document.getElementById('calculator-widget-section');
+    const visiblePanel = widgetSection?.querySelector('.calculator-widget-panel:not([hidden])');
+    if (widgetSection && !widgetSection.hidden && visiblePanel?.dataset.calculatorId === entry.id) {
+        closeInlineCalculator();
+        return;
+    }
+    showInlineCalculator(entry);
+}
+
 
 function getCategoryLabel(category) {
     const label = getTranslation(`general.guide_sections.${category}`);
@@ -2109,39 +2185,50 @@ function getCategoryLabel(category) {
 }
 
 function renderGuideCard(entry) {
+    const isCalculator = Boolean(entry.calculatorType && document.body.dataset.page === 'calculators');
+    const titleText = getTranslation(entry.titleKey) || entry.id;
+    const searchText = [
+        titleText,
+        isCalculator ? 'calculator' : entry.category,
+        entry.belongsto,
+        getLocalizedValue(entry.summary),
+        entry.searchTerms
+    ].filter(Boolean).join(' ').toLowerCase();
     const card = createElement('article', {
         class: 'guide-card',
-        dataset: { guideId: entry.id }
+        dataset: { searchText }
     }, []);
-    
-    // Add raid color as a data attribute for CSS
-    if (entry.belongsto) {
-        const colorClass = getRaidColorClass(entry);
-        card.dataset.raidColor = colorClass;
-    }
 
-    const titleText = getTranslation(entry.titleKey) || entry.id;
-    
-    const iconWrapper = createElement('div', { class: 'guide-card-icon' }, []);
+    const trigger = createElement('button', {
+        type: 'button',
+        class: 'guide-card-trigger',
+        dataset: { guideId: entry.id },
+        'aria-expanded': 'false',
+        'aria-controls': isCalculator ? 'calculator-widget-section' : null
+    }, []);
+    const iconWrapper = createElement('span', { class: 'guide-card-icon' }, []);
     
     if (entry.icon) {
+        trigger.classList.add('has-icon');
         const iconSrc = getLocalizedValue(entry.icon);
         const img = createElement('img', {
             src: iconSrc,
-            alt: titleText,
+            alt: '',
             loading: 'lazy'
         }, []);
         iconWrapper.appendChild(img);
+    } else {
+        iconWrapper.hidden = true;
     }
     
-    const content = createElement('div', { class: 'guide-card-content' }, [
+    trigger.append(
         iconWrapper,
-        createElement('div', { class: 'guide-card-text' }, [
-            createElement('div', { class: 'guide-card-title' }, [titleText])
+        createElement('span', { class: 'guide-card-title' }, [titleText]),
+        createElement('span', { class: 'guide-card-arrow', 'aria-hidden': 'true' }, [
+            isCalculator ? '+' : '→'
         ])
-    ]);
-
-    card.appendChild(content);
+    );
+    card.appendChild(trigger);
     return card;
 }
 
@@ -2154,55 +2241,96 @@ function buildGuideIndex() {
     listContainer.innerHTML = '';
     if (listContainer.dataset.indexMode === 'calculators') {
         const section = createElement('section', { class: 'guide-section' }, []);
-        section.appendChild(createElement('h2', { class: 'guide-section-title' }, ['Calculators']));
         const grid = createElement('div', { class: 'guide-section-grid' }, []);
         guideData
             .filter(entry => entry.calculatorType)
             .forEach(entry => grid.appendChild(renderGuideCard(entry)));
         section.appendChild(grid);
         listContainer.appendChild(section);
-        return;
+    } else {
+        const grouped = {};
+
+        guideData.forEach(entry => {
+            const category = entry.category || 'misc';
+            if (!grouped[category]) grouped[category] = [];
+            grouped[category].push(entry);
+        });
+
+        CATEGORY_ORDER.forEach(category => {
+            const entries = grouped[category];
+            if (!entries || !entries.length) return;
+
+            const section = createElement('section', { class: 'guide-section' }, [
+                createElement('h2', { class: 'guide-section-title' }, [getCategoryLabel(category)])
+            ]);
+
+            if (category === 'raid') {
+                const byRaid = {};
+                entries.forEach(entry => {
+                    const owner = entry.belongsto || 'Other';
+                    if (!byRaid[owner]) byRaid[owner] = [];
+                    byRaid[owner].push(entry);
+                });
+
+                RAID_ORDER.concat(Object.keys(byRaid).filter(owner => !RAID_ORDER.includes(owner)))
+                    .forEach(owner => {
+                        const raidEntries = byRaid[owner];
+                        if (!raidEntries?.length) return;
+
+                        const raidSection = createElement('section', { class: 'guide-raid-group' }, [
+                            createElement('h3', { class: 'raid-owner-title' }, [owner])
+                        ]);
+                        const grid = createElement('div', { class: 'guide-section-grid' }, []);
+                        raidEntries.forEach(entry => grid.appendChild(renderGuideCard(entry)));
+                        raidSection.appendChild(grid);
+                        section.appendChild(raidSection);
+                    });
+            } else {
+                const grid = createElement('div', { class: 'guide-section-grid' }, []);
+                entries.forEach(entry => grid.appendChild(renderGuideCard(entry)));
+                section.appendChild(grid);
+            }
+
+            listContainer.appendChild(section);
+        });
     }
 
-    const grouped = {};
+    initializeResourceSearch(listContainer);
+}
 
-    // Group entries by category
-    guideData.forEach(entry => {
-        const category = entry.category || 'misc';
-        if (!grouped[category]) grouped[category] = [];
-        grouped[category].push(entry);
-    });
+function initializeResourceSearch(listContainer) {
+    const input = document.getElementById('guide-search');
+    const status = document.getElementById('guide-search-status');
+    if (!input) return;
 
-    CATEGORY_ORDER.forEach(category => {
-        const entries = grouped[category];
-        if (!entries || !entries.length) return;
+    input.placeholder = getTranslation('general.resource_search.placeholder');
 
-        const section = createElement('section', { class: 'guide-section' }, []);
-        section.appendChild(createElement('h2', { class: 'guide-section-title' }, [getCategoryLabel(category)]));
+    const updateResults = () => {
+        const query = input.value.trim().toLowerCase();
+        let visibleCount = 0;
 
-        if (category === 'raid') {
-            // further group raids by 'belongsto'
-            const byRaid = {};
-            entries.forEach(e => {
-                const owner = e.belongsto || 'Other';
-                if (!byRaid[owner]) byRaid[owner] = [];
-                byRaid[owner].push(e);
-            });
+        listContainer.querySelectorAll('.guide-card').forEach(card => {
+            const matches = !query || card.dataset.searchText.includes(query);
+            card.hidden = !matches;
+            if (matches) visibleCount++;
+        });
 
-            Object.keys(byRaid).forEach(owner => {
-                section.appendChild(createElement('div', { class: 'raid-owner-title' }, [owner]));
-                const grid = createElement('div', { class: 'guide-section-grid' }, []);
-                byRaid[owner].forEach(entry => grid.appendChild(renderGuideCard(entry)));
-                section.appendChild(grid);
-            });
-        } else {
-            const grid = createElement('div', { class: 'guide-section-grid' }, []);
-            entries.forEach(entry => grid.appendChild(renderGuideCard(entry)));
-            section.appendChild(grid);
+        listContainer.querySelectorAll('.guide-raid-group').forEach(group => {
+            group.hidden = !group.querySelector('.guide-card:not([hidden])');
+        });
+        listContainer.querySelectorAll('.guide-section').forEach(section => {
+            section.hidden = !section.querySelector('.guide-card:not([hidden])');
+        });
+
+        if (status) {
+            status.textContent = visibleCount === 0
+                ? getTranslation('general.resource_search.no_results')
+                : `${getTranslation('general.resource_search.result_count')} ${visibleCount}`;
         }
+    };
 
-        listContainer.appendChild(section);
-    });
+    input.addEventListener('input', updateResults);
+    updateResults();
 }
 
 function handleGuideLinkClick(event) {
@@ -2215,7 +2343,12 @@ function handleGuideLinkClick(event) {
     event.stopImmediatePropagation();
     const guideId = button.dataset.guideId;
     if (guideId) {
-        openGuide(guideId);
+        const entry = guideData.find(item => item.id === guideId);
+        if (document.body.dataset.page === 'calculators' && entry?.calculatorType) {
+            toggleInlineCalculator(entry);
+        } else {
+            openGuide(guideId);
+        }
     }
 }
 
@@ -2304,7 +2437,11 @@ window.closeImageLightbox = closeImageLightbox;
 
 function initializeGuideManager() {
     buildGuideIndex();
+    initializeProgressionNavigation();
 
+    document.getElementById('calculator-close')?.addEventListener('click', () => {
+        closeInlineCalculator();
+    });
     document.body.addEventListener('click', handleGuideLinkClick);
     document.addEventListener('keydown', handleEscapeKey);
     window.addEventListener('popstate', handlePopState);
@@ -2314,6 +2451,24 @@ function initializeGuideManager() {
     setupMechReferenceHandler();
     
     checkUrlForGuide();
+}
+
+function initializeProgressionNavigation() {
+    const groups = document.querySelectorAll('.progression-nav-group');
+    const supportsHover = window.matchMedia('(hover: hover)').matches;
+
+    groups.forEach((group) => {
+        if (supportsHover) {
+            group.addEventListener('mouseenter', () => {
+                group.open = true;
+            });
+            group.addEventListener('mouseleave', () => {
+                if (!group.contains(document.activeElement)) {
+                    group.open = false;
+                }
+            });
+        }
+    });
 }
 
 function setupMechReferenceHandler() {

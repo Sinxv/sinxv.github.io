@@ -16,6 +16,7 @@ export const guideData = [
     {
         id: 'crit-calculator',
         titleKey: 'system.crit.title',
+        summary: { en: 'Estimate the Critical or Maximize sockets needed after buffs and debuffs.' },
         calculatorType: 'crit',
         category: 'system',
     },
@@ -53,7 +54,8 @@ export const guideData = [
         category: 'system',
         titleKey: 'stage2.sections.el_resonance.title',
         sectionKeys: ['stage2.sections.el_resonance'],
-        calculatorType: 'erp'
+        calculatorType: 'erp',
+        summary: { en: 'Estimate the time needed to reach an El Resonance level.' }
     },
     {
         id: 'reforge',
@@ -61,7 +63,8 @@ export const guideData = [
         category: 'system',
         titleKey: 'stage4.sections.reforge.title',
         sectionKeys: ['stage4.sections.reforge'],
-        calculatorType: 'reforge'
+        calculatorType: 'reforge',
+        summary: { en: 'Estimate materials and costs for your reforge target.' }
     },
     {
         id: 'harconium',
@@ -77,7 +80,8 @@ export const guideData = [
         category: 'system',
         availableLanguages: ['en'],
         sectionKeys: ['system.stat_change.sections'],
-        calculatorType: 'stat-change'
+        calculatorType: 'stat-change',
+        summary: { en: 'Compare how equipment stat lines contribute to your score.' }
     },
     {
         id: 'cartridge',

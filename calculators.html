@@ -1,35 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <title>Hedgyhelper - Calculators</title>
+        <link rel="icon" type="image/png" href="/images/hedgy.png">
         <link rel="stylesheet" href="main.css">
         <link rel="stylesheet" href="homenav.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100;1,100&display=swap" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Raleway:ital@0;1&display=swap" rel="stylesheet">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     </head>
     <body data-page="calculators">
         <div class="container">
             <div class="info" id="gi">
-                <div class="guideindex">
-                    <div class="guideholder">
-                        <div class="guidetext">
-                            <div class="guide-intro">
-                                <h1>Calculators</h1>
-                                <p>Choose a calculator to open it directly.</p>
-                            </div>
-                            <div id="guide-list" class="guide-list" data-index-mode="calculators"></div>
+                <main class="guideindex guideholder resource-index">
+                    <header class="guide-intro resource-index-header">
+                        <h1>Calculators</h1>
+                        <p data-translate="general.calculator_page_description">Plan your character’s stats, equipment upgrades, and El Resonance with these calculators.</p>
+                        <div class="resource-search-wrap">
+                            <svg class="resource-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                                <path d="m16 16 5 5"></path>
+                            </svg>
+                            <label class="visually-hidden" id="guide-search-label" for="guide-search" data-translate="general.resource_search.calculators">Search calculators</label>
+                            <input class="resource-search" id="guide-search" type="search" aria-labelledby="guide-search-label" autocomplete="off" data-translate-placeholder="general.resource_search.placeholder" placeholder="Search calculators">
                         </div>
-                    </div>
-                </div>
+                        <p class="resource-search-status visually-hidden" id="guide-search-status" role="status" aria-live="polite"></p>
+                    </header>
+                    <div id="guide-list" class="guide-list" data-index-mode="calculators"></div>
+                    <section class="calculator-widget-section" id="calculator-widget-section" aria-label="Selected calculator" hidden>
+                        <button class="calculator-widget-close" id="calculator-close" type="button">Close calculator</button>
+                        <div id="calculator-widget-host"></div>
+                    </section>
+                </main>
             </div>
         </div>
         <script src="/nav.js"></script>
         <script type="module" src="/main.js"></script>
         <script type="module" src="/data.js"></script>
         <script type="module" src="/translations.js"></script>
+        <script type="module" src="/guide-data.js"></script>
         <script type="module" src="/guide-manager.js"></script>
     </body>
 </html>

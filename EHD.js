@@ -23,7 +23,60 @@ export const data = {
                 }
             },
             progression_subhref: {
-
+                choose_path: { en: "Choosing a Path" },
+                elrianode: { en: "Elrianode" },
+                class_henir: { en: "Class Advancement & Henir" },
+                varnimyr: { en: "Varnimyr" },
+                rigomor: { en: "Rigomor & Master Road" },
+                pruinaum: { en: "Pruinaum" },
+                pruinaum_outskirts: { en: "Pruinaum Outskirts" },
+                tirnog: { en: "Tirnog" },
+                abyss: { en: "Abyss" },
+                monaterra: { en: "Monaterra" },
+                serpentium: { en: "Serpentium" },
+                atmaram: { en: "Atma'ram" },
+                mirror_del: { en: "Mirror Del" },
+                doom_aporia: { en: "Doom Aporia" },
+                nebulon: { en: "Nebulon" },
+                high_entropy: { en: "High Entropy" },
+                nebulon_raid: { en: "Nebulon Raid" }
+            },
+            resource_search: {
+                guides: {
+                    en: "Search guides",
+                    es: "Buscar guías",
+                    kr: "가이드 검색",
+                    jp: "ガイドを検索",
+                    br: "Buscar guias"
+                },
+                calculators: {
+                    en: "Search calculators",
+                    es: "Buscar calculadoras",
+                    kr: "계산기 검색",
+                    jp: "計算機を検索",
+                    br: "Buscar calculadoras"
+                },
+                placeholder: {
+                    en: "Search by name, system, or raid",
+                    es: "Buscar por nombre, sistema o raid",
+                    kr: "이름, 시스템 또는 레이드로 검색",
+                    jp: "名前、システム、レイドで検索",
+                    br: "Buscar por nome, sistema ou raid"
+                },
+                no_results: {
+                    en: "No matching resources.",
+                    es: "No se encontraron recursos.",
+                    kr: "일치하는 항목이 없습니다.",
+                    jp: "一致する項目がありません。",
+                    br: "Nenhum recurso correspondente."
+                },
+                result_count: {
+                    en: "Matching resources:",
+                    es: "Recursos encontrados:",
+                    kr: "검색된 항목:",
+                    jp: "一致する項目:",
+                    br: "Recursos encontrados:"
+                }
             },
             guide_sections: {
                 system: {
@@ -93,11 +146,18 @@ export const data = {
                 br: "Abrir guia completo"
             },
             guide_page_description: {
-                en: "Click a guide card below to open the full raid or system guide.",
-                es: "Haz clic en una tarjeta de guía a continuación para abrir la guía completa de la incursión o sistema.",
-                kr: "아래 가이드 카드를 클릭하여 전체 레이드 또는 시스템 가이드를 엽니다.",
-                jp: "以下のガイドカードをクリックして、レイドまたはシステムの完全なガイドを開きます。",
-                br: "Clique em um cartão de guia abaixo para abrir o guia completo de raid ou sistema."
+                en: "Browse guides to Elsword systems, raid mechanics, and character progression.",
+                es: "Explora guías sobre los sistemas de Elsword, las mecánicas de incursión y la progresión del personaje.",
+                kr: "엘소드 시스템, 레이드 패턴 및 캐릭터 성장 가이드를 확인하세요.",
+                jp: "エルソードのシステム、レイドギミック、キャラクター育成ガイドを閲覧できます。",
+                br: "Consulte guias sobre os sistemas de Elsword, mecânicas de raid e progressão de personagens."
+            },
+            calculator_page_description: {
+                en: "Plan your character’s stats, equipment upgrades, and El Resonance with these calculators.",
+                es: "Planifica las estadísticas de tu personaje, las mejoras de equipo y la Resonancia El con estas calculadoras.",
+                kr: "계산기를 사용해 캐릭터 능력치, 장비 강화 및 엘 공명을 계획하세요.",
+                jp: "キャラクターのステータス、装備強化、エル共鳴の計画に役立つ計算ツールです。",
+                br: "Planeje os atributos do personagem, melhorias de equipamento e Ressonância El com estas calculadoras."
             },
             guidedisclaimer: {
                 title: {
@@ -558,7 +618,7 @@ export const data = {
                     },
                     content: { 
                         en: [
-                            "[img:img.primary.0]","Once you finish deciding which character to create and complete the tutorial, you'll notice a couple of buttons. For now, only focus on the 'Dungeon' button. This will open a list of dungeons divided by region, you can only see the next region once you complete a quest that unlocks it, or after completing the last dungeon of the previous region, and entering the level range required to play in the next region. Click 'Start Dungeon' button to enter the dungeon your Main Quest asks you to do.",
+                            "[img:img.primary.0]","Once you finish deciding which character to create and complete the tutorial, you'll notice a couple of buttons. For now, only focus on the 'Dungeon' button. This will open a list of dungeons divided by region, you can only see the next region once you complete a quest that unlocks it, or after completing the last dungeon of the previous region, and entering the level range required to play in the next region. Click the 'Start Dungeon' button to enter the dungeon your Main Quest asks you to do.",
                             "After completing the first dungeon 'Tree of El' (Dungeon is different for Lithia, Noah and Laby) you will receive[pic:img.ico.0]'Growing Adventurer's Equipment Cube'.",
                             "This cube gives you a Top Piece, Bottom Piece, Gloves, Shoes and Weapon. This is the equipment you will use for the entirety of the leveling up (Lv. 1 to 99) section, This section will only revolve around following your Main Quest, so just do all the dungeons your main quest ask you to do until you're level 99.",
                             "During the Leveling section, and in the 2nd region of the game (while you follow your main quest), you will get a pet called [pic:img.ico.1] 'Phoru', this pet auto collects all drops, which is essential in order to get some headstart money. (Should be around 25M ED by the time you reach level 99)"

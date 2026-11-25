@@ -1,46 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <title data-translate="title">Hedgyhelper</title>
+        <title>Hedgyhelper - Game Progression</title>
+        <link rel="icon" type="image/png" href="/images/hedgy.png">
         <link rel="stylesheet" href="../homenav.css">
         <link rel="stylesheet" href="../main.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100;1,100&display=swap" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Raleway:ital@0;1&display=swap" rel="stylesheet">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <meta charset="UTF-8">
     </head>
     <body>
-        <style>
-            .anchor-return-button {
-                display: none;
-            }
-        </style>
         <div class="container">
-            <div class="info" id="g">
-                <div class="banner" id="s3"></div>
-                <div class="guidetitle" id="s1">
-                    <span data-translate="general.gp_title"></span>
-                </div><br>
+            <main class="info" id="g">
+                <div class="banner" id="s1" aria-hidden="true"></div>
+                <header class="guidetitle">
+                    <h1 data-translate="general.gp_title"></h1>
+                </header>
                 <hr class="q2q4divider">
-                <div class="trueguide">
-                    <div class="guider">
-                        <p data-translate="stage1.contents">List of Content</p>
+                <div class="trueguide progression-layout">
+                    <nav class="guider progression-toc" aria-label="Progression contents">
+                        <h2 data-translate="stage1.contents">List of Content</h2>
                         <ul>
-                            <li><a href="#lev" data-translate="general.progression_href.leveling"></a></li>
-                            <li><a href="#earl" data-translate="general.progression_href.earlygame"></a></li>
-                            <li><a href="#mid" data-translate="general.progression_href.midgame"></a></li>
-                            <li><a href="#late" data-translate="general.progression_href.lategame"></a></li>
-                            <li><a href="#end" data-translate="general.progression_href.endgame"></a></li>
+                            <li>
+                                <details class="progression-nav-group">
+                                    <summary data-translate="general.progression_href.leveling"></summary>
+                                    <ul class="progression-subnav">
+                                        <li><a href="#choose-path" data-translate="general.progression_subhref.choose_path"></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li>
+                                <details class="progression-nav-group">
+                                    <summary data-translate="general.progression_href.earlygame"></summary>
+                                    <ul class="progression-subnav">
+                                        <li><a href="#elrianode" data-translate="general.progression_subhref.elrianode"></a></li>
+                                        <li><a href="#class-henir" data-translate="general.progression_subhref.class_henir"></a></li>
+                                        <li><a href="#varnimyr" data-translate="general.progression_subhref.varnimyr"></a></li>
+                                        <li><a href="#rigomor" data-translate="general.progression_subhref.rigomor"></a></li>
+                                        <li><a href="#pruinaum" data-translate="general.progression_subhref.pruinaum"></a></li>
+                                        <li><a href="#pruinaum-outskirts" data-translate="general.progression_subhref.pruinaum_outskirts"></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li>
+                                <details class="progression-nav-group">
+                                    <summary data-translate="general.progression_href.midgame"></summary>
+                                    <ul class="progression-subnav">
+                                        <li><a href="#tirnog" data-translate="general.progression_subhref.tirnog"></a></li>
+                                        <li><a href="#abyss" data-translate="general.progression_subhref.abyss"></a></li>
+                                        <li><a href="#monaterra" data-translate="general.progression_subhref.monaterra"></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li>
+                                <details class="progression-nav-group">
+                                    <summary data-translate="general.progression_href.lategame"></summary>
+                                    <ul class="progression-subnav">
+                                        <li><a href="#serpentium" data-translate="general.progression_subhref.serpentium"></a></li>
+                                        <li><a href="#atmaram" data-translate="general.progression_subhref.atmaram"></a></li>
+                                        <li><a href="#mirror-del" data-translate="general.progression_subhref.mirror_del"></a></li>
+                                        <li><a href="#doom-aporia" data-translate="general.progression_subhref.doom_aporia"></a></li>
+                                        <li><a href="#nebulon-region" data-translate="general.progression_subhref.nebulon"></a></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li>
+                                <details class="progression-nav-group">
+                                    <summary data-translate="general.progression_href.endgame"></summary>
+                                    <ul class="progression-subnav">
+                                        <li><a href="#high-entropy" data-translate="general.progression_subhref.high_entropy"></a></li>
+                                        <li><a href="#nebulon-raid" data-translate="general.progression_subhref.nebulon_raid"></a></li>
+                                    </ul>
+                                </details>
+                            </li>
                         </ul>
-                    </div>
-                    <div class="tginfo">
+                    </nav>
+                    <article class="tginfo progression-content">
+                        <section class="progression-phase" aria-labelledby="lev">
                         <h2 id="lev" data-translate="stage1.sections.first_dungeon.title"></h2>
                         <div class="guidetext" data-multiline="stage1.sections.first_dungeon.content"></div>
+                        <h3 id="choose-path" class="progression-region-title" data-translate="general.progression_subhref.choose_path"></h3>
                         <div class="guidetext" data-multiline="stage1.sections.choose_path.content"></div>
+                        </section>
                         
+                        <section class="progression-phase" aria-labelledby="earl">
                         <h2 id="earl" data-translate="stage2.sections.elrianode_armor.title"></h2>
+                        <h3 id="elrianode" class="progression-region-title" data-translate="general.progression_subhref.elrianode"></h3>
                         <div class="guidetext" data-multiline="stage2.sections.elrianode_armor.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
@@ -53,16 +101,22 @@
                                 </div>
                             </div>
                         </div>
+                        <h3 id="class-henir" class="progression-region-title" data-translate="general.progression_subhref.class_henir"></h3>
                         <div class="guidetext" data-multiline="stage2.sections.third_class.content"></div>
                         
                         <div class="guidetext" data-multiline="stage2.sections.henir.content"></div>
+                        <div class="progression-table-wrap" role="region" aria-label="Force skill tiers" tabindex="0">
                         <table id="gridtable">
+                            <caption class="visually-hidden">Force skill effects by rarity</caption>
+                            <thead>
                             <tr>
                                 <th data-translate="stage2.tables.forces.headers.h1"></th>
                                 <th data-translate="stage2.tables.forces.headers.h2">Rare</th>
                                 <th data-translate="stage2.tables.forces.headers.h3">Elite</th>
                                 <th data-translate="stage2.tables.forces.headers.h4">Unique</th>
                             </tr>
+                            </thead>
+                            <tbody>
                             <tr>
                                 <td><img src="/images/items/HHI.png"><span data-translate="stage2.tables.forces.forcename.hh">Head Hunter</span></td>
                                 <td><span data-translate="stage2.tables.forces.tiers.t1effects.hh"></span></td>
@@ -81,9 +135,12 @@
                                 <td><span data-translate="stage2.tables.forces.tiers.t2effects.ia"></span></td>
                                 <td><span data-translate="stage2.tables.forces.tiers.t3effects.ia"></span></td>
                             </tr>
+                            </tbody>
                         </table>
+                        </div>
 
-                        <div class="guidetext" data-multiline="stage3.sections.varnimyr.content"></div>
+                        <h3 id="varnimyr" class="progression-region-title" data-translate="general.progression_subhref.varnimyr"></h3>
+                        <div class="guidetext progression-inline-title" data-multiline="stage3.sections.varnimyr.content"></div>
                         <div class="guidetext" data-multiline="stage3.sections.foj.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
@@ -100,9 +157,9 @@
                             </div>
                         </div>
                         
-                        <div class="guidetext" data-multiline="stage3.sections.rigomor.intro"></div>
-                        <div class="guidetext" data-multiline="stage3.sections.master_road.intro"></div>
-                        <div class="guidetext" data-multiline="stage3.sections.master_road.content"></div>
+                        <h3 id="rigomor" class="progression-region-title" data-translate="general.progression_subhref.rigomor"></h3>
+                        <div class="guidetext progression-inline-title" data-multiline="stage3.sections.rigomor.intro"></div>
+                        <div class="guidetext progression-inline-title" data-multiline="stage3.sections.master_road.intro"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
@@ -115,9 +172,11 @@
                             </div>
                         </div>
 
-                        <div class="guidetext" data-multiline="stage4.sections.pruinaum.content"></div>
+                        <h3 id="pruinaum" class="progression-region-title" data-translate="general.progression_subhref.pruinaum"></h3>
+                        <div class="guidetext progression-inline-title" data-multiline="stage4.sections.pruinaum.content"></div>
                         <div class="guidetext" data-multiline="stage4.sections.vos.content"></div>
-                        <div class="guidetext" data-multiline="stage4.sections.pruiout.content"></div>
+                        <h3 id="pruinaum-outskirts" class="progression-region-title" data-translate="general.progression_subhref.pruinaum_outskirts"></h3>
+                        <div class="guidetext progression-inline-title" data-multiline="stage4.sections.pruiout.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
@@ -133,7 +192,10 @@
                             </div>
                         </div>
 
+                        </section>
+                        <section class="progression-phase" aria-labelledby="mid">
                         <h2 id="mid" data-translate="stage4.sections.tirnog.title"></h2>
+                        <h3 id="tirnog" class="progression-region-title" data-translate="general.progression_subhref.tirnog"></h3>
                         <div class="guidetext" data-multiline="stage4.sections.tirnog.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
@@ -147,6 +209,7 @@
                                 </div>
                             </div>
                         </div>
+                        <h3 id="abyss" class="progression-region-title" data-translate="general.progression_subhref.abyss"></h3>
                         <div class="guidetext" data-multiline="stage5.sections.abyss_intro.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
@@ -164,7 +227,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="guidetext" data-multiline="stage5.sections.monaterra.content"></div>
+                        <h3 id="monaterra" class="progression-region-title" data-translate="general.progression_subhref.monaterra"></h3>
+                        <div class="guidetext progression-inline-title" data-multiline="stage5.sections.monaterra.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
@@ -176,8 +240,11 @@
                                 </div>
                             </div>
                         </div>
+                        </section>
+                        <section class="progression-phase" aria-labelledby="late">
                         <h2 id="late" data-translate="stage6.sections.serpentium.title"></h2>
-                        <div class="guidetext" data-multiline="stage6.sections.serpentium.content"></div>
+                        <h3 id="serpentium" class="progression-region-title" data-translate="general.progression_subhref.serpentium"></h3>
+                        <div class="guidetext progression-inline-title" data-multiline="stage6.sections.serpentium.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
@@ -192,8 +259,10 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="guidetext" data-multiline="stage6.sections.atmaram.content"></div>
-                        <div class="guidetext" data-multiline="stage6.sections.md.content"></div>
+                        <h3 id="atmaram" class="progression-region-title" data-translate="general.progression_subhref.atmaram"></h3>
+                        <div class="guidetext progression-inline-title" data-multiline="stage6.sections.atmaram.content"></div>
+                        <h3 id="mirror-del" class="progression-region-title" data-translate="general.progression_subhref.mirror_del"></h3>
+                        <div class="guidetext progression-inline-title" data-multiline="stage6.sections.md.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
@@ -205,7 +274,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="guidetext" data-multiline="stage6.sections.apo.content"></div>
+                        <h3 id="doom-aporia" class="progression-region-title" data-translate="general.progression_subhref.doom_aporia"></h3>
+                        <div class="guidetext progression-inline-title" data-multiline="stage6.sections.apo.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
@@ -223,10 +293,15 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="guidetext" data-multiline="stage6.sections.neb.content"></div>
+                        <h3 id="nebulon-region" class="progression-region-title" data-translate="general.progression_subhref.nebulon"></h3>
+                        <div class="guidetext progression-inline-title" data-multiline="stage6.sections.neb.content"></div>
+                        </section>
+                        <section class="progression-phase" aria-labelledby="end">
                         <h2 id="end" data-translate="stage8.sections.he.title"></h2>
-                        <div class="guidetext" data-multiline="stage8.sections.he.content"></div>
-                        <div class="guidetext" data-multiline="stage8.sections.neb.content"></div>
+                        <h3 id="high-entropy" class="progression-region-title" data-translate="general.progression_subhref.high_entropy"></h3>
+                        <div class="guidetext progression-inline-title" data-multiline="stage8.sections.he.content"></div>
+                        <h3 id="nebulon-raid" class="progression-region-title" data-translate="general.progression_subhref.nebulon_raid"></h3>
+                        <div class="guidetext progression-inline-title" data-multiline="stage8.sections.neb.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
@@ -244,8 +319,9 @@
                                 </div>
                             </div>
                         </div>
+                        </section>
+                    </article>
                 </div>
-            </div>
             <footer class="lower">
                 <div class="info">
                     <span data-translate="general.footer">If you have any information that you can contribute into, and would like to update, contact </span>
@@ -253,6 +329,7 @@
                     <span data-translate="general.footer_discord"> on discord</span>
                 </div>
             </footer>
+            </main>
         </div>
         <script src="../nav.js"></script>
         <script type="module" src="../main.js"></script>
