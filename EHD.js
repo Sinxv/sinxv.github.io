@@ -581,34 +581,51 @@ export const data = {
                 br: "Ver calculadoras"
             },
             update_title: {
-                en: "Latest Update",
-                es: "Última Actualización",
-                kr: "최신 업데이트",
-                jp: "最新更新",
-                br: "Última Atualização"
+                en: "Hedgyhelper v2.0.1",
+                es: "Hedgyhelper v2.0.1",
+                kr: "Hedgyhelper v2.0.1",
+                jp: "Hedgyhelper v2.0.1",
+                br: "Hedgyhelper v2.0.1"
             },
             update_date: {
-                en: "October 2026",
-                es: "Octubre de 2026",
-                kr: "2026년 10월",
-                jp: "2026年10月",
-                br: "Outubro de 2026"
+                en: "December 1, 2026",
+                es: "1 de diciembre de 2026",
+                kr: "2026년 12월 1일",
+                jp: "2026年12月1日",
+                br: "1 de dezembro de 2026"
+            },
+            update_changelog: {
+                en: "Changelog",
+                es: "Cambios",
+                kr: "변경 사항",
+                jp: "変更履歴",
+                br: "Alterações"
             },
             update_content: {
                 en: [
-                    "The calculator section was added, bringing character-planning tools together in one place."
+                    "Improved light mode readability across navigation, progression, and quest labels.",
+                    "Fixed calculator modal focus styling, search text, and loading indicator colors.",
+                    "Kept the footer at the bottom on pages with little content."
                 ],
                 es: [
-                    "Todas las guías terminadas, comencé a hacer calculadoras útiles, así que agregué la pestaña Calculadora.",
+                    "Se mejoró la legibilidad del modo claro en la navegación, la progresión y las misiones.",
+                    "Se corrigieron el estilo de enfoque de las calculadoras, el texto de búsqueda y los colores de carga.",
+                    "El pie de página ahora queda abajo cuando hay poco contenido.",
                 ],
                 kr: [
-                    "",
+                    "내비게이션, 진행 가이드 및 퀘스트 표시의 라이트 모드 가독성을 개선했습니다.",
+                    "계산기 모달의 포커스 스타일, 검색 문구 및 로딩 표시 색상을 수정했습니다.",
+                    "내용이 적은 페이지에서도 푸터가 하단에 표시됩니다.",
                 ],
                 jp: [
-                    "",
+                    "ナビゲーション、進行ガイド、クエスト表示のライトモードでの読みやすさを改善しました。",
+                    "計算機モーダルのフォーカス表示、検索文言、読み込み表示の色を修正しました。",
+                    "コンテンツが少ないページでもフッターが下部に表示されます。",
                 ],
                 br: [
-                    "",
+                    "Melhoramos a legibilidade do modo claro na navegação, progressão e indicadores de missão.",
+                    "Corrigimos o foco do modal da calculadora, o texto de busca e as cores de carregamento.",
+                    "O rodapé permanece no final da página quando há pouco conteúdo.",
                 ]
             },
             disclaimer: {

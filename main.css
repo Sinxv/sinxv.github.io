@@ -468,13 +468,13 @@ strong, b {
 }
 
 .update-notes {
-    background: var(--card-bg);
-    border-left: 4px solid var(--info-color);
-    padding: 25px;
-    border-radius: 8px;
+    background: transparent;
+    border: 0;
+    padding: 0 20px;
     margin: 40px auto;
-    max-width: 1000px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 1200px;
+    text-align: left;
 }
 
 .update-header {
@@ -499,6 +499,24 @@ strong, b {
 .update-content {
     color: var(--text-secondary);
     line-height: 1.6;
+}
+
+.update-changelog-title {
+    margin: 0 0 8px;
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+.home-page > .container {
+    display: grid;
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    height: 100vh;
+    min-height: 100vh;
+}
+
+.home-page .lower {
+    grid-row: 5;
+    margin: 0;
 }
 
 @media (max-width: 768px) {
