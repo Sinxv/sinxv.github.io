@@ -2,9 +2,11 @@
 <html lang="en">
     <head>
         <title>Hedgyhelper - Calculators</title>
+        <script>document.documentElement.classList.add('page-preload');try{const m=document.cookie.split('; ').find(x=>x.startsWith('elhelper-mode='));if((m&&decodeURIComponent(m.split('=')[1])==='light')||(localStorage.getItem('elhelper-mode')==='light'))document.documentElement.classList.add('light-mode')}catch(e){}</script><script>window.addEventListener('load',function(){window.setTimeout(function(){document.documentElement.classList.remove('page-preload');document.documentElement.classList.add('page-reveal')},180)},{once:true});</script>
         <link rel="icon" type="image/png" href="/images/hedgy.png">
-        <link rel="stylesheet" href="main.css">
-        <link rel="stylesheet" href="homenav.css">
+        <link rel="stylesheet" href="main.css?v=2">
+        <link rel="stylesheet" href="homenav.css?v=2">
+        <link rel="stylesheet" href="themeelrios.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100;1,100&display=swap" rel="stylesheet">
@@ -24,22 +26,18 @@
                                 <path d="m16 16 5 5"></path>
                             </svg>
                             <label class="visually-hidden" id="guide-search-label" for="guide-search" data-translate="general.resource_search.calculators">Search calculators</label>
-                            <input class="resource-search" id="guide-search" type="search" aria-labelledby="guide-search-label" autocomplete="off" data-translate-placeholder="general.resource_search.placeholder" placeholder="Search calculators">
+                            <input class="resource-search" id="guide-search" type="search" aria-labelledby="guide-search-label" autocomplete="off" data-translate-placeholder="general.resource_search.calculators" placeholder="Search calculators">
                         </div>
-                        <p class="resource-search-status visually-hidden" id="guide-search-status" role="status" aria-live="polite"></p>
+                        <p class="resource-search-status" id="guide-search-status" role="status" aria-live="polite"></p>
                     </header>
                     <div id="guide-list" class="guide-list" data-index-mode="calculators"></div>
-                    <section class="calculator-widget-section" id="calculator-widget-section" aria-label="Selected calculator" hidden>
-                        <button class="calculator-widget-close" id="calculator-close" type="button">Close calculator</button>
-                        <div id="calculator-widget-host"></div>
-                    </section>
                 </main>
             </div>
         </div>
         <script src="/nav.js"></script>
         <script type="module" src="/main.js"></script>
         <script type="module" src="/data.js"></script>
-        <script type="module" src="/translations.js"></script>
+        <script type="module" src="/translations.js?v=3"></script>
         <script type="module" src="/guide-data.js"></script>
         <script type="module" src="/guide-manager.js"></script>
     </body>

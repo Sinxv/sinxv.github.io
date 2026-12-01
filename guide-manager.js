@@ -10,6 +10,8 @@ import { renderCritCalculator } from '/cc.js';
 
 const GUIDE_OVERLAY_ID = 'guide-modal-overlay';
 const GUIDE_MODAL_ID = 'guide-modal';
+const CALCULATOR_OVERLAY_ID = 'calculator-modal-overlay';
+const CALCULATOR_MODAL_ID = 'calculator-modal';
 const BUTTON_LABEL_KEY = 'general.open_guide';
 const CATEGORY_ORDER = ['system', 'raid', 'misc', 'tips'];
 const CATEGORY_LABELS = {
@@ -19,6 +21,7 @@ const CATEGORY_LABELS = {
     tips: 'Tips & Tricks'
 };
 const RAID_ORDER = ['Rosso','Berthe','Abyss','Serpentium','Doom Aporia','Nebulon']
+let lastGuideTrigger = null;
 
 // ============================================================
 // RAID COLOR THEMING
@@ -644,6 +647,7 @@ function renderRowGroupsTable(tableSpec) {
         class: 'stat-table',
         dataset: dataset
     }, []);
+    table.classList.add('rowgroups-table');
     const totalCols = tableSpec.columns ? tableSpec.columns.length : 4;
 
     if (tableSpec.titleKey || tableSpec.title) {
@@ -657,6 +661,63 @@ function renderRowGroupsTable(tableSpec) {
         table.appendChild(createElement('tr', {}, tableSpec.columns.map(col =>
             createElement('th', {}, [resolveHeaderLabel(col)])
         )));
+    }
+
+    if (getLocalizedValue(tableSpec.title) === 'Set Effects' && tableSpec.columns.length === 3) {
+        tableSpec.rowGroups.forEach((group) => {
+            const groupLabel = group.labelKey ? getTranslation(group.labelKey) : getLocalizedValue(group.label);
+            const rangeLines = String(group.range || '').split('\n').filter(Boolean);
+            const rangeContent = rangeLines.map(line => createElement('div', { html: getRenderedText(line) }, []));
+            const effectRows = (Array.isArray(group.rows) ? group.rows : []).map(row => {
+                const label = row.labelKey ? getTranslation(row.labelKey) : getLocalizedValue(row.label);
+                return createElement('div', { class: 'set-effect-description-line', html: getRenderedText(label) }, []);
+            });
+
+            table.appendChild(createElement('tr', {}, [
+                createElement('td', { class: 'set-effect-category' }, [groupLabel]),
+                createElement('td', { class: 'set-effect-range' }, rangeContent),
+                createElement('td', { class: 'set-effect-description' }, effectRows)
+            ]));
+        });
+
+        wrapper.appendChild(table);
+        return wrapper;
+    }
+
+    if (getLocalizedValue(tableSpec.title) === 'Effect Combinations' && tableSpec.columns.length === 4) {
+        tableSpec.rowGroups.forEach((group) => {
+            const groupLabel = group.labelKey ? getTranslation(group.labelKey) : getLocalizedValue(group.label);
+            const groupRange = String(group.range || '');
+            const rows = Array.isArray(group.rows) ? group.rows : [];
+
+            rows.forEach((row, rowIndex) => {
+                const effectLabel = row.labelKey ? getTranslation(row.labelKey) : getLocalizedValue(row.label);
+                const effectRange = String(row.range || '');
+                const cells = [];
+                if (rowIndex === 0) {
+                    cells.push(
+                        createElement('td', {
+                            class: 'effect-combination-condition',
+                            rowspan: String(rows.length)
+                        }, [createElement('span', { html: getRenderedText(groupLabel) }, [])]),
+                        createElement('td', {
+                            class: 'effect-combination-condition-range',
+                            rowspan: String(rows.length)
+                        }, [groupRange])
+                    );
+                }
+                cells.push(
+                    createElement('td', { class: 'effect-combination-effect' }, [
+                        createElement('span', { html: getRenderedText(effectLabel) }, [])
+                    ]),
+                    createElement('td', { class: 'effect-combination-range' }, [effectRange])
+                );
+                table.appendChild(createElement('tr', {}, cells));
+            });
+        });
+
+        wrapper.appendChild(table);
+        return wrapper;
     }
 
     function getRowsSignature(rows) {
@@ -752,8 +813,8 @@ function renderRowGroupsTable(tableSpec) {
                 return;
             }
             
-            // Regular row - render each column in order
-            columns.forEach(col => {
+            // Regular row - render only the columns that follow the row-group label/range
+            columns.slice(2).forEach(col => {
                 const raw = row[col.key];
                 
                 // Skip hidden cells
@@ -875,35 +936,11 @@ function renderTableFromSpec(tableSpec) {
 
     function renderRow(row, includeLabel) {
         const cells = [];
-
-        const skipLabel = row.labelHidden === true || row[`${labelColKey}Hidden`] === true;
-        if (includeLabel && !skipLabel) {
-            const labelText = row.labelKey
-                ? getTranslation(row.labelKey)
-                : getLocalizedValue(row.label || row[labelColKey]);
-
-            const labelColspan = row[`${labelColKey}Colspan`] || row.labelColspan || 1;
-            const labelRowspan = row[`${labelColKey}Rowspan`] || row.labelRowspan || 1;
-
-            const cellAttrs = {};
-            if (labelColspan > 1) cellAttrs.colspan = String(labelColspan);
-            if (labelRowspan > 1) cellAttrs.rowspan = String(labelRowspan);
-
-            cells.push(createElement('td', cellAttrs, [createElement('span', {}, [labelText])]));
-        }
-
-        valueCols.forEach(col => {
-            // Skip if this column is covered by a label colspan
-            if (row[`${labelColKey}Colspan`] > 1 && includeLabel) {
-                const labelSpan = row[`${labelColKey}Colspan`];
-                const labelIndex = tableSpec.columns.findIndex(c => c.key === labelColKey);
-                const colIndex = tableSpec.columns.findIndex(c => c.key === col.key);
-                if (colIndex < labelIndex + labelSpan && colIndex > labelIndex) {
-                    return; // Skip this cell, covered by label colspan
-                }
+        tableSpec.columns.forEach(col => {
+            let raw = row.cells ? row.cells[col.key] : row[col.key];
+            if (raw === undefined && col.key === labelColKey) {
+                raw = row.labelKey ? getTranslation(row.labelKey) : row.label;
             }
-            
-            const raw = row.cells ? row.cells[col.key] : row[col.key];
             
             // Check if this cell should be hidden/merged
             if (row[`${col.key}Hidden`] === true) return;
@@ -1188,7 +1225,11 @@ function openImageLightbox(src, alt) {
 
     const overlay = createElement('div', { 
         class: 'image-lightbox-overlay',
-        id: 'image-lightbox-overlay'
+        id: 'image-lightbox-overlay',
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-label': alt || 'Image preview',
+        tabindex: '-1'
     }, []);
 
     const lightboxContent = createElement('div', { class: 'image-lightbox-content' }, []);
@@ -1222,6 +1263,7 @@ function openImageLightbox(src, alt) {
 
     document.body.appendChild(overlay);
     document.body.classList.add('lightbox-open');
+    closeBtn.focus();
 }
 
 function closeImageLightbox() {
@@ -1233,6 +1275,57 @@ function closeImageLightbox() {
 }
 
 function handleEscapeKey(event) {
+    const lightbox = document.getElementById('image-lightbox-overlay');
+    if (event.key === 'Tab' && lightbox) {
+        event.preventDefault();
+        lightbox.querySelector('.lightbox-close')?.focus();
+        return;
+    }
+
+    const modal = document.getElementById(GUIDE_MODAL_ID);
+    if (event.key === 'Tab' && modal) {
+        const focusable = [...modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+            .filter(element => element.getClientRects().length > 0);
+        if (!focusable.length) {
+            event.preventDefault();
+            modal.focus();
+            return;
+        }
+
+        const calculatorModal = document.getElementById(CALCULATOR_MODAL_ID);
+        if (event.key === 'Tab' && calculatorModal) {
+            const focusable = [...calculatorModal.querySelectorAll(
+                'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )].filter(element => element.getClientRects().length > 0);
+            if (!focusable.length) {
+                event.preventDefault();
+                calculatorModal.focus();
+                return;
+            }
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && (document.activeElement === first || document.activeElement === calculatorModal || !calculatorModal.contains(document.activeElement))) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && (document.activeElement === last || document.activeElement === calculatorModal || !calculatorModal.contains(document.activeElement))) {
+                event.preventDefault();
+                first.focus();
+            }
+            return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === modal || !modal.contains(document.activeElement))) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || document.activeElement === modal || !modal.contains(document.activeElement))) {
+            event.preventDefault();
+            first.focus();
+        }
+        return;
+    }
+
     if (event.key === 'Escape') {
         const lightbox = document.getElementById('image-lightbox-overlay');
         if (lightbox) {
@@ -1261,6 +1354,7 @@ function renderGenericSection(sectionKey, providedSection) {
     }
 
     Object.entries(section).forEach(([key, value]) => {
+        if (key === 'title' || key === 'name') return;
         renderGenericValue(sectionWrapper, key, value, sectionKey, null);
     });
 
@@ -1516,19 +1610,39 @@ function setupControlPanelListeners(panel, modal) {
 
 function createGuideModal(entry) {
     const overlay = createElement('div', { id: GUIDE_OVERLAY_ID, class: 'guide-modal-overlay' }, []);
-    const modal = createElement('div', { id: GUIDE_MODAL_ID, class: 'guide-modal' }, []);
+    const isRaidGuide = entry.category === 'raid' || Boolean(entry.belongsto);
+    const modal = createElement('div', {
+        id: GUIDE_MODAL_ID,
+        class: `guide-modal${isRaidGuide ? ' is-raid-guide' : ''}`,
+        dataset: { guideId: entry.id },
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-labelledby': 'guide-modal-title',
+        tabindex: '-1'
+    }, []);
 
     const closeButton = createElement('button', { 
         type: 'button', 
         class: 'guide-modal-close', 
         'aria-label': 'Close guide'
     }, ['×']);
-    closeButton.addEventListener('click', closeGuide);
+    closeButton.addEventListener('click', () => closeGuide());
     modal.appendChild(closeButton);
 
     const scrollContent = createElement('div', { class: 'guide-modal-scroll' }, []);
+    const title = getTranslation(entry.titleKey) || entry.id;
+    scrollContent.appendChild(createElement('h2', {
+        class: 'guide-modal-title',
+        id: 'guide-modal-title'
+    }, [title]));
     const content = renderGuideContent(entry);
     scrollContent.appendChild(content);
+
+    if (!isRaidGuide) {
+        const duplicatedTitle = [...content.querySelectorAll('.guide-generic-title')]
+            .find(element => element.textContent.trim() === title);
+        duplicatedTitle?.remove();
+    }
 
     if (entry.simulatorType === 'undertow-parry') {
         const simHost = document.createElement('div');
@@ -1981,7 +2095,7 @@ function updateUrlForGuide(guideId) {
     if (!entry) return;
     
     // Use hash-based URL: /guides.html#cop
-    const newUrl = `${window.location.origin}${window.location.pathname}#${entry.id}`;
+    const newUrl = `${window.location.origin}${window.location.pathname}${window.location.search}#${entry.id}`;
     window.history.pushState({ guideId: guideId }, '', newUrl);
     
     if (entry.meta) {
@@ -1995,7 +2109,7 @@ function updateMetaTags(entry) {
     const title = getLocalizedValue(entry.meta.title) || '';
     const description = getLocalizedValue(entry.meta.description) || '';
     const image = entry.meta.image || '';
-    const url = `${window.location.origin}${window.location.pathname}#${entry.id}`;
+    const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${entry.id}`;
     
     document.title = title || document.title;
     
@@ -2016,17 +2130,8 @@ function updateMetaTag(property, content) {
     if (meta) meta.setAttribute('content', content);
 }
 
-function handlePopState(event) {
-    if (document.body.dataset.page === 'calculators') {
-        handleHashChange();
-        return;
-    }
-
-    if (event.state && event.state.guideId) {
-        openGuide(event.state.guideId);
-    } else {
-        closeGuide();
-    }
+function handlePopState() {
+    handleHashChange();
 }
 
 // Also handle hash changes (for when someone navigates via hash directly)
@@ -2044,9 +2149,13 @@ function handleHashChange() {
 
     if (hash) {
         const entry = guideData.find(item => item.id === hash);
-        if (entry) {
-            openGuide(entry.id);
+        if (entry && !entry.calculatorType) {
+            openGuide(entry.id, { updateHistory: false });
+        } else {
+            closeGuide({ clearHash: false });
         }
+    } else {
+        closeGuide({ clearHash: false });
     }
 }
 
@@ -2055,13 +2164,13 @@ function checkUrlForGuide() {
     const hash = window.location.hash.replace('#', '');
     if (hash) {
         const entry = guideData.find(item => item.id === hash);
-        if (entry) {
-            setTimeout(() => openGuide(entry.id), 100);
+        if (entry && !entry.calculatorType) {
+            setTimeout(() => openGuide(entry.id, { updateHistory: false }), 100);
         }
     }
 }
 
-function openGuide(guideId) {
+function openGuide(guideId, { updateHistory = true } = {}) {
     const entry = guideData.find(item => item.id === guideId);
     if (!entry) {
         console.warn(`Guide not found: ${guideId}`);
@@ -2072,16 +2181,23 @@ function openGuide(guideId) {
         showInlineCalculator(entry);
         return;
     }
+    if (entry.calculatorType) return;
 
-    closeGuide();
+    const currentModal = document.getElementById(GUIDE_MODAL_ID);
+    if (currentModal?.dataset.guideId === guideId) return;
+    if (!currentModal) {
+        lastGuideTrigger = document.activeElement;
+    }
+    closeGuide({ clearHash: false, restoreFocus: false });
 
     const overlay = createGuideModal(entry);
     document.body.appendChild(overlay);
+    overlay.querySelector('.guide-modal-close')?.focus();
     
     // Apply raid color theme
     applyRaidColorTheme(entry);
     
-    updateUrlForGuide(guideId);
+    if (updateHistory) updateUrlForGuide(guideId);
     
     requestAnimationFrame(() => {
         initConceptTriggers(overlay);
@@ -2097,7 +2213,7 @@ function openGuide(guideId) {
     document.body.classList.add('guide-modal-open');
 }
 
-function closeGuide() {
+function closeGuide({ clearHash = true, restoreFocus = true } = {}) {
     const overlay = document.getElementById(GUIDE_OVERLAY_ID);
     if (overlay) {
         overlay.classList.add('animate-close-down');
@@ -2110,30 +2226,60 @@ function closeGuide() {
     // Reset raid color theme
     resetRaidColorTheme();
     
-    // Clear hash
-    window.history.pushState({}, '', window.location.pathname);
+    if (clearHash && window.location.hash) {
+        window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}`);
+    }
+
+    if (restoreFocus && lastGuideTrigger?.isConnected) {
+        lastGuideTrigger.focus();
+    }
+    if (restoreFocus) lastGuideTrigger = null;
 }
 
 function showInlineCalculator(entry) {
-    const widgetSection = document.getElementById('calculator-widget-section');
-    const widgetHost = document.getElementById('calculator-widget-host');
-    const listContainer = document.getElementById('guide-list');
-    if (!widgetSection || !widgetHost || !listContainer) return;
-
     closeInlineCalculator(false);
-    widgetSection.hidden = false;
 
-    listContainer.querySelectorAll('.guide-card-trigger').forEach(button => {
-        const isSelected = button.dataset.guideId === entry.id;
-        button.setAttribute('aria-expanded', String(isSelected));
-        button.closest('.guide-card')?.classList.toggle('is-selected', isSelected);
-    });
+    let overlay = document.getElementById(CALCULATOR_OVERLAY_ID);
+    if (!overlay) {
+        overlay = createElement('div', {
+            id: CALCULATOR_OVERLAY_ID,
+            class: 'calculator-modal-overlay'
+        }, []);
 
-    widgetHost.querySelectorAll('.calculator-widget-panel').forEach(panel => {
+        const modal = createElement('div', {
+            id: CALCULATOR_MODAL_ID,
+            class: 'calculator-modal',
+            role: 'dialog',
+            'aria-modal': 'true',
+            'aria-label': getTranslation(entry.titleKey) || entry.id,
+            tabindex: '-1'
+        }, []);
+
+        const closeButton = createElement('button', {
+            type: 'button',
+            class: 'calculator-modal-close',
+            'aria-label': 'Close calculator'
+        }, ['×']);
+        closeButton.addEventListener('click', () => closeInlineCalculator());
+
+        const host = createElement('div', {
+            class: 'calculator-modal-content',
+            id: 'calculator-widget-host'
+        }, []);
+        modal.append(closeButton, host);
+        overlay.appendChild(modal);
+        overlay.addEventListener('click', (event) => {
+            if (event.target === overlay) closeInlineCalculator();
+        });
+        document.body.appendChild(overlay);
+    }
+
+    const host = overlay.querySelector('#calculator-widget-host');
+    host.querySelectorAll('.calculator-widget-panel').forEach(panel => {
         panel.hidden = panel.dataset.calculatorId !== entry.id;
     });
 
-    let panel = Array.from(widgetHost.querySelectorAll('.calculator-widget-panel'))
+    let panel = Array.from(host.querySelectorAll('.calculator-widget-panel'))
         .find(item => item.dataset.calculatorId === entry.id);
     if (!panel) {
         panel = createElement('div', {
@@ -2141,37 +2287,45 @@ function showInlineCalculator(entry) {
             id: `calculator-widget-${entry.id}`,
             dataset: { calculatorId: entry.id }
         }, []);
-        widgetHost.appendChild(panel);
+        host.appendChild(panel);
         renderCalculatorWidget(entry, panel);
     }
+    panel.hidden = false;
+    overlay.querySelector('.calculator-modal')?.setAttribute(
+        'aria-label',
+        getTranslation(entry.titleKey) || entry.id
+    );
 
     if (window.location.hash !== `#${entry.id}`) {
-        window.history.replaceState({ calculatorId: entry.id }, '', `${window.location.pathname}#${entry.id}`);
+        window.history.replaceState(
+            { calculatorId: entry.id },
+            '',
+            `${window.location.pathname}${window.location.search}#${entry.id}`
+        );
     }
 
-    widgetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.body.classList.add('calculator-modal-open');
+    overlay.querySelector('.calculator-modal-close')?.focus();
 }
 
 function closeInlineCalculator(clearHash = true) {
-    const widgetSection = document.getElementById('calculator-widget-section');
-    if (!widgetSection || widgetSection.hidden) return false;
+    const overlay = document.getElementById(CALCULATOR_OVERLAY_ID);
+    if (!overlay) return false;
 
-    widgetSection.hidden = true;
-    document.querySelectorAll('.guide-card-trigger[aria-expanded="true"]').forEach(button => {
-        button.setAttribute('aria-expanded', 'false');
-        button.closest('.guide-card')?.classList.remove('is-selected');
-    });
+    overlay.classList.add('animate-close-down');
+    overlay.addEventListener('animationend', () => overlay.remove(), { once: true });
+    document.body.classList.remove('calculator-modal-open');
 
     if (clearHash && window.location.hash) {
-        window.history.replaceState({}, '', window.location.pathname);
+        window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}`);
     }
     return true;
 }
 
 function toggleInlineCalculator(entry) {
-    const widgetSection = document.getElementById('calculator-widget-section');
-    const visiblePanel = widgetSection?.querySelector('.calculator-widget-panel:not([hidden])');
-    if (widgetSection && !widgetSection.hidden && visiblePanel?.dataset.calculatorId === entry.id) {
+    const overlay = document.getElementById(CALCULATOR_OVERLAY_ID);
+    const visiblePanel = overlay?.querySelector('.calculator-widget-panel:not([hidden])');
+    if (overlay && visiblePanel?.dataset.calculatorId === entry.id) {
         closeInlineCalculator();
         return;
     }
@@ -2191,7 +2345,7 @@ function renderGuideCard(entry) {
         titleText,
         isCalculator ? 'calculator' : entry.category,
         entry.belongsto,
-        getLocalizedValue(entry.summary),
+        isCalculator ? getLocalizedValue(entry.summary) : '',
         entry.searchTerms
     ].filter(Boolean).join(' ').toLowerCase();
     const card = createElement('article', {
@@ -2204,7 +2358,9 @@ function renderGuideCard(entry) {
         class: 'guide-card-trigger',
         dataset: { guideId: entry.id },
         'aria-expanded': 'false',
-        'aria-controls': isCalculator ? 'calculator-widget-section' : null
+        'aria-controls': isCalculator ? CALCULATOR_MODAL_ID : null,
+        'aria-haspopup': isCalculator ? null : 'dialog',
+        'aria-labelledby': `guide-card-title-${entry.id}`
     }, []);
     const iconWrapper = createElement('span', { class: 'guide-card-icon' }, []);
     
@@ -2228,7 +2384,10 @@ function renderGuideCard(entry) {
             isCalculator ? '+' : '→'
         ])
     );
+    const summary = getLocalizedValue(entry.summary);
+    trigger.querySelector('.guide-card-title').id = `guide-card-title-${entry.id}`;
     card.appendChild(trigger);
+    if (isCalculator && summary) card.appendChild(createElement('p', { class: 'guide-card-summary' }, [summary]));
     return card;
 }
 
@@ -2250,7 +2409,7 @@ function buildGuideIndex() {
     } else {
         const grouped = {};
 
-        guideData.forEach(entry => {
+        guideData.filter(entry => !entry.calculatorType).forEach(entry => {
             const category = entry.category || 'misc';
             if (!grouped[category]) grouped[category] = [];
             grouped[category].push(entry);
@@ -2344,8 +2503,8 @@ function handleGuideLinkClick(event) {
     const guideId = button.dataset.guideId;
     if (guideId) {
         const entry = guideData.find(item => item.id === guideId);
-        if (document.body.dataset.page === 'calculators' && entry?.calculatorType) {
-            toggleInlineCalculator(entry);
+        if (entry?.calculatorType) {
+            if (document.body.dataset.page === 'calculators') toggleInlineCalculator(entry);
         } else {
             openGuide(guideId);
         }
@@ -2439,9 +2598,6 @@ function initializeGuideManager() {
     buildGuideIndex();
     initializeProgressionNavigation();
 
-    document.getElementById('calculator-close')?.addEventListener('click', () => {
-        closeInlineCalculator();
-    });
     document.body.addEventListener('click', handleGuideLinkClick);
     document.addEventListener('keydown', handleEscapeKey);
     window.addEventListener('popstate', handlePopState);
@@ -2455,19 +2611,11 @@ function initializeGuideManager() {
 
 function initializeProgressionNavigation() {
     const groups = document.querySelectorAll('.progression-nav-group');
-    const supportsHover = window.matchMedia('(hover: hover)').matches;
-
     groups.forEach((group) => {
-        if (supportsHover) {
-            group.addEventListener('mouseenter', () => {
-                group.open = true;
-            });
-            group.addEventListener('mouseleave', () => {
-                if (!group.contains(document.activeElement)) {
-                    group.open = false;
-                }
-            });
-        }
+        const summary = group.querySelector(':scope > summary');
+        summary?.addEventListener('click', () => {
+            group.dataset.manualPinned = 'true';
+        });
     });
 }
 

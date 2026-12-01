@@ -9,10 +9,6 @@ const RICH_COLOR_NAMES = new Set([
 class TranslationManager {
     constructor() {
         this.currentLang = localStorage.getItem('elhelper-lang') || 'en';
-        this.previousScrollY = 0;
-        this.previousHash = '';
-        this.activeTargetId = null;
-        this.isBackButtonActive = false;
         this.glossaryEntries = this.buildGlossaryEntries();
         this.glossaryTooltip = null;
         this._inlineImgRegistry = new Map();
@@ -147,88 +143,6 @@ class TranslationManager {
         }
     }
 
-    createBackButton() {
-        let button = document.getElementById('anchor-return-button');
-        if (button) {
-            return button;
-        }
-
-        button = document.createElement('button');
-        button.id = 'anchor-return-button';
-        button.type = 'button';
-        button.className = 'anchor-return-button';
-        button.textContent = 'Back';
-        button.setAttribute('aria-label', 'Return to previous position');
-        button.addEventListener('click', () => this.returnToPreviousPosition());
-        document.body.appendChild(button);
-        return button;
-    }
-
-    showBackButton() {
-        const button = this.createBackButton();
-        this.isBackButtonActive = true;
-        button.classList.add('is-visible');
-    }
-
-    hideBackButton() {
-        const button = document.getElementById('anchor-return-button');
-        this.isBackButtonActive = false;
-        if (button) {
-            button.classList.remove('is-visible');
-        }
-    }
-
-    isElementVisible(element) {
-        if (!element) {
-            return false;
-        }
-
-        const rect = element.getBoundingClientRect();
-        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-        return rect.bottom >= 0 && rect.top <= viewportHeight;
-    }
-
-    updateBackButtonVisibility() {
-        const button = document.getElementById('anchor-return-button');
-        if (!button || !this.activeTargetId || !this.isBackButtonActive) {
-            return;
-        }
-
-        const target = document.getElementById(this.activeTargetId);
-        if (!target) {
-            this.hideBackButton();
-            return;
-        }
-
-        const currentScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-        const returnedToOrigin = Math.abs(currentScrollY - this.previousScrollY) < 5;
-
-        if (returnedToOrigin || !this.isElementVisible(target)) {
-            this.hideBackButton();
-            return;
-        }
-
-        button.classList.add('is-visible');
-    }
-
-    positionBackButtonForTarget(target) {
-        const button = this.createBackButton();
-        const targetTop = target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0);
-        const shouldPositionBottom = targetTop < this.previousScrollY;
-
-        button.classList.toggle('is-bottom', shouldPositionBottom);
-        button.classList.toggle('is-top', !shouldPositionBottom);
-    }
-
-    returnToPreviousPosition() {
-        window.scrollTo({ top: this.previousScrollY, behavior: 'smooth' });
-        const nextUrl = this.previousHash
-            ? `${window.location.pathname}${window.location.search}${this.previousHash}`
-            : `${window.location.pathname}${window.location.search}`;
-        history.replaceState(null, '', nextUrl);
-        this.hideBackButton();
-    }
-
     handleAnchorClick(event) {
         const link = event.target.closest('a[href^="#"]');
         if (!link) {
@@ -242,12 +156,6 @@ class TranslationManager {
         }
 
         event.preventDefault();
-        this.previousScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-        this.previousHash = window.location.hash;
-        this.activeTargetId = targetId;
-        this.showBackButton();
-        this.positionBackButtonForTarget(target);
-
         history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${targetId}`);
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -773,9 +681,19 @@ class TranslationManager {
 
         let text = String(value);
 
-        text = text.replace(/\bEpic Quest\s+<([^<>]+)>/gi, (match, title) => {
-            const safeTitle = this.escapeHtml(title.trim());
-            return `<span class="epic-quest-reference"><img src="/images/epic-quest-icon.png" alt="" aria-hidden="true"><span>Epic Quest &lt;${safeTitle}&gt;</span></span>`;
+        text = text.replace(/\[quest:([^|\]]+)\|([^\]]+)\]/gi, (match, name, condition) => {
+            const safeName = this.escapeHtml(name.trim());
+            const safeCondition = this.escapeHtml(condition.trim());
+            if (safeName === 'Resonating Artifact') {
+                return `<span class="epic-quest-reference epic-quest-reference--plain" aria-label="Epic Quest: ${safeName}"><img src="/images/epic-quest-icon.png" alt="" aria-hidden="true"><span>${safeName}</span></span>`;
+            }
+            return `<span class="epic-quest-reference rich-tip" data-tip="${safeCondition}" aria-label="Epic Quest: ${safeName}. ${safeCondition}" tabindex="0"><img src="/images/epic-quest-icon.png" alt="" aria-hidden="true"><span>${safeName}</span></span>`;
+        });
+
+        text = text.replace(/\[cp:([^|\]]+)\|([^\]]+)\]/gi, (match, rawValue, tooltip) => {
+            const value = this.escapeHtml(rawValue.trim());
+            const safeTooltip = this.escapeHtml(tooltip.trim());
+            return `<span class="progression-cp-badge rich-tip" data-tip="${safeTooltip}" aria-label="Combat Power: ${value}. ${safeTooltip}" tabindex="0"><img class="progression-cp-icon" src="/images/cp-swords.svg" alt="" aria-hidden="true"><span class="progression-cp-value">${value}</span></span>`;
         });
 
         // Hyperlinks first ({{url|text}})
@@ -956,6 +874,12 @@ class TranslationManager {
                 const base = this.findBaseObjectForKey(key);
                 el.innerHTML = lines.map(line => {
                     const trimmed = String(line).trim();
+                    const heading = trimmed.match(/^\[heading:([^\]]+)\]\s*(.*)$/i);
+                    if (heading) {
+                        const title = this.escapeHtml(heading[1].trim());
+                        const detail = heading[2] ? ` ${this.renderWithBase(heading[2], base)}` : '';
+                        return `<h4 class="progression-detail-title">${title}${detail}</h4>`;
+                    }
                     // If the line is ONLY [pic:...] tokens, don't wrap in <p>
                     if (/^(?:\[pic:[^\]]+\]\s*)+$/.test(trimmed)) {
                         return this.renderWithBase(line, base);
@@ -1000,6 +924,13 @@ class TranslationManager {
                 if (imgEl) el.appendChild(imgEl);
             }
         });
+
+        if (typeof window.decorateProgressionHeadings === 'function') {
+            window.decorateProgressionHeadings(this.getTranslation('general.progression_unlock_label'));
+        }
+        if (typeof window.refreshProgressionForceCards === 'function') {
+            window.refreshProgressionForceCards();
+        }
     }
 
     // Helper to get an object by dot-path
@@ -1085,7 +1016,6 @@ class TranslationManager {
 document.addEventListener('DOMContentLoaded', () => {
     window.translationManager = new TranslationManager();
     document.addEventListener('click', (event) => translationManager.handleAnchorClick(event));
-    window.addEventListener('scroll', () => translationManager.updateBackButtonVisibility(), { passive: true });
     translationManager.applyTranslations();
 
     const langSelect = document.getElementById('lang-select');

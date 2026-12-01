@@ -5,6 +5,20 @@ export const data = {
             gp_title: {
                 en: "Game Progression"
             },
+            progression_intro: {
+                en: "Welcome to the Progression Page! Use the contents list to jump to your current region. Entry CP and unlock conditions appear beside section titles.",
+                es: "¿Nuevo en la progresión? Empieza en Leveling y avanza por las etapas en orden. CP (Combat Power) es la puntuación general de fuerza, CDR (reducción del tiempo de reutilización) acorta los tiempos de las habilidades y RNG indica que el resultado es aleatorio. Usa la lista para ir a tu región actual. Los requisitos de CP y desbloqueo aparecen junto a los títulos.",
+                kr: "진행이 처음이신가요? 레벨링부터 단계를 순서대로 진행하세요. CP(전투력)는 전반적인 전투 능력치, CDR(재사용 대기시간 감소)는 스킬 대기시간을 줄이는 효과이며, RNG는 결과가 무작위임을 뜻합니다. 목차에서 현재 지역을 선택할 수 있습니다. 입장 CP와 해금 조건은 섹션 제목 옆에 표시됩니다.",
+                jp: "進行ガイドが初めての方は、Levelingから順番に進めてください。CP（Combat Power／戦闘力）はキャラクターの総合的な強さ、CDR（Cooldown Reduction／クールタイム短縮）はスキルの待ち時間を短くする効果、RNGは結果がランダムであることを表します。目次から現在の地域へ移動できます。入場CPと解放条件は各セクションの見出しに表示されます。",
+                br: "Novo na progressão? Comece em Leveling e siga as etapas em ordem. CP (Combat Power) é sua pontuação geral de força, CDR (redução do tempo de recarga) diminui o tempo de espera das habilidades e RNG indica que o resultado é aleatório. Use o índice para ir até sua região atual. Os requisitos de CP e desbloqueio aparecem ao lado dos títulos."
+            },
+            progression_unlock_label: {
+                en: "Unlock condition:",
+                es: "Condición de desbloqueo:",
+                kr: "해금 조건:",
+                jp: "解放条件:",
+                br: "Condição de desbloqueio:"
+            },
             progression_href: {
                 leveling: {
                     en: "Leveling"
@@ -37,7 +51,7 @@ export const data = {
                 atmaram: { en: "Atma'ram" },
                 mirror_del: { en: "Mirror Del" },
                 doom_aporia: { en: "Doom Aporia" },
-                nebulon: { en: "Nebulon" },
+                nebulon: { en: "Early Nebulon" },
                 high_entropy: { en: "High Entropy" },
                 nebulon_raid: { en: "Nebulon Raid" }
             },
@@ -517,6 +531,13 @@ export const data = {
                 jp: "ダンジョン、レイド、キャラクター進行の詳細なウォークスルー。旅のすべての段階で最適な戦略を学びます。",
                 br: "Passo a passo detalhado para masmorras, incursões e progressão de personagem. Aprenda estratégias ótimas para cada etapa da sua jornada."
             },
+            feature1_link: {
+                en: "Explore guides",
+                es: "Ver las guías",
+                kr: "가이드 둘러보기",
+                jp: "ガイドを見る",
+                br: "Ver guias"
+            },
             feature2_title: {
                 en: "Progression Path",
                 es: "Camino de Progresión",
@@ -531,6 +552,13 @@ export const data = {
                 jp: "初心者からエンドゲームまでのステップバイステップの進行ガイド。すべてのキャラクターレベルとCP閾値で何をすべきかを正確に知っています。",
                 br: "Guia de progressão passo a passo do iniciante ao endgame. Saiba exatamente o que fazer em cada nível de personagem e limite de PC."
             },
+            feature2_link: {
+                en: "View progression",
+                es: "Ver la progresión",
+                kr: "성장 가이드 보기",
+                jp: "進行ガイドを見る",
+                br: "Ver progressão"
+            },
             feature3_title: {
                 en: "Calculators",
                 es: "Calculadoras",
@@ -544,6 +572,13 @@ export const data = {
                 kr: "프로세스를 최적화하고 캐릭터 성장을 계획하는 도구. 사용하기 쉬운 계산기로 정보에 기반한 결정을 내리세요.",
                 jp: "プロセスを最適化し、キャラクターの成長を計画するためのツール。使いやすい計算機で情報に基づいた決定をしましょう。",
                 br: "Ferramentas para otimizar processos e planejar o crescimento do seu personagem. Tome decisões informadas com nossas fáceis de usar calculadoras."
+            },
+            feature3_link: {
+                en: "Browse calculators",
+                es: "Ver calculadoras",
+                kr: "계산기 둘러보기",
+                jp: "計算機を見る",
+                br: "Ver calculadoras"
             },
             update_title: {
                 en: "Latest Update",
@@ -561,7 +596,7 @@ export const data = {
             },
             update_content: {
                 en: [
-                    "All guide finished, started doing useful calculators, so i added the Calculator tab."
+                    "The calculator section was added, bringing character-planning tools together in one place."
                 ],
                 es: [
                     "Todas las guías terminadas, comencé a hacer calculadoras útiles, así que agregué la pestaña Calculadora.",
@@ -619,9 +654,9 @@ export const data = {
                     content: { 
                         en: [
                             "[img:img.primary.0]","Once you finish deciding which character to create and complete the tutorial, you'll notice a couple of buttons. For now, only focus on the 'Dungeon' button. This will open a list of dungeons divided by region, you can only see the next region once you complete a quest that unlocks it, or after completing the last dungeon of the previous region, and entering the level range required to play in the next region. Click the 'Start Dungeon' button to enter the dungeon your Main Quest asks you to do.",
-                            "After completing the first dungeon 'Tree of El' (Dungeon is different for Lithia, Noah and Laby) you will receive[pic:img.ico.0]'Growing Adventurer's Equipment Cube'.",
-                            "This cube gives you a Top Piece, Bottom Piece, Gloves, Shoes and Weapon. This is the equipment you will use for the entirety of the leveling up (Lv. 1 to 99) section, This section will only revolve around following your Main Quest, so just do all the dungeons your main quest ask you to do until you're level 99.",
-                            "During the Leveling section, and in the 2nd region of the game (while you follow your main quest), you will get a pet called [pic:img.ico.1] 'Phoru', this pet auto collects all drops, which is essential in order to get some headstart money. (Should be around 25M ED by the time you reach level 99)"
+                            "After completing the first dungeon 'Tree of El' (The dungeons of the leveling section are different for Kyrim, Lithia, Noah and Laby) you will receive[pic:img.ico.0]'Growing Adventurer's Equipment Cube'.",
+                            "This cube gives you a Top Piece, Bottom Piece, Gloves, Shoes and Weapon; The equipment you will use for the entirety of the leveling up section, Which will only revolve around following your Main Quest (MQ), so just do all the dungeons your MQ ask you to do until you're level 99.",
+                            "Once you reach the 2nd region, Elder (while you follow your main quest), you will get a pet called [pic:img.ico.1] 'Phoru', this pet auto collects all drops, which is essential in order to get some headstart money. (Should be around 25M ED by the time you reach level 99)"
                         ],
                     },
                 },
@@ -629,9 +664,9 @@ export const data = {
                     title: { en: "Choosing a Path", es: "Elegir un Camino", kr: "경로 선택", jp: "道を選ぶ", br: "Escolhendo um Caminho" },
                     content: { 
                         en: [
-                        "Upon reaching level 15, you will get the '1st Class Promotion Quest' where you will be able to choose between the 4 paths each character has.",
+                        "Reaching level 15 unlocks the '1st Class Promotion Quest' where you will be able to choose between 1 of the 4 paths each character has.",
                         "You can complete this just by following the main quest, as you will still enter all the dungeons that the promotion quest asks for.",
-                        "This is later repeated, since upon reaching level 40, and level 70 you will get further promotions that will grant passives, new skills and enhance previous skills of the path you chose back at Level 15."
+                        "This is later repeated; Upon reaching level 40, and even later, level 70 you will get further promotions that will grant new passives, new skills and enhancements of previous skills you obtained."
                         ],
                     }
                 }
@@ -652,7 +687,7 @@ export const data = {
                     },
                     content: { en: [
                         "Once you reach level 99, you will unlock !Elrianode!.[img:img.primary.0]","Upon reaching Level 99 and alongside the unlock of Elrianode, There is a system that is crucial to your growth, called !Dr. Pho's Guide!. This system is basically a set of quests that will teach you the basics of the game and reward you with really good items that will help you in your early game journey.",
-                        "Focus on the !Elrianode! Region quests of the !Dr. Pho's Guide! and you will be able to claim the Restored Elrianode Armor, +10 Apocalypse-Type Weapon, and a 30 days Elrios Guardian Knights IB Accessories Set. Those items are really good for early game, since both Armor and Ice Burners, alongside your weapon, are your main source of Combat Power (And damage output in general)"
+                        "Focus on the !Elrianode! Region quests of the !Dr. Pho's Guide! and you will be able to claim the Restored Elrianode Armor, +10 Apocalypse-Type Weapon, and a 30 days Elrios Guardian Knights IB Accessories Set. Those items are really good for early game, since both Armor and Ice Burners, alongside your weapon, are your main source of Combat Power (CP), which indicates a character's overall combat strength, and damage output in general"
                     ],
                     es: [
                         "En la 2ª Guía del Dr. Pho, Lección 1, notarás que la primera misión es Limpiar 3 Mazmorras de la Región de Elrianode.",
@@ -760,13 +795,16 @@ export const data = {
                 },
                 henir: {
                     img: {
+                        primary: [
+                            { src:"/images/henirsdui1.png"}
+                        ],
                         ico: [
                             { src: "/images/tasfrag.webp", inline: true}
                         ]
                     },
                     content: { 
                         en: [
-                            "!Henir's Time and Space!","You can find this dungeon on: Dungeon List → Henir, Henir's Time and Space is a Boss Rush-like dungeon with 2 difficulties, Normal Mode (20 Bosses) and Challenge Mode (6 Bosses, Higher HP than Normal Mode).",
+                            "!Henir's Time and Space!","[img:img.primary.0]You can find this dungeon on: Dungeon List → Henir, Henir's Time and Space is a Boss Rush-like dungeon with 2 difficulties, Normal Mode (20 Bosses) and Challenge Mode (6 Bosses, Higher HP than Normal Mode).",
                             "Clearing Henir's Time and Space up to Stage 20 (Normal Mode) will let you complete the quests from Dr. Pho's Guide Henir Tab, rewarding you the Force Skills Eroding Energy and Head Hunter, those are very useful, since Eroding Energy provides Max MP, and Head Hunter provides Damage to Bosses. you will also be given materials [pic:img.ico.0] to upgrade those Force Skills up to Elite (2nd Tier) with higher stats. Along with Illipia's Aura, which was given after 3rd class quest completion on Rare Tier, are the 3 most important Force Skills for early game.",
                             "Table below shows the stats of these 3 Force Skills at each Tier."
                         ],
@@ -960,6 +998,15 @@ export const data = {
                 },
                 // MYSTIC ENHANCEMENT SYSTEM EXPLANATION END
                 rigomor: {
+                    img: {
+                        primary: [
+                            { src: "/images/rigomorsdui.png"},
+                        ],
+                        ico: [
+                            { src: "/images/amethystineprophecycube.webp", inline: true},
+                            { src: "/images/completeenergyconversionring.webp", inline: true}
+                        ]
+                    },
                     title: {
                         en: "Master Class (Rigomor + Master Road)",
                         es: "",
@@ -969,7 +1016,7 @@ export const data = {
                     },
                     intro: {
                         en: [
-                            "", "!Rigomor!","In this region there are a couple of things you can do, first of all is to get the !Amethystine Prophecy! Armor, which should be given to you once you clear !Sea of Ruin! 1 time, on !Dr. Pho's Rigomor Lesson!, 2nd is trying to get Complete Conversion Ring by farming on Abandoned Deep-Sea Tunnel. (It's RNG)","The hard part about the progression of this region is the fact that you'll have to do {{https://elwiki.net/w/Master_Class|Master Class|external}} Advancement Quests. (Quest requirements are refered to in the link provided)","The current task would be to spam quests till you complete your Master Class Rigomor Quests. If you manage to find a party to go through those dungeons, or if you have enough damage by yourself to oneshot enemies, the fastest rigomor dungeon would be Trosh's Nest, otherwise your second option would be Abandoned Icerite Plant, and your third option would be Sea of Ruin."
+                            "", "!Rigomor!","[img:img.primary.0]There are a couple of things you can do on !Rigomor!, first of all is to get the [pic:img.ico.0]!Amethystine Prophecy! Armor Cube, which should be given to you once you clear !Sea of Ruin! 1 time, on !Dr. Pho's Rigomor Lesson!, 2nd is trying to get [pic:img.ico.1]!Complete Energy Conversion Device! by farming on Abandoned Deep-Sea Tunnel. (Optional and not recommended due to drop rate being low)","The hard part about the progression of this region is the fact that you'll have to do {{https://elwiki.net/w/Master_Class|Master Class|external}} Advancement Quests. (Quest requirements are refered to in the link provided)","So the actual task would be to spam dungeons until you complete your Master Class Rigomor Quests. If you manage to find a party to go through those dungeons, or if you have enough damage by yourself to oneshot enemies, the fastest rigomor dungeon would be Trosh's Nest, otherwise your second option would be Abandoned Icerite Plant, and your third option would be Sea of Ruin."
                         ],
                         es: [
                             ""
@@ -986,6 +1033,11 @@ export const data = {
                     }
                 },
                 master_road: {
+                    img: {
+                        primary: [
+                            { src: "/images/mrsdui.png"},
+                        ],
+                    },
                     title: {
                         en: "Master Road",
                         es: "",
@@ -995,7 +1047,7 @@ export const data = {
                     },
                     intro: {
                         en: [
-                            "!Master Road!","Master Road consists of multiple boss spars, divided by normal and hell difficulties; you won't stay long in this region, as you'll only need it to complete Master Class Quests. All enemies are boss type, so use of Head Hunter is recommended. The fastest dungeon of the region would be Shrine of the Two-Headed Serpent, since its adapted for solo play, you'll need to do this 16 times on normal mode, although it's recommended to do 1 hell mode to complete the !Dr. Pho's Master Road Guide! Assignments, but you can do that later since it's harder when you lack gear.","After finishing all quests and advancing to Master Class, you will unlock the !Master Artifact! System and the 1st stage of you !Master Skill!."
+                            "!Master Road!","[img:img.primary.0]!Master Road! consists of multiple boss spars, divided by normal and hell difficulties; you won't stay long in this region, as you'll only need it to complete Master Class Quests. All enemies are boss type, so use of Head Hunter is recommended. The fastest dungeon of the region would be Shrine of the Two-Headed Serpent, since its adapted for solo play, you'll need to do this 16 times on normal mode, although it's recommended to do 1 hell mode to complete the !Dr. Pho's Master Road Guide! Assignments, but you can do that later since it's harder when you lack gear.","After finishing all quests and advancing to Master Class, you will unlock the !Master Artifact! System and the 1st stage of you !Master Skill!."
                         ],
                         es: [
                             ""
@@ -1112,7 +1164,7 @@ export const data = {
                             titleKey: 'stage3.table_headers.arti_equip_headers.add_effect',
                             labelColumnKey: 'stat',
                             columns: [
-                                { key: 'stat',    labelKey: 'stage3.table_headers.arti_equip_headers.circlet' },
+                                { key: 'stat',    labelKey: 'stage3.table_headers.arti_equip_headers.piece' },
                                 { key: 'value',   labelKey: 'Value' }
                             ],
                             rowHeaders: [
@@ -1190,7 +1242,7 @@ export const data = {
                             titleKey: 'stage3.table_headers.hp_headers.hptitle',
                             labelColumnKey: 'stat',
                             columns: [
-                                { key: 'stat',    labelKey: 'stage3.table_headers.hp_headers.row1' },
+                                { key: 'stat',    labelKey: 'stage3.table_headers.hp_headers.rows' },
                                 { key: 'value',   labelKey: 'Value' }
                             ],
                             rowHeaders: [
@@ -1247,7 +1299,7 @@ export const data = {
                             titleKey: 'stage3.table_headers.arti_equip_headers.spiritstoneassembly',
                             labelColumnKey: 'stat',
                             columns: [
-                                { key: 'stat',    labelKey: 'stage3.table_headers.arti_equip_headers.circlet' },
+                                { key: 'stat',    labelKey: 'stage3.table_headers.arti_equip_headers.piece' },
                                 { key: 'value',   labelKey: 'Value' }
                             ],
                             rowHeaders: [
@@ -1773,6 +1825,13 @@ export const data = {
                         jp: "",
                         br: ""
                     },
+                    rows: {
+                        en: "Lines",
+                        es: "Lineas",
+                        kr: "", 
+                        jp: "",
+                        br: ""
+                    },
                     row1: {
                         en: "Line 1",
                         es: "1ra Linea",
@@ -1813,6 +1872,13 @@ export const data = {
                     value: {
                         en: "Value",
                         es: "Valor",
+                        kr: "", 
+                        jp: "",
+                        br: ""
+                    },
+                    piece: {
+                        en: "Piece",
+                        es: "Pieza",
                         kr: "", 
                         jp: "",
                         br: ""
@@ -3610,7 +3676,7 @@ export const data = {
                      }
                 },
                 vos: {
-                    content: { en: ["The !Vestige of Soul! is the next weapon in progression after !Flame of Judgement!, this weapon a new system called Weapon Advancement (Refer to the Weapon Advancement System Guide for more information)."], es: [""], kr: [""], jp: [""], br: [""] }
+                    content: { en: ["The !Vestige of Soul! is the next weapon in progression after !Flame of Judgement!, this weapon features a new system called Weapon Advancement (Refer to the Weapon Advancement System Guide for more information)."], es: [""], kr: [""], jp: [""], br: [""] }
                 },
                 imprint: {
                     title: { en: "Imprint" },
@@ -3706,7 +3772,12 @@ export const data = {
                     }
                 },
                 pruiout: {
-                    content: { en: ["!Pruinaum Outskirts!","Pruinaum Outskirts unlocks after completing the Epic Quest <Entering Pruinaum Outskirts> by clearing any Pruinaum dungeon. It's a small filler region that offers new daily quests: Completing Plegas' Gaze / Plegas' Reflection (limited to 1 time per day) gives a material called Artifact Spirit Stone Fragment that serves to further upgrade the Master Artifact by wedging a special socket into it. Plegas' Reflection also serves as an EXP farming dungeon, a better alternative to Trosh's Nest if you have enough power. Theres 2 mandatory tasks in this region: Clear Plegas' Gaze and Plegas' Reflection to clear Quests 1 and 2 of Dr. Pho's Pruinaum Outskirts guide, rewarding you wedges and free stones to socket into your Master Artifact, the stats are near perfect. It's still recommended to do these daily to perfect the socket values."] }
+                    img: {
+                        primary: [
+                            { src: "/images/posdui.png"}
+                        ]
+                    },
+                    content: { en: ["!Pruinaum Outskirts!","[img:img.primary.0]Small filler region that offers new daily quests: Completing Plegas' Gaze / Plegas' Reflection (limited to 1 time per day) gives a material called Artifact Spirit Stone Fragment that serves to further upgrade the Master Artifact by wedging a special socket into it. Plegas' Reflection also serves as an EXP farming dungeon, a better alternative to Trosh's Nest if you have enough power. Theres 2 mandatory tasks in this region: Clear Plegas' Gaze and Plegas' Reflection to clear Quests 1 and 2 of Dr. Pho's Pruinaum Outskirts guide, rewarding you wedges and free stones to socket into your Master Artifact, the stats are near perfect. It's still recommended to do these daily to perfect the socket values."] }
                 },
                 weaponadvancement: {
                     title: { en: "Weapon Advancement" },
@@ -3777,7 +3848,7 @@ export const data = {
                             { src: "/images/teneticket.png", inline: true},
                         ]
                     },
-                    content: { en: ["[img:img.primary.0]To unlock the Tirnog region, you must complete the Epic Quest <Entering Tirnog> by clearing any Pruinaum Outskirts dungeon. This region introduces the next armor progression set, Tenebrous Armor, along with its dedicated upgrade materials, [pic:img.ico.1]Tenebrous Aura and [pic:img.ico.0]Tasma Aura.","!Dr. Pho's Guide Rewards!","Clearing quests 1 through 3 of Dr. Pho's Tirnog Guide rewards you with:","-[pic:img.ico.2] Full +10 r18 Tenebrous Armor","-[pic:img.ico.3] 4 Shadow Identification Scrolls","-[pic:img.ico.4] 12 Shadow Effect Stat Choice Tickets","Tenebrous pieces !are unequipable by default! and can only be equipped after using a !Shadow Identification Scroll! on them. After identifying, use the stat choice tickets to set the desired set effects. The stats these tickets provide are fixed to 80% of their maximum possible value, so to max out your stats, you must complete tirnog dungeons once daily to drop additional Tenebrous pieces, then identify them, and extract their useful effects to improve your main armor's rolls. (Refer to Shadow Effect Guide for details)."] }
+                    content: { en: ["[img:img.primary.0]This region introduces the next armor progression set, Tenebrous Armor, along with its dedicated upgrade materials, [pic:img.ico.1]Tenebrous Aura and [pic:img.ico.0]Tasma Aura.","!Dr. Pho's Guide Rewards!","Clearing quests 1 through 3 of Dr. Pho's Tirnog Guide rewards you with:","-[pic:img.ico.2] Full +10 r18 Tenebrous Armor","-[pic:img.ico.3] 4 Shadow Identification Scrolls","-[pic:img.ico.4] 12 Shadow Effect Stat Choice Tickets","Tenebrous pieces !are unequipable by default! and can only be equipped after using a !Shadow Identification Scroll! on them. After identifying, use the stat choice tickets to set the desired set effects. The stats these tickets provide are fixed to 80% of their maximum possible value, so to max out your stats, you must complete tirnog dungeons once daily to drop additional Tenebrous pieces, then identify them, and extract their useful effects to improve your main armor's rolls. (Refer to Shadow Effect Guide for details)."] }
                 },
                 shadoweffect: {
                     title: { en: "Shadow Effect"},
@@ -4181,7 +4252,7 @@ export const data = {
                 // ABYSS RAID
                 abyss_intro: {
                     content: {
-                        en: ["!Unlocking Abyss Raid!","[img:img.primary.0]","Completing the Epic Quest <Entering Abyss> unlocks the !Abyss Raid!, which requires a minimum of !270,000 CP! to enter.","The raid consists of 4 different dungeons that offer the following key rewards:[pic:img.primary.1]<ul><li>!Accessories!: The 3 new accessories Phantom Crest, Abyssal Incense and Swirling Phantasma serve as official replacements for the Rosso Raid accessory set. These accessories can be obtained either via drop when completing Sunken Holy Ground / Blooming Mineral Field, or exchanging them for 83 Purifiers in Blacksmith NPC.</li>","<li>!Weapon!: Clearing Abyss raid dungeons increases the cube drop gauge. Upon clearing Birth of Origin with 100% drop gauge you will obtain a cube that lets you obtain either Phantom Crest accessory or Submergence of Abyss weapon. Just like previous raids, !Dr. Pho's Abyss Guide! will provide you with a !+10 Submergence of Abyss! upon clearing Birth of Origin 5 times.</li><li>^Submergence of Abyss also has stages, refer to the !Weapon Advancement System! Guide for details.^</li></ul>","This raid also lets you obtain a title that replaces Black and White, called {{https://cobodex.eu/en/title/2210|Natural Flow|external}}."],
+                        en: ["!Unlocking Abyss Raid!","[img:img.primary.0]","","The raid consists of 4 different dungeons that offer the following key rewards:[pic:img.primary.1]<ul><li>!Accessories!: The 3 new accessories Phantom Crest, Abyssal Incense and Swirling Phantasma serve as official replacements for the Rosso Raid accessory set. These accessories can be obtained either via drop when completing Sunken Holy Ground / Blooming Mineral Field, or exchanging them for 83 Purifiers in Blacksmith NPC.</li>","<li>!Weapon!: Clearing Abyss raid dungeons increases the cube drop gauge. Upon clearing Birth of Origin with 100% drop gauge you will obtain a cube that lets you obtain either Phantom Crest accessory or Submergence of Abyss weapon. Just like previous raids, !Dr. Pho's Abyss Guide! will provide you with a !+10 Submergence of Abyss! upon clearing Birth of Origin 5 times.</li><li>^Submergence of Abyss also has stages, refer to the !Weapon Advancement System! Guide for details.^</li></ul>","This raid also lets you obtain a title that replaces Black and White, called {{https://cobodex.eu/en/title/2210|Natural Flow|external}}."],
                     },
                     img: {
                             primary: [
@@ -4715,10 +4786,12 @@ export const data = {
                 // -- ABYSS RAID END
                 doc: {
                     img: {
-
+                        primary: [
+                            { src: "/images/henirsdui2.png"}
+                        ]
                     },
                     content: {
-                        en: ["!Henir's Time and Space - Devil of Chaos!","Devil of Chaos is a new instance of Henir dungeon, where instead of fighting bosses from Bethma - Elrianode, you have to survive mechanics from Abyss, and the later Serpentium and Doom Aporia Raids, this serves as a good introduction to practice some of the mechs for later raids, the entry requirement is !the same as Abyss, 270,000 CP!.","On Devil of Chaos, losing will only repeat the stage instead of repeating the whole thing like regular Henir used to do. Clearing each stage has a change to upgrade a reward cube by 1 or 2 qualities at fixed chances (qualities are: Normal, Rare, Elite, Unique, Legendary). After clearing Stage 10, you will be able to choose between 4 reward types based on region content, you can choose between useful materials from Abyss to Doom Aporia. (CP Requirements per region and the rewards per quality are listed on {{https://elwiki.net/w/Henir%27s_Time_and_Space_-_Devil_of_Chaos|this link|external}})"]
+                        en: ["!Henir's Time and Space - Devil of Chaos!","Devil of Chaos is a new instance of Henir dungeon, where instead of fighting bosses from Bethma - Elrianode, you have to survive mechanics from Abyss, and the later Serpentium and Doom Aporia Raids, this serves as a good introduction to practice some of the mechs for later raids, the entry requirement is the same as the Abyss Raid.","On Devil of Chaos, losing will only repeat the stage instead of repeating the whole thing like regular Henir used to do. Clearing each stage has a change to upgrade a reward cube by 1 or 2 qualities at fixed chances (qualities are: Normal, Rare, Elite, Unique, Legendary). After clearing Stage 10, you will be able to choose between 4 reward types based on region content, you can choose between useful materials from Abyss to Doom Aporia. (CP Requirements per region and the rewards per quality are listed on {{https://elwiki.net/w/Henir%27s_Time_and_Space_-_Devil_of_Chaos|this link|external}})"]
                     }
                 },
                 monaterra: {
@@ -4726,12 +4799,15 @@ export const data = {
                         en: "Monaterra"
                     },
                     img: {
+                        primary: [
+                            { src: "/images/monaterrasdui.png"}
+                        ],
                         ico: [
                             { src: "/images/harcoico.png", inline: true}
                         ]
                     },
                     content: {
-                        en: [ "!Monaterra!","Monaterra is somewhat of a filler region unlocked when completing the Epic Quest <Entering Monaterra> by completing any tirnog dungeon. You only do this region's content for 2 reasons: Clearing any of the first 3 dungeons gives you [pic:img.ico.0]Harconium Pieces, which can be socketed into the Tenebrous Armor to gain more stats. !Dr. Pho's Monaterra Guide! gives you a full set of harconium pieces with +5% Damage to Boss stat. You should still periodically spam one of the 3 dungeons as there is a better stat to socket your tenebrous rather than damage to boss, which is Polarize. The best dungeon to spam (as its the fastest, would be !Palace of Gold Queen Medovine!).","The second (and most important thing about the region, would be to do 19-4 (The Great Steel Wall), as it grants the best up-to-date supporting title, {{https://cobodex.eu/en/title/2250|Attack of Steel Machines|external}}."]   
+                        en: [ "!Monaterra!","[img:img.primary.0]Monaterra is somewhat of a filler region. You only do this region's content for 2 reasons: Clearing any of the first 3 dungeons gives you [pic:img.ico.0]Harconium Pieces, which can be socketed into the Tenebrous Armor to gain more stats. !Dr. Pho's Monaterra Guide! gives you a full set of harconium pieces with +5% Damage to Boss stat. You should still periodically spam one of the 3 dungeons as there is a better stat to socket your tenebrous rather than damage to boss, which is Polarize. The best dungeon to spam (as its the fastest, would be !Palace of Gold Queen Medovine!).","The second (and most important thing about the region, would be to do 19-4 (The Great Steel Wall), as it grants the best up-to-date supporting title, {{https://cobodex.eu/en/title/2250|Attack of Steel Machines|external}}."]
                     }
                 },
                 harconiumtuning: {
@@ -5020,6 +5096,10 @@ export const data = {
             sections: {
                 serpentium: {
                     img: {
+                        primary: [
+                            { src: "/images/serpentiumsdui.png"},
+                            { src: "/images/serpentiumrui.png", float: "left"}
+                        ],
                         ico: [
                             { src: "/images/exikel.png", inline: true},
                             { src: "/images/zetrium.png", inline: true},
@@ -5032,39 +5112,48 @@ export const data = {
                         en: "Lategame"
                     },
                     content: {
-                        en: ["!Serpentium!","Serpentium is the next major region, unlocked upon completing the Epic Quest <Entering Serpentium> by clearing any monaterra dungeon. Note though, from here onwards, !Dr. Pho no longer helps you!. Here in serpentium lies the next armor tier in progression: The Exascale Armor.","Exascale consists of 2 different systems: Circuits, and Chips. Chips is like Harconium with extra steps, while circuits are a new system entirely. (Refer to the Circuits and Chips Guide for details)","Circuits are obtained by clearing any of the first 3 serpentium dungeons, of which !Madame Corae's Garden! drops the most, while also dropping a good alternative accessory for the Bottom slot called [pic:img.ico.2]{{https://cobodex.eu/en/item/30684|Glowing Flower|external}}. With enough damage this is also the fastest dungeon, so you should do it at least 15x a week to get the dedicated reforge materials for the Exascale Armor, them being [pic:img.ico.0]Exikel and [pic:img.ico.1]Zetrium.","Contrary to Circuits, Chips cannot be obtained by normal dungeons, they're !exclusive to raids! from serpentium or newer regions.","!Serpentium Raid!","This raid requires !530,000 CP! to enter. Its a 'somewhat filler' raid that consists of 2 dungeons, them being !Serpentium Tower! and !Orchestra Hall!. The fact that the raid is called a 'filler' doesn't mean its easy, though.","!Raid Rewards!","Serpentium Raid rewards with the previously mentioned chips, and 2 new accessories, [pic:img.ico.3]{{https://cobodex.eu/en/item/30685|Antenna Earring|external}} and [pic:img.ico.4]{{https://cobodex.eu/en/item/30686|Maestro Halo|external}}, which serve as official replacements for the Berthe Raid accessory set. Additionally, Players can receive a cube upon filling a pity gauge, this cube allows players to recieve any of the 2 raid accessories of their choose.","^Clearing a raid dungeon for the first time in a week increases the pity gauge by 6.25% (12.5% per full run, 8 weeks to pity).^","This raid also lets you obtain {{https://cobodex.eu/en/title/2320|Concerto|external}}, which is the 2nd best !awakening title! in the game as of now. As always, there's no need to rush the obtainment of the title, as the difference is only 5% from the previous awakening title."]
+                        en: ["!Serpentium!","[img:img.primary.0]From here onwards, !Dr. Pho no longer helps you!. Here in Serpentium lies the next armor tier in progression: The Exascale Armor.","Exascale consists of 2 different systems: Circuits, and Chips. Chip System is like Harconium with extra steps, while Circuit system is entirely new. (Refer to the Circuits and Chips Guide for details)","Circuits are obtained by clearing any of the first 3 serpentium dungeons, of which !Madame Corae's Garden! drops the most, while also dropping a good alternative accessory for the Bottom slot called [pic:img.ico.2]{{https://cobodex.eu/en/item/30684|Glowing Flower|external}}. With enough damage this is also the fastest dungeon, so you should do it at least 15x a week to get the dedicated reforge materials for the Exascale Armor, them being [pic:img.ico.0]Exikel and [pic:img.ico.1]Zetrium.","Contrary to Circuits, Chips cannot be obtained by normal dungeons, they're !exclusive to Serpentium Raid and Doom Aporia!.","[heading:Serpentium Raid] [cp:530,000|Required Combat Power to enter.]","Filler raid (does not mean it is easy though). It consists of 2 dungeons: !Serpentium Tower! and !Orchestra Hall!.","!Raid Rewards!","[pic:img.primary.1]Serpentium Raid rewards with the previously mentioned chips, and 2 new accessories, [pic:img.ico.3]{{https://cobodex.eu/en/item/30685|Antenna Earring|external}} and [pic:img.ico.4]{{https://cobodex.eu/en/item/30686|Maestro Halo|external}}, which serve as official replacements for the Berthe Raid accessory set. Additionally, Players can receive a cube upon filling a pity gauge, this cube allows players to recieve any of the 2 raid accessories of their choose.","^Clearing a raid dungeon for the first time in a week increases the pity gauge by 6.25% (12.5% per full run, 8 weeks to pity).^","This raid also lets you obtain {{https://cobodex.eu/en/title/2320|Concerto|external}}, which is the 2nd best !awakening title! in the game as of now. As always, there's no need to rush the obtainment of the title, as the difference is only 5% from the previous awakening title."]
                     }
                 },
                 atmaram: {
                     img: {
+                        primary: [
+                            { src: "/images/atmaramsdui.png"}
+                        ],
                         ico: [
                             { src: ""}
                         ]
                     },
                     content: {
-                        en: ["!Atma'ram!","Atma'ram is unlocked after completing the Epic Quest <Entering Atma'ram> by clearing any serpentium dungeon, it consists of 3 dungeons, each having a different purpose: !Magma's Breath! is the direct replacement of Plegas' Reflection. !Aqua Whistle! is the successor of Heroic Dungeon, but with a lot of RNG, and the 3rd dungeon is a giant boss dungeon, similar to Plegas' Labyrinth / The Great Steel Wall, called !Spirit Lord's Temple!. This dungeon gives 5 accessories, them using the Top, Face (Bottom), Face (Middle), Necklace and Arm accessory slots. Those accessories serve as the official replacement of the master road accessory set.","Atma set is divided by 6 types and 4 qualities (Note: Accessories are guaranteed to drop on run, but the quality and type are RNG, and its limited to 10 rewards per week), except for Mandala (Top Piece), the types are: Flow, Grove, Wind, Flame, Darkness, Earth, and the qualities are Normal, Rare, Elite and Unique. but honestly only Flow, Grove and Wind are worth using. Each type has a different set effect, for flow: the set effect is 10% (normal) / 20% Attack Power for 60s upon using 3 consumables (unique), 20% / 60% CDR upon using consumable (15s CD). For grove: 20% / 30% Critical Damage, Critical -6%. for wind: 20% EXP Gain / 50% EXP Gain.","Flow and Grove are for DPS, while Wind for EXP farm.","Atma accessories also have special additional effect stats, similar to those in weapons/armor, the amount of additional effects range from 0 (normal) to 3 (unique). (Refer to this link to see all the possible effects.)"]
+                        en: ["!Atma'ram!","[img:img.primary.0]Atma'ram consists of 3 dungeons, each having a different purpose: !Magma's Breath! is the direct replacement of Plegas' Reflection. !Aqua Whistle! is the successor of Heroic Dungeon, but with random outcomes (often called random number generation, or RNG), and the 3rd dungeon is a giant boss dungeon, similar to Plegas' Labyrinth / The Great Steel Wall, called !Spirit Lord's Temple!. This dungeon gives 5 accessories, them using the Top, Face (Bottom), Face (Middle), Necklace and Arm accessory slots. Those accessories serve as the official replacement of the master road accessory set.","Atma set is divided by 6 types and 4 qualities (Note: Accessories are guaranteed to drop on run, but the quality and type are determined randomly, and its limited to 10 rewards per week), except for Mandala (Top Piece), the types are: Flow, Grove, Wind, Flame, Darkness, Earth, and the qualities are Normal, Rare, Elite and Unique. but honestly only Flow, Grove and Wind are worth using. Each type has a different set effect, for flow: the set effect is @@info:10% - 20%@@ Attack Power for 60s upon using 3 consumables (unique), @@info:20% - 60%@@ Cooldown Reduction (CDR) upon using consumable @@mute:(15s CD)@@. For grove: @@info:20% - 30%@@ Critical Damage, Critical@@danger: -6%@@. for wind: @@success:20% - 50%@@ EXP Gain.","Flow and Grove are for DPS, while Wind for EXP farm.","Atma accessories also have special additional effect stats, similar to those in weapons/armor, the amount of additional effects range from 0 (normal) to 3 (unique). {{https://elwiki.net/w/Atma%27Ram_Accessories#Set_List|Accessories List|external}} | {{https://elwiki.net/w/Atma%27Ram_Accessories#Identifiable_Stats|Possible Effects|external}}"]
                     }
                 },
                 md: {
                     img: {
-                        ico: [
-
+                        primary: [
+                            { src: "/images/mdsdui.png"}
                         ]
                     },
                     content: {
-                        en: ["!Mirror Del!","Mirror Del is unlocked after completing the Epic Quest <Entering Mirror Del> by clearing any Atma'ram dungeon.","This region is some sort of mini rogue-lite, giving you 3 random shuffled dungeons (remix versions of older content) each week, Upon unlocking the region, players will unlock the Epic Quest <Resonating Artifact>, completing it will advance the Master Artifact to Stage 5, unlocking a 4th line on Hidden Power that allows you to unlock both traits for one unique skill of your liking.","When clearing mirror del dungeons you will recieve buffs that stay until you clear the 3rd stage (dungeon). Upon clearing the 3rd stage, all buffs vanish and you recieve a Mirror Del Artifact, which are a upgraded version of the normal Artifact pieces. (Refer to the Master Artifact Guide for more info)","Once <Memory Restoration> reaches 4/5, the 3rd stage will change to be a brand new dungeon. These have higher HP versus normal stage 3 dungeons. Mirror Del Artifact Ring are exclusive to the special stage 3 dungeons."]
+                        en: ["!Mirror Del!","[img:img.primary.0]This region is some sort of mini rogue-lite, giving you 3 random shuffled dungeons (remix versions of older content) each week, Upon unlocking the region, players will unlock the [quest:Resonating Artifact|Completing this quest advances the Master Artifact to Stage 5.] Epic Quest; Completing it will advance the Master Artifact to Stage 5, unlocking a 4th line on Hidden Power that allows you to unlock both traits for one unique skill of your liking.","When clearing mirror del dungeons you will recieve buffs that stay until you clear the 3rd stage (dungeon). Upon clearing the 3rd stage, all buffs vanish and you recieve a Mirror Del Artifact, which are a upgraded version of the normal Artifact pieces. (Refer to the Master Artifact Guide for more info)","Once <Memory Restoration> reaches 4/5, the 3rd stage will change to be a brand new dungeon. These have higher HP versus normal stage 3 dungeons. Mirror Del Artifact Ring are exclusive to the special stage 3 dungeons."]
                     },
                 },
                 apo: {
                     img: {
-                        ico: []
+                        primary: [
+                            { src: "/images/dasdui.png"},
+                            { src: "/images/darui.png", float: "left"}
+                        ]
                     },
                     content: {
-                        en: ["!Doom Aporia Raid!","Doom Aporia is unlocked after completing the Epic Quest <Entering Doom Aporia> by clearing any serpentium dungeon. This raid requires !1,300,000 CP! to enter and is a major raid composed of 5 dungeons, !Cornerstore of Prophecy!, !Nightmare: Reset Room!, !Queen's Throne Hall!, !Wilting Tower: Flight!, and !Wilting Tower: Fall!.","!Raid Rewards!","Clearing Doom Aporia Raid dungeons for the first time in a week will drop 3 Heart Fragments (Except Wilting Tower: Flight), T-Type Circuits and Chips.","!Accessories:! First 3 dungeons can drop Raid Accessories at a fixed chance. Repeated clear can also drop accessories, but its highly unlikely. These accessories are: {{https://cobodex.eu/en/item/30687|Book of Fate|external}}, {{https://cobodex.eu/en/item/30689|Type-Q Queen's Medal|external}} and {{https://cobodex.eu/en/item/30688|Shackles of Soul|external}}, which serve as an official replacement for Abyss Raid accessory set.","Additionally, This raid also has a pity gauge, Weekly clear will increase gauge by 1.65%, up to 8.25% per Full run.","!Weapon!: Alongside the Accessory pity gauge, there's also a pity bar dedicated to weapon, the max level of this bar is 15, each level up will increase the chance of dropping the new weapon: !Undead Dragon's Will!, when clearing Wilting Tower: Fall. (Weapon drop rate at each level listed on this link)","Same as the previous two weapons, Undead Dragon's Will has stages. (Refer to the Weapon Advancement System Guide for info)"]
+                        en: ["!Doom Aporia Raid!","[img:img.primary.0]Doom Aporia is a major raid composed of 5 dungeons, !Cornerstore of Prophecy!, !Nightmare: Reset Room!, !Queen's Throne Hall!, !Wilting Tower: Flight!, and !Wilting Tower: Fall!.","!Raid Rewards!","[pic:img.primary.1]Clearing Doom Aporia Raid dungeons for the first time in a week will drop 3 Heart Fragments (Except Wilting Tower: Flight), T-Type Circuits and Chips.","!Accessories:! First 3 dungeons can drop Raid Accessories at a fixed chance. Repeated clear can also drop accessories, but its highly unlikely. These accessories are: {{https://cobodex.eu/en/item/30687|Book of Fate|external}}, {{https://cobodex.eu/en/item/30689|Type-Q Queen's Medal|external}} and {{https://cobodex.eu/en/item/30688|Shackles of Soul|external}}, which serve as an official replacement for Abyss Raid accessory set.","Additionally, This raid also has a pity gauge, Weekly clear will increase gauge by 1.65%, up to 8.25% per Full run.","!Weapon!: Alongside the Accessory pity gauge, there's also a pity bar dedicated to weapon, the max level of this bar is 15, each level up will increase the chance of dropping the new weapon: !Undead Dragon's Will!, when clearing Wilting Tower: Fall. {{/images/UDWlvtable.png|Weapon Drop Rate per Level|external}}","Same as the previous two weapons, Undead Dragon's Will has stages. (Refer to the Weapon Advancement System Guide for info)"]
                     }
                 },
                 neb: {
                     img: {
+                        primary: [
+                            { src: "/images/nebulonsdui.png"},
+                        ],
                         ico: [
                             { src: "/images/faceguard.webp", inline: true},
                             { src: "/images/methane.png", inline: true},
@@ -5072,7 +5161,7 @@ export const data = {
                         ]
                     },
                     content: {
-                        en: ["!Nebulon!","Nebulon is unlocked after completing the Epic Quest <Entering Nebulon> by clearing any Atma'ram dungeon. During this point in the progression you will likely not be able to do anything else than !Methane Loading Dock!, since it requires !1,200,000 CP! and !Exascale! (Cannot enter with Tenebrous or lower tiers). This dungeon is a replacement for Magma's Breath as an EXP dungeon that can drop a new face bottom accessory: [pic:img.ico.0]{{https://cobodex.eu/en/item/30871|Elite Glitter's Faceguard|external}}, which serves as a direct replacement for Baryon's Fur, the dungeon also counts towards Nebulon's reforge material weekly quest, so it's the way to go to get the dedicated materials [pic:img.ico.1]Methane and [pic:img.ico.2]Metholone for the endgame Nebulon Suit Armor obtainable via Nebulon Raid. Alongside this dungeon theres also !Methane Mining Site! which is a one entry per day dungeon. It gives a high fixed amount of EXP on clear, while also giving a chance to get dock's accessory. Since you can enter to this dungeon with Tenebrous, its a good alternative to farm for those who don't have EXP gear or those who still cannot enter with Exascale."]
+                        en: ["!Early Nebulon!","[img:img.primary.0]","[heading:Methane Loading Dock] [cp:1,200,000|Also requires Exascale Armor; Tenebrous or lower armor cannot enter.]","At this point in progression, this is the EXP dungeon to run. It replaces Magma's Breath and can drop a new face-bottom accessory: [pic:img.ico.0]{{https://cobodex.eu/en/item/30871|Elite Glitter's Faceguard|external}}, which serves as a direct replacement for Baryon's Fur, the dungeon also counts towards Nebulon's reforge material weekly quest, so it's the way to go to get the dedicated materials [pic:img.ico.1]Methane and [pic:img.ico.2]Metholone for the endgame Nebulon Suit Armor obtainable via Nebulon Raid. Alongside this dungeon theres also !Methane Mining Site! which is a one entry per day dungeon. It gives a high fixed amount of EXP on clear, while also giving a chance to get dock's accessory. Since you can enter to this dungeon with Tenebrous, its a good alternative to farm for those who don't have EXP gear or those who still cannot enter with Exascale."]
                     }
                 },
                 st: {
@@ -7794,11 +7883,14 @@ export const data = {
                         en: "Endgame"
                     },
                     content: {
-                        en: ["!Henir's Time and Space - High Entropy!","High Entropy is a new instance of Henir dungeon, that requires [tip:!5,000,000 CP!|!Min: 4,750,000 CP!] to enter. It goes back to how base Henir used to work: no resurrections, dying means you have to do all stages, and instead of Bethma - Elrianode bosses, you fight Abyss - Aporia Raid bosses with remixed mechanics. It has 5 stages and each stage rewards you with Fragments, up to 40 per week.","!Rewards!","You can trade High Entropy fragments for things such as Max Value L/T Type Circuits, or new Force Skills: {{https://cobodex.eu/en/item/43958|Eternal Dimension|external}} (which is a replacement for Eroding Energy), {{https://cobodex.eu/en/item/43959|Time Dilation|external}} and {{https://cobodex.eu/en/item/43960|Liminal Space|external}}."]
+                        en: ["!Henir's Time and Space - High Entropy!","High Entropy is a new instance of Henir dungeon. It goes back to how base Henir used to work: no resurrections, dying means you have to do all stages, and instead of Bethma - Elrianode bosses, you fight Abyss - Aporia Raid bosses with remixed mechanics. It has 5 stages and each stage rewards you with Fragments, up to 40 per week.","!Rewards!","You can trade High Entropy fragments for things such as Max Value L/T Type Circuits, or new Force Skills: {{https://cobodex.eu/en/item/43958|Eternal Dimension|external}} (which is a replacement for Eroding Energy), {{https://cobodex.eu/en/item/43959|Time Dilation|external}} and {{https://cobodex.eu/en/item/43960|Liminal Space|external}}."]
                     }
                 },
                 neb: {
                     img: {
+                        primary: [
+                            { src: "/images/nebulonrui.png", float: "left"}
+                        ],
                         ico: [
                             { src: "/images/blackfrag.webp", inline: true},
                             { src: "/images/glitterain.webp", inline: true},
@@ -7808,7 +7900,7 @@ export const data = {
                         ]
                     },
                     content: {
-                        en: ["!Nebulon Raid!","Nebulon Raid is a major raid that requires [tip:!6,000,000 CP!|!Min: 5,700,000 CP!] to enter. It consists of 5 dungeons: !T-Tree Solution!, !Bioweapon Shelter!, !Progressive Zone!, !Operation Undertow: Alpha! and !Operation Undertow: Omega!.","!Raid Rewards!","Clearing nebulon raid dungeons for the first time in a week rewards with [pic:img.ico.0]Black Fragments, those can be traded for [pic:img.ico.1]Glitterain Cores and [pic:img.ico.2]Nebulon Suit Protos.","!Accessories!: Clearing Progressive Zone can drop [pic:img.ico.3]{{https://cobodex.eu/en/item/30873|Tainted Spikehorn|external}} at fixed chances, and Clearing Operation Undertow: Omega can drop [pic:img.ico.4]{{https://cobodex.eu/en/item/30872|Glitter's Insignia|external}}. These 2 accs serve as replacements for Serpentium Raid accessory set.","!Armor!: Nebulon Raid features a new armor, the Nebulon Suit Armor. This armor is crafted by combining a Glitterain Core and a Nebulon Suit Proto via NPC Feta. Glitterain Cores and Protos can be crafted with black fragments, as mentioned before, but they can also be obtained via Auction in the Dark Elf Black Market.","Nebulon Suit Armor carries over the systems of the Exascale Armor, Circuits and Chips, has 5 sockets instead of 4 due to it being legendary quality, and feature a new system, called cartridges. (Refer to the Cartridges guide for info)"]
+                        en: ["!Nebulon Raid!","Nebulon Raid is a major raid. It consists of 5 dungeons: !T-Tree Solution!, !Bioweapon Shelter!, !Progressive Zone!, !Operation Undertow: Alpha! and !Operation Undertow: Omega!.","!Raid Rewards!","[pic:img.primary.0]Clearing nebulon raid dungeons for the first time in a week rewards with [pic:img.ico.0]Black Fragments, those can be traded for [pic:img.ico.1]Glitterain Cores and [pic:img.ico.2]Nebulon Suit Protos.","!Accessories!: Clearing Progressive Zone can drop [pic:img.ico.3]{{https://cobodex.eu/en/item/30873|Tainted Spikehorn|external}} at fixed chances, and Clearing Operation Undertow: Omega can drop [pic:img.ico.4]{{https://cobodex.eu/en/item/30872|Glitter's Insignia|external}}. These 2 accs serve as replacements for Serpentium Raid accessory set.","!Armor!: Nebulon Raid features a new armor, the Nebulon Suit Armor. This armor is crafted by combining a Glitterain Core and a Nebulon Suit Proto via NPC Feta. Glitterain Cores and Protos can be crafted with black fragments, as mentioned before, but they can also be obtained via Auction in the Dark Elf Black Market.","Nebulon Suit Armor carries over the systems of the Exascale Armor, Circuits and Chips, has 5 sockets instead of 4 due to it being legendary quality, and feature a new system, called cartridges. (Refer to the Cartridges guide for info)"]
                     }
                 },
                 tts: {

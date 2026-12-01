@@ -2,9 +2,11 @@
 <html lang="en">
     <head>
         <title>Hedgyhelper - Guides</title>
+        <script>document.documentElement.classList.add('page-preload');try{const m=document.cookie.split('; ').find(x=>x.startsWith('elhelper-mode='));if((m&&decodeURIComponent(m.split('=')[1])==='light')||(localStorage.getItem('elhelper-mode')==='light'))document.documentElement.classList.add('light-mode')}catch(e){}</script><script>window.addEventListener('load',function(){window.setTimeout(function(){document.documentElement.classList.remove('page-preload');document.documentElement.classList.add('page-reveal')},180)},{once:true});</script>
         <link rel="icon" type="image/png" href="/images/hedgy.png">
-        <link rel="stylesheet" href="main.css">
-        <link rel="stylesheet" href="homenav.css">
+        <link rel="stylesheet" href="main.css?v=2">
+        <link rel="stylesheet" href="homenav.css?v=2">
+        <link rel="stylesheet" href="themeelrios.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100;1,100&display=swap" rel="stylesheet">
@@ -33,7 +35,7 @@
                                 <label class="visually-hidden" id="guide-search-label" for="guide-search" data-translate="general.resource_search.guides">Search guides</label>
                                 <input class="resource-search" id="guide-search" type="search" aria-labelledby="guide-search-label" autocomplete="off" data-translate-placeholder="general.resource_search.placeholder" placeholder="Search guides">
                             </div>
-                            <p class="resource-search-status visually-hidden" id="guide-search-status" role="status" aria-live="polite"></p>
+                            <p class="resource-search-status" id="guide-search-status" role="status" aria-live="polite"></p>
                         </header>
                         <div class="guidetext">
                             <div id="guide-list" class="guide-list"></div>
@@ -50,7 +52,7 @@
         <script src="/nav.js"></script>
         <script type="module" src="/main.js"></script>
         <script type="module" src="/data.js"></script>
-        <script type="module" src="/translations.js"></script>
+        <script type="module" src="/translations.js?v=3"></script>
         <script type="module" src="/guide-data.js"></script>
         <script type="module" src="/guide-manager.js"></script>
     </body>

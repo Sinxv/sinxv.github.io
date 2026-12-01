@@ -111,6 +111,16 @@ const DUNGEONS = {
     'dungeon_2': { label: "Plegas' Reflection", baseExp: 12590253},
     'dungeon_3': { label: "Magma's Breath", baseExp: 22143539},
     'dungeon_4': { label: "Methane Loading Dock", baseExp: 49885911},
+    'dungeon_5': {
+        label: "Methane Mining Transport Route",
+        baseExp: 5000000000,
+        ignoresExpBoosts: true,
+        expBottles: [
+            { label: 'S', bonusExp: 4000000000 },
+            { label: 'M', bonusExp: 8000000000 },
+            { label: 'L', bonusExp: 12000000000 },
+        ],
+    },
 };
 
 const FALLBACK = {
@@ -132,6 +142,7 @@ const FALLBACK = {
     'ui.time_est': 'Time Estimate',
     'ui.runs_est': 'Runs Estimate',
     'ui.exp_per_run': 'EXP per Run',
+    'ui.days_needed': 'Days Needed (1 run per day)',
 };
 
 function t(path) {
@@ -155,16 +166,6 @@ const fmtCompact = (n) => {
 };
 
 export function renderERPCalculator(container) {
-    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
-        || window.matchMedia('(max-width: 768px)').matches;
-    if (isMobile) {
-        const msg = document.createElement('div');
-        msg.className = 'sim-mobile-disabled';
-        msg.textContent = t('ui.mobile_disabled');
-        container.appendChild(msg);
-        return null;
-    }
-
     const root = document.createElement('div');
     root.className = 'erp-root';
     root.innerHTML = `        
@@ -174,7 +175,7 @@ export function renderERPCalculator(container) {
                     <label>${t('ui.start_lv')}</label>
                     <div class="erp-big-input-wrap">
                         <input type="number" min="0" max="997" class="erp-big-input" data-ref="startLv" value="0">
-                        <input type="number" min="0" max="100" class="erp-small-pct" data-ref="startPct" placeholder="%">
+                        <input type="number" min="0" max="100" class="erp-small-pct" data-ref="startPct" placeholder="%" aria-label="${t('ui.start_pct')}">
                     </div>
                 </div>
                 <div class="erp-big-row">
@@ -189,9 +190,13 @@ export function renderERPCalculator(container) {
                     <label>${t('ui.dungeon')}</label>
                     <select class="erp-input erp-select" data-ref="dungeon"></select>
                 </div>
+                <div class="erp-row" data-ref="bossRow" style="display:none;">
+                    <label for="erp-boss">EXP bottle</label>
+                    <select class="erp-input erp-select" data-ref="boss"></select>
+                </div>
                 <div class="erp-row">
                     <label>${t('ui.clear_time')}</label>
-                    <input type="text" class="erp-input" data-ref="clearTime" value="01:30" maxlength="5" style="text-align:center;">
+                    <input type="text" class="erp-input" data-ref="clearTime" value="01:30" maxlength="5" inputmode="numeric" style="text-align:center;">
                 </div>
             </div>
         </div>
@@ -257,7 +262,7 @@ export function renderERPCalculator(container) {
         </div>
 
         <div class="erp-results erp-divider-top">
-            <div class="erp-res-box erp-res-split" style="grid-template-columns: 1fr 1fr 1fr;">
+            <div class="erp-res-box erp-res-split">
                 <div>
                     <div class="erp-res-title">${t('ui.req_exp')}</div>
                     <div class="erp-res-val erp-res-yellow" data-ref="resExp">0</div>
@@ -267,10 +272,17 @@ export function renderERPCalculator(container) {
                     <div class="erp-res-title">${t('ui.time_est')}</div>
                     <div class="erp-res-val erp-res-yellow" data-ref="resTime">0h 0m</div>
                 </div>
-                <div>
+                <div data-ref="runsBox">
                     <div class="erp-res-title">${t('ui.runs_est')}</div>
                     <div class="erp-res-val erp-res-yellow" data-ref="resRuns">0</div>
-                    <div class="erp-res-subtext" data-ref="resPerRun">EXP per Run: -</div>
+                </div>
+                <div data-ref="daysBox" style="display:none;">
+                    <div class="erp-res-title">${t('ui.days_needed')}</div>
+                    <div class="erp-res-val erp-res-yellow" data-ref="resDays">0</div>
+                </div>
+                <div>
+                    <div class="erp-res-title">${t('ui.exp_per_run')}</div>
+                    <div class="erp-res-val erp-res-yellow" data-ref="resPerRun">-</div>
                 </div>
             </div>
         </div>
@@ -280,17 +292,45 @@ export function renderERPCalculator(container) {
     const $ = (name) => root.querySelector(`[data-ref="${name}"]`);
     const els = {
         startLv: $('startLv'), startPct: $('startPct'), targetLv: $('targetLv'),
-        dungeon: $('dungeon'), clearTime: $('clearTime'),
+        dungeon: $('dungeon'), boss: $('boss'), bossRow: $('bossRow'), clearTime: $('clearTime'),
         expStat: $('expStat'), fieldBuff: $('fieldBuff'), eventBuff: $('eventBuff'),
         mvp: $('mvp'), guildBuff: $('guildBuff'), expMedal: $('expMedal'), guildSkill: $('guildSkill'),
         randMission: $('randMission'), rmMultiplier: $('rmMultiplier'),
         resExp: $('resExp'), resExpT: $('resExpT'), resTime: $('resTime'), 
-        resRuns: $('resRuns'), resPerRun: $('resPerRun')
+        resRuns: $('resRuns'), resPerRun: $('resPerRun'),
+        runsBox: $('runsBox'), daysBox: $('daysBox'), resDays: $('resDays')
     };
+
+    root.querySelectorAll('.erp-row, .erp-big-row').forEach(row => {
+        const label = row.querySelector('label');
+        const input = row.querySelector('input:not([type="checkbox"]), select');
+        if (label && input) {
+            input.id = `erp-${input.dataset.ref}`;
+            label.htmlFor = input.id;
+        }
+    });
+    els.rmMultiplier.setAttribute('aria-label', `${t('ui.random_mission')} multiplier`);
 
     Object.entries(DUNGEONS).forEach(([key, d]) => {
         els.dungeon.add(new Option(d.label, key));
     });
+    DUNGEONS.dungeon_5.expBottles.forEach((bottle, index) => {
+        els.boss.add(new Option(bottle.label, index));
+    });
+
+    function updateDungeonOptions() {
+        const ignoresExpBoosts = DUNGEONS[els.dungeon.value]?.ignoresExpBoosts;
+        els.bossRow.style.display = ignoresExpBoosts ? '' : 'none';
+        els.runsBox.style.display = ignoresExpBoosts ? 'none' : '';
+        els.daysBox.style.display = ignoresExpBoosts ? '' : 'none';
+        els.resTime.closest('.erp-res-split > div').style.display = ignoresExpBoosts ? 'none' : '';
+        root.querySelectorAll('.erp-section').forEach(section => {
+            section.style.display = ignoresExpBoosts ? 'none' : '';
+        });
+        root.querySelectorAll('[data-ref="expStat"], [data-ref="fieldBuff"], [data-ref="eventBuff"], [data-ref="mvp"], [data-ref="guildBuff"], [data-ref="expMedal"], [data-ref="guildSkill"], [data-ref="randMission"], [data-ref="rmMultiplier"]').forEach(input => {
+            input.disabled = Boolean(ignoresExpBoosts);
+        });
+    }
 
     // Format clearTime input as MM:SS
     els.clearTime.addEventListener('input', (e) => {
@@ -322,6 +362,7 @@ export function renderERPCalculator(container) {
         const startPct = clamp(parseFloat(els.startPct.value) || 0, 0, 100);
         const targetLv = parseInt(els.targetLv.value, 10) || 0;
         const dungeonKey = els.dungeon.value;
+        updateDungeonOptions();
         const clearTimeSecs = Math.max(1, getClearTimeInSeconds());
 
         if (targetLv <= startLv || startLv >= EXP_TABLE.length - 1) {
@@ -329,7 +370,8 @@ export function renderERPCalculator(container) {
             els.resExpT.textContent = '(0T)';
             els.resTime.textContent = '0h 0m';
             els.resRuns.textContent = '0';
-            els.resPerRun.textContent = 'EXP per Run: 0';
+            els.resDays.textContent = '0';
+            els.resPerRun.textContent = '-';
             return;
         }
 
@@ -345,21 +387,29 @@ export function renderERPCalculator(container) {
         }
 
         // 2. EXP per Run
-        const B = DUNGEONS[dungeonKey].baseExp;
-        const MVP = els.mvp.checked ? 0.1 : 0;
-        const C = 0.3; 
-        const M = els.expMedal.checked ? 1.0 : 0;
-        const E = parseFloat(els.eventBuff.value);
-        const S = parseFloat(els.fieldBuff.value) / 100; 
-        const GC = els.guildBuff.checked ? 0.5 : 0; 
-        const STAT = parseFloat(els.expStat.value) / 100;
-        const GS = els.guildSkill.checked ? 0.15 : 0; 
-        
-        const baseMult = (1 + MVP + C + M + E + S + GC) * (1 + STAT + GS + GC);
-        let expPerRun = B * baseMult;
+        const dungeon = DUNGEONS[dungeonKey];
+        let expPerRun;
+        if (dungeon.ignoresExpBoosts) {
+            const bottles = dungeon.expBottles;
+            const bottle = bottles[Number(els.boss.value)] || bottles[0];
+            expPerRun = dungeon.baseExp + bottle.bonusExp;
+        } else {
+            const B = dungeon.baseExp;
+            const MVP = els.mvp.checked ? 0.1 : 0;
+            const C = 0.3;
+            const M = els.expMedal.checked ? 1.0 : 0;
+            const E = parseFloat(els.eventBuff.value);
+            const S = parseFloat(els.fieldBuff.value) / 100;
+            const GC = els.guildBuff.checked ? 0.5 : 0;
+            const STAT = parseFloat(els.expStat.value) / 100;
+            const GS = els.guildSkill.checked ? 0.15 : 0;
 
-        if (els.randMission.checked) {
-            expPerRun *= parseFloat(els.rmMultiplier.value);
+            const baseMult = (1 + MVP + C + M + E + S + GC) * (1 + STAT + GS + GC);
+            expPerRun = B * baseMult;
+
+            if (els.randMission.checked) {
+                expPerRun *= parseFloat(els.rmMultiplier.value);
+            }
         }
 
 
@@ -377,7 +427,8 @@ export function renderERPCalculator(container) {
         els.resExpT.textContent = `(${fmtCompact(totalRequiredExp)})`;
         els.resRuns.textContent = fmt(Math.ceil(runsNeeded));
         els.resTime.textContent = `${fmt(days)}d ${fmt(hours)}h ${fmt(mins)}m`;
-        els.resPerRun.textContent = `EXP per Run: ${fmtCompact(expPerRun)}`;
+        els.resDays.textContent = fmt(Math.ceil(runsNeeded));
+        els.resPerRun.textContent = fmtCompact(expPerRun);
     }
 
     root.querySelectorAll('input, select').forEach(el => {
@@ -385,6 +436,7 @@ export function renderERPCalculator(container) {
         el.addEventListener('change', calculate);
     });
 
+    els.dungeon.addEventListener('change', updateDungeonOptions);
     calculate();
     return root;
 }

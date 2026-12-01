@@ -1,4 +1,22 @@
 document.addEventListener("DOMContentLoaded", () => {
+    function readPreference(name) {
+        try {
+            const stored = localStorage.getItem(name);
+            if (stored !== null) return stored;
+        } catch (_) {}
+        const match = document.cookie.split('; ').find((item) => item.startsWith(`${name}=`));
+        return match ? decodeURIComponent(match.slice(name.length + 1)) : null;
+    }
+
+    function savePreference(name, value) {
+        try {
+            localStorage.setItem(name, value);
+        } catch (_) {}
+        if (readPreference("elhelper-cookie-consent") === "accept") {
+            document.cookie = `${name}=${encodeURIComponent(value)}; max-age=31536000; path=/; samesite=lax`;
+        }
+    }
+
     // Overlay for mobile menu
     const overlay = document.createElement("div");
     overlay.id = "nav-overlay";
@@ -16,19 +34,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateNavigationLabels() {
         const labels = getNavLabels();
-        const desktopHome = navDesktop.querySelector('a[href="/index.html"] li');
-        const desktopProgression = navDesktop.querySelector('a[href="/prog/s1.html"] li');
-        const desktopGuides = navDesktop.querySelector('a[href="/guides.html"] li');
-        const desktopCalculators = navDesktop.querySelector('a[href="/calculators.html"] li');
+        const desktopHome = navDesktop.querySelector('a[href="/index.html"]');
+        const desktopProgression = navDesktop.querySelector('a[href="/prog/s1.html"]');
+        const desktopGuides = navDesktop.querySelector('a[href="/guides.html"]');
+        const desktopCalculators = navDesktop.querySelector('a[href="/calculators.html"]');
         if (desktopHome) desktopHome.textContent = labels.home;
         if (desktopProgression) desktopProgression.textContent = labels.progression;
         if (desktopGuides) desktopGuides.textContent = labels.guides;
         if (desktopCalculators) desktopCalculators.textContent = labels.calculators;
 
-        const mobileHome = navMobile.querySelector('a[href="/index.html"] li');
-        const mobileProgression = navMobile.querySelector('a[href="/prog/s1.html"] li');
-        const mobileGuides = navMobile.querySelector('a[href="/guides.html"] li');
-        const mobileCalculators = navMobile.querySelector('a[href="/calculators.html"] li');
+        const mobileHome = navMobile.querySelector('a[href="/index.html"]');
+        const mobileProgression = navMobile.querySelector('a[href="/prog/s1.html"]');
+        const mobileGuides = navMobile.querySelector('a[href="/guides.html"]');
+        const mobileCalculators = navMobile.querySelector('a[href="/calculators.html"]');
         if (mobileHome) mobileHome.textContent = labels.home;
         if (mobileProgression) mobileProgression.textContent = labels.progression;
         if (mobileGuides) mobileGuides.textContent = labels.guides;
@@ -38,14 +56,16 @@ document.addEventListener("DOMContentLoaded", () => {
     // Desktop nav
     const navDesktop = document.createElement("nav");
     navDesktop.id = "main-nav-desktop";
+    navDesktop.setAttribute("aria-label", "Main navigation");
     const labels = getNavLabels();
     navDesktop.innerHTML = `
       <ul>
-        <a href="/index.html"><li>${labels.home}</li></a>
-        <a href="/prog/s1.html"><li id="spec">${labels.progression}</li></a>
-        <a href="/guides.html"><li>${labels.guides}</li></a>
-        <a href="/calculators.html"><li>${labels.calculators}</li></a>
-        <div class="settings-icon" id="settings-icon-desktop"></div>
+        <li><a href="/index.html">${labels.home}</a></li>
+        <li class="nav-progression"><a href="/prog/s1.html">${labels.progression}</a></li>
+        <li><a href="/guides.html">${labels.guides}</a></li>
+        <li><a href="/calculators.html">${labels.calculators}</a></li>
+        <li class="navigation-theme"><button type="button" class="theme-toggle" id="theme-toggle-desktop" aria-label="Toggle light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg></button></li>
+        <li class="navigation-settings"><button type="button" class="settings-icon" id="settings-icon-desktop" aria-label="Open settings"><img class="settings-icon-image" src="/images/gear-white.svg" alt="" aria-hidden="true"></button></li>
       </ul>
     `;
     document.body.prepend(navDesktop);
@@ -53,16 +73,20 @@ document.addEventListener("DOMContentLoaded", () => {
     // Mobile nav (hamburger)
     const navMobile = document.createElement("nav");
     navMobile.id = "main-nav-mobile";
+    navMobile.setAttribute("aria-label", "Main navigation");
     navMobile.innerHTML = `
     <div class="menu-bar">
-        <div class="menu-icon" id="menu-icon"></div>
+        <button type="button" class="menu-icon" id="menu-icon" aria-label="Open navigation menu" aria-expanded="false" aria-controls="hamburger-nav"></button>
     </div>
-    <div class="hamburger-nav" id="hamburger-nav">
-        <div class="settings-icon" id="settings-icon-mobile"></div>
-        <a href="/index.html"><li>${labels.home}</li></a>
-        <a href="/prog/s1.html"><li id="spec">${labels.progression}</li></a>
-        <a href="/guides.html"><li>${labels.guides}</li></a>
-        <a href="/calculators.html"><li>${labels.calculators}</li></a>
+    <div class="hamburger-nav" id="hamburger-nav" aria-label="Site pages">
+        <button type="button" class="theme-toggle" id="theme-toggle-mobile" aria-label="Toggle light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg></button>
+        <button type="button" class="settings-icon" id="settings-icon-mobile" aria-label="Open settings"><img class="settings-icon-image" src="/images/gear-white.svg" alt="" aria-hidden="true"></button>
+        <ul>
+            <li><a href="/index.html">${labels.home}</a></li>
+            <li class="nav-progression"><a href="/prog/s1.html">${labels.progression}</a></li>
+            <li><a href="/guides.html">${labels.guides}</a></li>
+            <li><a href="/calculators.html">${labels.calculators}</a></li>
+        </ul>
     </div>
 `;
     document.body.prepend(navMobile);
@@ -70,11 +94,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateNavigationLabels();
 
     // Settings icon positions
-    document.getElementById("settings-icon-desktop").style.position = "absolute";
-    document.getElementById("settings-icon-desktop").style.right = "25px";
-    document.getElementById("settings-icon-desktop").style.top = "14px";
-    document.getElementById("settings-icon-desktop").style.zIndex = "101";
-
     document.getElementById("settings-icon-mobile").style.position = "fixed";
     document.getElementById("settings-icon-mobile").style.right = "25px";
     document.getElementById("settings-icon-mobile").style.top = "22px";
@@ -91,11 +110,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 overlay.classList.remove("open");
                 document.body.style.overflow = "";
                 menuBar.classList.remove('no-pointer');
+                menuIcon.setAttribute("aria-expanded", "false");
             } else {
                 hamburgerNav.classList.add("open");
                 overlay.classList.add("open");
                 document.body.style.overflow = "hidden";
                 menuBar.classList.add('no-pointer');
+                menuIcon.setAttribute("aria-expanded", "true");
                 Array.from(hamburgerNav.children).forEach((el, i) => {
                     el.style.setProperty('--delay', `${0.1 + i * 0.08}s`);
                 });
@@ -111,6 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
             document.body.style.overflow = "";
             const menuBar = document.querySelector('.menu-bar');
             menuBar.classList.remove('no-pointer');
+            menuIcon.setAttribute("aria-expanded", "false");
         } catch (err) {
             console.error('[ERROR] overlay click handler:', err);
         }
@@ -128,6 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 hamburgerNav.classList.remove("open");
                 overlay.classList.remove("open");
                 document.body.style.overflow = "";
+                menuIcon.setAttribute("aria-expanded", "false");
             }
         } catch (err) {
             console.error('[ERROR] handleNavVisibility:', err);
@@ -138,16 +161,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Settings popup logic (shared for both icons)
     function updateGearIcon() {
-        const isLight = localStorage.getItem("elhelper-mode") === "light";
-        document.getElementById("settings-icon-desktop").style.backgroundImage = `url('/images/gear-${isLight ? 'black' : 'white'}.png')`;
-        document.getElementById("settings-icon-desktop").style.backgroundColor = isLight ? "#fff" : "#222";
+        const isLight = readPreference("elhelper-mode") === "light";
+        document.body.classList.toggle("light-mode", isLight);
+        document.documentElement.classList.toggle("light-mode", isLight);
+        const desktopGear = document.getElementById("settings-icon-desktop");
+        const mobileGear = document.getElementById("settings-icon-mobile");
+        if (desktopGear) {
+            desktopGear.style.backgroundColor = isLight ? "#f1f1f5" : "#343440";
+            desktopGear.style.color = isLight ? "#20202a" : "#f2f2f5";
+            desktopGear.querySelector('.settings-icon-image')?.setAttribute('src', isLight ? '/images/gear-black.svg' : '/images/gear-white.svg');
+        }
         navDesktop.style.backgroundColor = isLight ? "#fff" : "#282832";
-        document.getElementById("settings-icon-mobile").style.backgroundImage = `url('/images/gear-${isLight ? 'black' : 'white'}.png')`;
-        document.getElementById("settings-icon-mobile").style.backgroundColor = isLight ? "#fff" : "#222";
+        if (mobileGear) {
+            mobileGear.style.backgroundColor = isLight ? "#f1f1f5" : "#343440";
+            mobileGear.style.color = isLight ? "#20202a" : "#f2f2f5";
+            mobileGear.querySelector('.settings-icon-image')?.setAttribute('src', isLight ? '/images/gear-black.svg' : '/images/gear-white.svg');
+        }
+        document.querySelectorAll('.theme-toggle').forEach((button) => {
+            button.style.backgroundColor = isLight ? "#f1f1f5" : "#343440";
+            button.style.color = isLight ? "#20202a" : "#f2f2f5";
+        });
     }
     
     function updateMenuIcon() {
-        const isLight = localStorage.getItem("elhelper-mode") === "light";
+        const isLight = readPreference("elhelper-mode") === "light";
         menuIcon.style.backgroundImage = `url('/images/menu-${isLight ? 'black' : 'white'}.png')`;
         menuIcon.style.width = "40px";
         menuIcon.style.height = "40px";
@@ -158,6 +195,26 @@ document.addEventListener("DOMContentLoaded", () => {
     
     updateMenuIcon();
     updateGearIcon();
+
+    function applyThemeMode(isLight) {
+        savePreference("elhelper-mode", isLight ? "light" : "dark");
+        document.body.classList.toggle("light-mode", isLight);
+        document.documentElement.classList.toggle("light-mode", isLight);
+        updateMenuIcon();
+        updateGearIcon();
+        document.querySelectorAll('.theme-toggle').forEach((button) => {
+            button.setAttribute('aria-pressed', String(isLight));
+            button.dataset.theme = isLight ? 'light' : 'dark';
+        });
+    }
+
+    document.querySelectorAll('.theme-toggle').forEach((button) => {
+        button.setAttribute('aria-pressed', String(readPreference("elhelper-mode") === "light"));
+        button.addEventListener('click', () => {
+            button.blur();
+            applyThemeMode(readPreference("elhelper-mode") !== "light");
+        });
+    });
 
     window.addEventListener("storage", (e) => {
         if (e.key === "elhelper-mode") {
@@ -171,41 +228,42 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     function getSettingsHTML() {
-        const savedLang = localStorage.getItem("elhelper-lang") || "en";
-        const isLight = localStorage.getItem("elhelper-mode") === "light";
-        const savedRegion = localStorage.getItem("elhelper-region") || "default";
-        const nerdMode = localStorage.getItem("elhelper-nerd-mode") === "true";
+        const savedLang = readPreference("elhelper-lang") || "en";
+        const savedRegion = readPreference("elhelper-region") || "default";
+        const nerdMode = readPreference("elhelper-nerd-mode") === "true";
         
         return `
-            <label for="lang-select">Language:</label>
-            <select id="lang-select">
-                <option value="en" ${savedLang === 'en' ? 'selected' : ''}>English</option>
-                <option value="es" ${savedLang === 'es' ? 'selected' : ''}>Español (WIP)</option>
-                <option value="kr" ${savedLang === 'kr' ? 'selected' : ''}>한국어 (WIP)</option>
-                <option value="jp" disabled ${savedLang === 'jp' ? 'selected' : ''}>日本語</option>
-                <option value="br" disabled ${savedLang === 'br' ? 'selected' : ''}>Português</option>
-            </select>
-            
-            <label for="region-select">Server Region:</label>
-            <select id="region-select">
-                <option value="default" ${savedRegion === 'default' ? 'selected' : ''}>Default (EU/KR/JP/CN)</option>
-                <option value="na" ${savedRegion === 'na' ? 'selected' : ''}>NA/INT</option>
-            </select>
-            
-            <label for="mode-switch">Light Mode:</label>
-            <label class="switch">
-                <input type="checkbox" id="mode-switch" ${isLight ? 'checked' : ''}>
-                <span class="slider"></span>
-            </label>
-            
-            <label for="nerd-mode-switch">Nerd Mode:</label>
-            <label class="switch">
-                <input type="checkbox" id="nerd-mode-switch" ${nerdMode ? 'checked' : ''}>
-                <span class="slider"></span>
-            </label>
-            <small style="color: #888; font-size: 11px;">
-                Shows detailed stat tables and advanced info.
-            </small>
+            <div class="settings-header">
+                <span>Preferences</span>
+                <small>Display &amp; data</small>
+            </div>
+            <div class="settings-section">
+                <label for="lang-select">Language</label>
+                <select id="lang-select">
+                    <option value="en" ${savedLang === 'en' ? 'selected' : ''}>English</option>
+                    <option value="es" ${savedLang === 'es' ? 'selected' : ''}>Español (WIP)</option>
+                    <option value="kr" ${savedLang === 'kr' ? 'selected' : ''}>한국어 (WIP)</option>
+                    <option value="jp" disabled ${savedLang === 'jp' ? 'selected' : ''}>日本語</option>
+                    <option value="br" disabled ${savedLang === 'br' ? 'selected' : ''}>Português</option>
+                </select>
+            </div>
+            <div class="settings-section">
+                <label for="region-select">Server Region</label>
+                <select id="region-select">
+                    <option value="default" ${savedRegion === 'default' ? 'selected' : ''}>Default (EU/KR/JP/CN)</option>
+                    <option value="na" ${savedRegion === 'na' ? 'selected' : ''}>NA/INT</option>
+                </select>
+            </div>
+            <div class="settings-section settings-toggle-section">
+                <div>
+                    <label for="nerd-mode-switch">Nerd Mode</label>
+                    <small>Detailed stat tables and advanced info</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="nerd-mode-switch" ${nerdMode ? 'checked' : ''}>
+                    <span class="slider"></span>
+                </label>
+            </div>
         `;
     }
 
@@ -227,7 +285,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (regionSelect) {
             regionSelect.addEventListener("change", (e) => {
                 const region = e.target.value;
-                localStorage.setItem("elhelper-region", region);
+                savePreference("elhelper-region", region);
                 
                 if (window.translationManager) {
                     window.translationManager.applyTranslations();
@@ -246,7 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (modeSwitch) {
             modeSwitch.addEventListener("change", (e) => {
                 const isLight = e.target.checked;
-                localStorage.setItem("elhelper-mode", isLight ? "light" : "dark");
+                savePreference("elhelper-mode", isLight ? "light" : "dark");
                 if (isLight) {
                     document.body.classList.add("light-mode");
                 } else {
@@ -260,7 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (nerdModeSwitch) {
             nerdModeSwitch.addEventListener("change", (e) => {
                 const enabled = e.target.checked;
-                localStorage.setItem("elhelper-nerd-mode", enabled ? "true" : "false");
+                savePreference("elhelper-nerd-mode", enabled ? "true" : "false");
                 
                 // Re-open current guide to refresh tables
                 const openOverlay = document.getElementById('guide-modal-overlay');
@@ -318,7 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     hamburgerNav.classList.add("settings-open");
                     if (!settingsMenu) {
                         let menu = document.createElement("div");
-                        menu.className = "settings-menu";
+                        menu.className = "settings-popup";
                         menu.innerHTML = getSettingsHTML();
                         hamburgerNav.appendChild(menu);
                         bindSettingsEvents(menu);
@@ -337,6 +395,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 hamburgerNav.classList.add("open");
                 overlay.classList.add("open");
                 document.body.style.overflow = "hidden";
+                menuIcon.setAttribute("aria-expanded", "true");
                 Array.from(hamburgerNav.children).forEach((el, i) => {
                     el.style.setProperty('--delay', `${0.1 + i * 0.08}s`);
                 });
@@ -354,7 +413,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // --- EVENT BINDINGS ---
-    document.getElementById("settings-icon-desktop").addEventListener("click", () => {
+    document.getElementById("settings-icon-desktop").addEventListener("click", (event) => {
+        event.stopPropagation();
         try {
             if (window.innerWidth > 900) {
                 showSettingsPopupPC();
@@ -364,13 +424,32 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
     
-    document.getElementById("settings-icon-mobile").addEventListener("click", () => {
+    document.getElementById("settings-icon-mobile").addEventListener("click", (event) => {
+        event.stopPropagation();
         try {
             if (window.innerWidth <= 900) {
                 toggleSettingsMenuMobile();
             }
         } catch (err) {
             console.error('[ERROR] settings-icon-mobile click handler:', err);
+        }
+    });
+
+    hamburgerNav.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+            hamburgerNav.classList.remove("open");
+            overlay.classList.remove("open");
+            document.body.style.overflow = "";
+            menuIcon.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && hamburgerNav.classList.contains("open")) {
+            hamburgerNav.classList.remove("open", "settings-open");
+            overlay.classList.remove("open");
+            document.body.style.overflow = "";
+            menuIcon.setAttribute("aria-expanded", "false");
         }
     });
 
@@ -382,4 +461,58 @@ document.addEventListener("DOMContentLoaded", () => {
             popup.remove();
         }
     });
+
+    function setCookiePreference(name, value) {
+        document.cookie = `${name}=${encodeURIComponent(value)}; max-age=31536000; path=/; samesite=lax`;
+    }
+
+    function clearPreferenceCookies() {
+        ['elhelper-mode', 'elhelper-lang', 'elhelper-region', 'elhelper-nerd-mode', 'elhelper-cookie-consent']
+            .forEach((name) => {
+                document.cookie = `${name}=; max-age=0; path=/; samesite=lax`;
+            });
+    }
+
+    function showCookieConsent() {
+        if (readPreference("elhelper-cookie-consent")) return;
+
+        const overlay = document.createElement("div");
+        overlay.className = "cookie-consent-overlay";
+        overlay.innerHTML = `
+            <section class="cookie-consent" role="dialog" aria-modal="true" aria-labelledby="cookie-consent-title">
+                <div>
+                    <h2 id="cookie-consent-title">Cookie preferences</h2>
+                    <p>We use storage to remember display preferences and keep this site working consistently.</p>
+                </div>
+                <div class="cookie-consent-actions">
+                    <button type="button" class="cookie-consent-reject" data-cookie-choice="reject">Reject</button>
+                    <button type="button" class="cookie-consent-necessary" data-cookie-choice="necessary">Only necessary</button>
+                    <button type="button" class="cookie-consent-accept" data-cookie-choice="accept">Accept all</button>
+                </div>
+            </section>
+        `;
+        document.body.appendChild(overlay);
+
+        overlay.querySelectorAll('[data-cookie-choice]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const choice = button.dataset.cookieChoice;
+                if (choice === 'accept') {
+                    setCookiePreference('elhelper-cookie-consent', 'accept');
+                    ['elhelper-mode', 'elhelper-lang', 'elhelper-region', 'elhelper-nerd-mode'].forEach((name) => {
+                        const value = readPreference(name);
+                        if (value !== null) setCookiePreference(name, value);
+                    });
+                } else if (choice === 'necessary') {
+                    clearPreferenceCookies();
+                    setCookiePreference('elhelper-cookie-consent', 'necessary');
+                } else {
+                    clearPreferenceCookies();
+                    setCookiePreference('elhelper-cookie-consent', 'reject');
+                }
+                overlay.remove();
+            });
+        });
+    }
+
+    showCookieConsent();
 });

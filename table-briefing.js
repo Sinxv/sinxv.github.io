@@ -154,6 +154,9 @@
                 this.classList.remove('collapsed');
                 table.querySelectorAll('tr:not(:first-child)').forEach(row => {
                     row.style.display = '';
+                    row.classList.remove('table-row-enter');
+                    void row.offsetWidth;
+                    row.classList.add('table-row-enter');
                 });
                 // Re-apply briefing if needed
                 applyBriefing(table);

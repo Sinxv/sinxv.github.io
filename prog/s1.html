@@ -2,9 +2,11 @@
 <html lang="en">
     <head>
         <title>Hedgyhelper - Game Progression</title>
+        <script>document.documentElement.classList.add('page-preload');try{const m=document.cookie.split('; ').find(x=>x.startsWith('elhelper-mode='));if((m&&decodeURIComponent(m.split('=')[1])==='light')||(localStorage.getItem('elhelper-mode')==='light'))document.documentElement.classList.add('light-mode')}catch(e){}</script><script>window.addEventListener('load',function(){window.setTimeout(function(){document.documentElement.classList.remove('page-preload');document.documentElement.classList.add('page-reveal')},180)},{once:true});</script>
         <link rel="icon" type="image/png" href="/images/hedgy.png">
-        <link rel="stylesheet" href="../homenav.css">
-        <link rel="stylesheet" href="../main.css">
+        <link rel="stylesheet" href="../homenav.css?v=2">
+        <link rel="stylesheet" href="../main.css?v=2">
+        <link rel="stylesheet" href="../themeelrios.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100;1,100&display=swap" rel="stylesheet">
@@ -18,6 +20,7 @@
                 <div class="banner" id="s1" aria-hidden="true"></div>
                 <header class="guidetitle">
                     <h1 data-translate="general.gp_title"></h1>
+                    <p class="progression-intro" data-translate="general.progression_intro"></p>
                 </header>
                 <hr class="q2q4divider">
                 <div class="trueguide progression-layout">
@@ -93,11 +96,11 @@
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
-                                    <img src="/images/disclaimer.png">
+                                    <img src="/images/disclaimer.png" alt="">
                                 </div>
                                 <div class="guideref-info">
                                     <span class="guide-disclaimer-header" data-translate="general.guidedisclaimer.title"></span>
-                                    <div class="guide-open-a" data-guide-id="socketing" data-translate="general.guidedisclaimer.elrianode.link1"></div>
+                                    <button type="button" class="guide-open-a" data-guide-id="socketing" data-translate="general.guidedisclaimer.elrianode.link1"></button>
                                 </div>
                             </div>
                         </div>
@@ -118,41 +121,42 @@
                             </thead>
                             <tbody>
                             <tr>
-                                <td><img src="/images/items/HHI.png"><span data-translate="stage2.tables.forces.forcename.hh">Head Hunter</span></td>
-                                <td><span data-translate="stage2.tables.forces.tiers.t1effects.hh"></span></td>
-                                <td><span data-translate="stage2.tables.forces.tiers.t2effects.hh"></span></td>
-                                <td><span data-translate="stage2.tables.forces.tiers.t3effects.hh"></span></td>
+                                <td><img src="/images/items/HHI.png" alt=""><span data-translate="stage2.tables.forces.forcename.hh">Head Hunter</span></td>
+                                <td><span class="progression-force-tier-label" data-translate="stage2.tables.forces.headers.h2"></span><span data-translate="stage2.tables.forces.tiers.t1effects.hh"></span></td>
+                                <td><span class="progression-force-tier-label" data-translate="stage2.tables.forces.headers.h3"></span><span data-translate="stage2.tables.forces.tiers.t2effects.hh"></span></td>
+                                <td><span class="progression-force-tier-label" data-translate="stage2.tables.forces.headers.h4"></span><span data-translate="stage2.tables.forces.tiers.t3effects.hh"></span></td>
                             </tr>
                             <tr>
-                                <td><img src="/images/items/EEI.png"><span data-translate="stage2.tables.forces.forcename.ee">Eroding Energy</span></td>
-                                <td><span data-translate="stage2.tables.forces.tiers.t1effects.ee"></span></td>
-                                <td><span data-translate="stage2.tables.forces.tiers.t2effects.ee"></span></td>
-                                <td><span data-translate="stage2.tables.forces.tiers.t3effects.ee"></span></td>
+                                <td><img src="/images/items/EEI.png" alt=""><span data-translate="stage2.tables.forces.forcename.ee">Eroding Energy</span></td>
+                                <td><span class="progression-force-tier-label" data-translate="stage2.tables.forces.headers.h2"></span><span data-translate="stage2.tables.forces.tiers.t1effects.ee"></span></td>
+                                <td><span class="progression-force-tier-label" data-translate="stage2.tables.forces.headers.h3"></span><span data-translate="stage2.tables.forces.tiers.t2effects.ee"></span></td>
+                                <td><span class="progression-force-tier-label" data-translate="stage2.tables.forces.headers.h4"></span><span data-translate="stage2.tables.forces.tiers.t3effects.ee"></span></td>
                             </tr>
                             <tr>
-                                <td><img src="/images/items/IAI.png"><span data-translate="stage2.tables.forces.forcename.ia">Illipia's Aura</span></td>
-                                <td><span data-translate="stage2.tables.forces.tiers.t1effects.ia"></span></td>
-                                <td><span data-translate="stage2.tables.forces.tiers.t2effects.ia"></span></td>
-                                <td><span data-translate="stage2.tables.forces.tiers.t3effects.ia"></span></td>
+                                <td><img src="/images/items/IAI.png" alt=""><span data-translate="stage2.tables.forces.forcename.ia">Illipia's Aura</span></td>
+                                <td><span class="progression-force-tier-label" data-translate="stage2.tables.forces.headers.h2"></span><span data-translate="stage2.tables.forces.tiers.t1effects.ia"></span></td>
+                                <td><span class="progression-force-tier-label" data-translate="stage2.tables.forces.headers.h3"></span><span data-translate="stage2.tables.forces.tiers.t2effects.ia"></span></td>
+                                <td><span class="progression-force-tier-label" data-translate="stage2.tables.forces.headers.h4"></span><span data-translate="stage2.tables.forces.tiers.t3effects.ia"></span></td>
                             </tr>
                             </tbody>
                         </table>
+                        <div class="progression-force-cards" aria-label="Force skill tiers"></div>
                         </div>
 
-                        <h3 id="varnimyr" class="progression-region-title" data-translate="general.progression_subhref.varnimyr"></h3>
+                        <h3 id="varnimyr" class="progression-region-title" data-translate="general.progression_subhref.varnimyr" data-quest="Entering Varnimyr" data-unlock-condition="Clearing Forgotten Elrian Sanctum once."></h3>
                         <div class="guidetext progression-inline-title" data-multiline="stage3.sections.varnimyr.content"></div>
                         <div class="guidetext" data-multiline="stage3.sections.foj.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
-                                    <img src="/images/disclaimer.png">
+                                    <img src="/images/disclaimer.png" alt="">
                                 </div>
                                 <div class="guideref-info">
                                     <span class="guide-disclaimer-header" data-translate="general.guidedisclaimer.title"></span>
-                                    <div class="guide-open-a" data-guide-id="ctohf" data-translate="general.guidedisclaimer.varnimyr.link1"></div>
-                                    <div class="guide-open-a" data-guide-id="ned" data-translate="general.guidedisclaimer.varnimyr.link2"></div>
-                                    <div class="guide-open-a" data-guide-id="ccof" data-translate="general.guidedisclaimer.varnimyr.link3"></div>
-                                    <div class="guide-open-a" data-guide-id="mystic_enhancement" data-translate="general.guidedisclaimer.varnimyr.link4"></div>
+                                    <button type="button" class="guide-open-a" data-guide-id="ctohf" data-translate="general.guidedisclaimer.varnimyr.link1"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="ned" data-translate="general.guidedisclaimer.varnimyr.link2"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="ccof" data-translate="general.guidedisclaimer.varnimyr.link3"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="mystic_enhancement" data-translate="general.guidedisclaimer.varnimyr.link4"></button>
                                 </div>
                             </div>
                         </div>
@@ -163,31 +167,31 @@
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
-                                    <img src="/images/disclaimer.png">
+                                    <img src="/images/disclaimer.png" alt="">
                                 </div>
                                 <div class="guideref-info">
                                     <span class="guide-disclaimer-header" data-translate="general.guidedisclaimer.title"></span>
-                                    <div class="guide-open-a" data-guide-id="artifact_system" data-translate="general.guidedisclaimer.masterroad.link1"></div>
+                                    <button type="button" class="guide-open-a" data-guide-id="artifact_system" data-translate="general.guidedisclaimer.masterroad.link1"></button>
                                 </div>
                             </div>
                         </div>
 
-                        <h3 id="pruinaum" class="progression-region-title" data-translate="general.progression_subhref.pruinaum"></h3>
+                        <h3 id="pruinaum" class="progression-region-title" data-translate="general.progression_subhref.pruinaum" data-quest="Entering Pruinaum" data-unlock-condition="Clearing any Rigomor dungeon."></h3>
                         <div class="guidetext progression-inline-title" data-multiline="stage4.sections.pruinaum.content"></div>
                         <div class="guidetext" data-multiline="stage4.sections.vos.content"></div>
-                        <h3 id="pruinaum-outskirts" class="progression-region-title" data-translate="general.progression_subhref.pruinaum_outskirts"></h3>
+                        <h3 id="pruinaum-outskirts" class="progression-region-title" data-translate="general.progression_subhref.pruinaum_outskirts" data-quest="Entering Pruinaum Outskirts" data-unlock-condition="Clearing any Pruinaum dungeon."></h3>
                         <div class="guidetext progression-inline-title" data-multiline="stage4.sections.pruiout.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
-                                    <img src="/images/disclaimer.png">
+                                    <img src="/images/disclaimer.png" alt="">
                                 </div>
                                 <div class="guideref-info">
                                     <span class="guide-disclaimer-header" data-translate="general.guidedisclaimer.title"></span>
-                                    <div class="guide-open-a" data-guide-id="imprint" data-translate="general.guidedisclaimer.pruinaum.link1"></div>
-                                    <div class="guide-open-a" data-guide-id="weapon_advancement" data-translate="general.guidedisclaimer.pruinaum.link2"></div>
-                                    <div class="guide-open-a" data-guide-id="swgc" data-translate="general.guidedisclaimer.pruinaum.link3"></div>
-                                    <div class="guide-open-a" data-guide-id="aoi" data-translate="general.guidedisclaimer.pruinaum.link4"></div>
+                                    <button type="button" class="guide-open-a" data-guide-id="imprint" data-translate="general.guidedisclaimer.pruinaum.link1"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="weapon_advancement" data-translate="general.guidedisclaimer.pruinaum.link2"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="swgc" data-translate="general.guidedisclaimer.pruinaum.link3"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="aoi" data-translate="general.guidedisclaimer.pruinaum.link4"></button>
                                 </div>
                             </div>
                         </div>
@@ -195,127 +199,127 @@
                         </section>
                         <section class="progression-phase" aria-labelledby="mid">
                         <h2 id="mid" data-translate="stage4.sections.tirnog.title"></h2>
-                        <h3 id="tirnog" class="progression-region-title" data-translate="general.progression_subhref.tirnog"></h3>
+                        <h3 id="tirnog" class="progression-region-title" data-translate="general.progression_subhref.tirnog" data-quest="Entering Tirnog" data-unlock-condition="Clear any Pruinaum Outskirts dungeon."></h3>
                         <div class="guidetext" data-multiline="stage4.sections.tirnog.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
-                                    <img src="/images/disclaimer.png">
+                                    <img src="/images/disclaimer.png" alt="">
                                 </div>
                                 <div class="guideref-info">
                                     <span class="guide-disclaimer-header" data-translate="general.guidedisclaimer.title"></span>
-                                    <div class="guide-open-a" data-guide-id="shadow_effect" data-translate="general.guidedisclaimer.midgame.link1"></div>
-                                    <div class="guide-open-a" data-guide-id="reforge" data-translate="general.guidedisclaimer.midgame.link2"></div>
+                                    <button type="button" class="guide-open-a" data-guide-id="shadow_effect" data-translate="general.guidedisclaimer.midgame.link1"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="reforge" data-translate="general.guidedisclaimer.midgame.link2"></button>
                                 </div>
                             </div>
                         </div>
-                        <h3 id="abyss" class="progression-region-title" data-translate="general.progression_subhref.abyss"></h3>
+                        <h3 id="abyss" class="progression-region-title" data-translate="general.progression_subhref.abyss" data-cp="270,000" data-cp-min="270,000" data-quest="Entering Abyss" data-unlock-condition="Completing this Epic Quest unlocks the Abyss Raid. This guide does not specify the quest's individual clear condition."></h3>
                         <div class="guidetext" data-multiline="stage5.sections.abyss_intro.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
-                                    <img src="/images/disclaimer.png">
+                                    <img src="/images/disclaimer.png" alt="">
                                 </div>
                                 <div class="guideref-info">
                                     <span class="guide-disclaimer-header" data-translate="general.guidedisclaimer.title"></span>
-                                    <div class="guide-open-a" data-guide-id="build" data-translate="general.guidedisclaimer.midgame.link3"></div>
-                                    <div class="guide-open-a" data-guide-id="dpsguide" data-translate="general.guidedisclaimer.midgame.link4"></div>
-                                    <div class="guide-open-a" data-guide-id="shg" data-translate="general.guidedisclaimer.midgame.link5"></div>
-                                    <div class="guide-open-a" data-guide-id="bmf" data-translate="general.guidedisclaimer.midgame.link6"></div>
-                                    <div class="guide-open-a" data-guide-id="nc" data-translate="general.guidedisclaimer.midgame.link7"></div>
-                                    <div class="guide-open-a" data-guide-id="boo" data-translate="general.guidedisclaimer.midgame.link8"></div>
+                                    <button type="button" class="guide-open-a" data-guide-id="build" data-translate="general.guidedisclaimer.midgame.link3"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="dpsguide" data-translate="general.guidedisclaimer.midgame.link4"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="shg" data-translate="general.guidedisclaimer.midgame.link5"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="bmf" data-translate="general.guidedisclaimer.midgame.link6"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="nc" data-translate="general.guidedisclaimer.midgame.link7"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="boo" data-translate="general.guidedisclaimer.midgame.link8"></button>
                                 </div>
                             </div>
                         </div>
-                        <h3 id="monaterra" class="progression-region-title" data-translate="general.progression_subhref.monaterra"></h3>
+                        <h3 id="monaterra" class="progression-region-title" data-translate="general.progression_subhref.monaterra" data-quest="Entering Monaterra" data-unlock-condition="Clear any Tirnog dungeon."></h3>
                         <div class="guidetext progression-inline-title" data-multiline="stage5.sections.monaterra.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
-                                    <img src="/images/disclaimer.png">
+                                    <img src="/images/disclaimer.png" alt="">
                                 </div>
                                 <div class="guideref-info">
                                     <span class="guide-disclaimer-header" data-translate="general.guidedisclaimer.title"></span>
-                                    <div class="guide-open-a" data-guide-id="harconium" data-translate="general.guidedisclaimer.midgame.link9"></div>
+                                    <button type="button" class="guide-open-a" data-guide-id="harconium" data-translate="general.guidedisclaimer.midgame.link9"></button>
                                 </div>
                             </div>
                         </div>
                         </section>
                         <section class="progression-phase" aria-labelledby="late">
                         <h2 id="late" data-translate="stage6.sections.serpentium.title"></h2>
-                        <h3 id="serpentium" class="progression-region-title" data-translate="general.progression_subhref.serpentium"></h3>
+                        <h3 id="serpentium" class="progression-region-title" data-translate="general.progression_subhref.serpentium" data-quest="Entering Serpentium" data-unlock-condition="Clear any Monaterra dungeon."></h3>
                         <div class="guidetext progression-inline-title" data-multiline="stage6.sections.serpentium.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
-                                    <img src="/images/disclaimer.png">
+                                    <img src="/images/disclaimer.png" alt="">
                                 </div>
                                 <div class="guideref-info">
                                     <span class="guide-disclaimer-header" data-translate="general.guidedisclaimer.title"></span>
-                                    <div class="guide-open-a" data-guide-id="circhips" data-translate="general.guidedisclaimer.lategame.link1"></div>
-                                    <div class="guide-open-a" data-guide-id="reforge" data-translate="general.guidedisclaimer.lategame.link3"></div>
-                                    <div class="guide-open-a" data-guide-id="st" data-translate="general.guidedisclaimer.lategame.link4"></div>
-                                    <div class="guide-open-a" data-guide-id="oh" data-translate="general.guidedisclaimer.lategame.link5"></div>
+                                    <button type="button" class="guide-open-a" data-guide-id="circhips" data-translate="general.guidedisclaimer.lategame.link1"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="reforge" data-translate="general.guidedisclaimer.lategame.link3"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="st" data-translate="general.guidedisclaimer.lategame.link4"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="oh" data-translate="general.guidedisclaimer.lategame.link5"></button>
                                 </div>
                             </div>
                         </div>
-                        <h3 id="atmaram" class="progression-region-title" data-translate="general.progression_subhref.atmaram"></h3>
+                        <h3 id="atmaram" class="progression-region-title" data-translate="general.progression_subhref.atmaram" data-quest="Entering Atma'ram" data-unlock-condition="Clear any Serpentium dungeon."></h3>
                         <div class="guidetext progression-inline-title" data-multiline="stage6.sections.atmaram.content"></div>
-                        <h3 id="mirror-del" class="progression-region-title" data-translate="general.progression_subhref.mirror_del"></h3>
+                        <h3 id="mirror-del" class="progression-region-title" data-translate="general.progression_subhref.mirror_del" data-quest="Entering Mirror Del" data-unlock-condition="Clear any Atma'ram dungeon."></h3>
                         <div class="guidetext progression-inline-title" data-multiline="stage6.sections.md.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
-                                    <img src="/images/disclaimer.png">
+                                    <img src="/images/disclaimer.png" alt="">
                                 </div>
                                 <div class="guideref-info">
                                     <span class="guide-disclaimer-header" data-translate="general.guidedisclaimer.title"></span>
-                                    <div class="guide-open-a" data-guide-id="artifact" data-translate="general.guidedisclaimer.lategame.link2"></div>
+                                    <button type="button" class="guide-open-a" data-guide-id="artifact" data-translate="general.guidedisclaimer.lategame.link2"></button>
                                 </div>
                             </div>
                         </div>
-                        <h3 id="doom-aporia" class="progression-region-title" data-translate="general.progression_subhref.doom_aporia"></h3>
+                        <h3 id="doom-aporia" class="progression-region-title" data-translate="general.progression_subhref.doom_aporia" data-cp="1,400,000" data-cp-min="1,340,000" data-quest="Entering Doom Aporia" data-unlock-condition="Clear any Serpentium dungeon."></h3>
                         <div class="guidetext progression-inline-title" data-multiline="stage6.sections.apo.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
-                                    <img src="/images/disclaimer.png">
+                                    <img src="/images/disclaimer.png" alt="">
                                 </div>
                                 <div class="guideref-info">
                                     <span class="guide-disclaimer-header" data-translate="general.guidedisclaimer.title"></span>
-                                    <div class="guide-open-a" data-guide-id="cop" data-translate="general.guidedisclaimer.lategame.link6"></div>
-                                    <div class="guide-open-a" data-guide-id="nrr" data-translate="general.guidedisclaimer.lategame.link7"></div>
-                                    <div class="guide-open-a" data-guide-id="qth" data-translate="general.guidedisclaimer.lategame.link8"></div>
-                                    <div class="guide-open-a" data-guide-id="wt_fl" data-translate="general.guidedisclaimer.lategame.link9"></div>
-                                    <div class="guide-open-a" data-guide-id="wt_fa" data-translate="general.guidedisclaimer.lategame.link10"></div>
-                                    <div class="guide-open-a" data-guide-id="weapon_advancement" data-translate="general.guidedisclaimer.lategame.link11"></div>
-                                    <div class="guide-open-a" data-guide-id="statchange" data-translate="general.guidedisclaimer.lategame.link12"></div>
+                                    <button type="button" class="guide-open-a" data-guide-id="cop" data-translate="general.guidedisclaimer.lategame.link6"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="nrr" data-translate="general.guidedisclaimer.lategame.link7"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="qth" data-translate="general.guidedisclaimer.lategame.link8"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="wt_fl" data-translate="general.guidedisclaimer.lategame.link9"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="wt_fa" data-translate="general.guidedisclaimer.lategame.link10"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="weapon_advancement" data-translate="general.guidedisclaimer.lategame.link11"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="statchange" data-translate="general.guidedisclaimer.lategame.link12"></button>
                                 </div>
                             </div>
                         </div>
-                        <h3 id="nebulon-region" class="progression-region-title" data-translate="general.progression_subhref.nebulon"></h3>
+                        <h3 id="nebulon-region" class="progression-region-title" data-translate="general.progression_subhref.nebulon" data-quest="Entering Nebulon" data-unlock-condition="Clear any Atma'ram dungeon."></h3>
                         <div class="guidetext progression-inline-title" data-multiline="stage6.sections.neb.content"></div>
                         </section>
                         <section class="progression-phase" aria-labelledby="end">
                         <h2 id="end" data-translate="stage8.sections.he.title"></h2>
-                        <h3 id="high-entropy" class="progression-region-title" data-translate="general.progression_subhref.high_entropy"></h3>
+                        <h3 id="high-entropy" class="progression-region-title" data-translate="general.progression_subhref.high_entropy" data-cp="5,000,000" data-cp-min="4,750,000"></h3>
                         <div class="guidetext progression-inline-title" data-multiline="stage8.sections.he.content"></div>
-                        <h3 id="nebulon-raid" class="progression-region-title" data-translate="general.progression_subhref.nebulon_raid"></h3>
+                        <h3 id="nebulon-raid" class="progression-region-title" data-translate="general.progression_subhref.nebulon_raid" data-cp="6,000,000" data-cp-min="5,700,000"></h3>
                         <div class="guidetext progression-inline-title" data-multiline="stage8.sections.neb.content"></div>
                         <div class="guideref-disclaimer">
                             <div class="guideref-inner">
                                 <div class="guideref-icon">
-                                    <img src="/images/disclaimer.png">
+                                    <img src="/images/disclaimer.png" alt="">
                                 </div>
                                 <div class="guideref-info">
                                     <span class="guide-disclaimer-header" data-translate="general.guidedisclaimer.title"></span>
-                                    <div class="guide-open-a" data-guide-id="tts" data-translate="general.guidedisclaimer.endgame.link1"></div>
-                                    <div class="guide-open-a" data-guide-id="bs" data-translate="general.guidedisclaimer.endgame.link2"></div>
-                                    <div class="guide-open-a" data-guide-id="pz" data-translate="general.guidedisclaimer.endgame.link3"></div>
-                                    <div class="guide-open-a" data-guide-id="ou_a" data-translate="general.guidedisclaimer.endgame.link4"></div>
-                                    <div class="guide-open-a" data-guide-id="ou_o" data-translate="general.guidedisclaimer.endgame.link5"></div>
-                                    <div class="guide-open-a" data-guide-id="cartridge" data-translate="general.guidedisclaimer.endgame.link6"></div>
-                                    <div class="guide-open-a" data-guide-id="statchange" data-translate="general.guidedisclaimer.endgame.link7"></div>
+                                    <button type="button" class="guide-open-a" data-guide-id="tts" data-translate="general.guidedisclaimer.endgame.link1"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="bs" data-translate="general.guidedisclaimer.endgame.link2"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="pz" data-translate="general.guidedisclaimer.endgame.link3"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="ou_a" data-translate="general.guidedisclaimer.endgame.link4"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="ou_o" data-translate="general.guidedisclaimer.endgame.link5"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="cartridge" data-translate="general.guidedisclaimer.endgame.link6"></button>
+                                    <button type="button" class="guide-open-a" data-guide-id="statchange" data-translate="general.guidedisclaimer.endgame.link7"></button>
                                 </div>
                             </div>
                         </div>
@@ -334,7 +338,7 @@
         <script src="../nav.js"></script>
         <script type="module" src="../main.js"></script>
         <script type="module" src="../data.js"></script>
-        <script type="module" src="../translations.js"></script>
+        <script type="module" src="../translations.js?v=3"></script>
         <script type="module" src="../guide-manager.js"></script>
     </body>
 </html>

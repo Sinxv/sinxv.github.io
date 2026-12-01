@@ -31,6 +31,125 @@ document.querySelectorAll('.progression-phase > .progression-region-title').forE
     }
 });
 
+window.decorateProgressionHeadings = (unlockLabel = 'Unlock condition:') => {
+    document.querySelectorAll('.progression-region-title[data-cp], .progression-region-title[data-quest]').forEach((heading) => {
+        const title = heading.querySelector('.progression-region-name')?.textContent.trim() || heading.textContent.trim();
+        const titleLabel = document.createElement('span');
+        titleLabel.className = 'progression-region-name';
+        titleLabel.textContent = title;
+        heading.replaceChildren(titleLabel);
+
+        const meta = document.createElement('span');
+        meta.className = 'progression-heading-meta';
+
+        if (heading.dataset.cp) {
+            const badge = document.createElement('span');
+            badge.className = 'progression-cp-badge rich-tip';
+            badge.tabIndex = 0;
+            badge.textContent = '';
+
+            const icon = document.createElement('img');
+            icon.className = 'progression-cp-icon';
+            icon.src = '/images/cp-swords.svg';
+            icon.alt = '';
+            icon.setAttribute('aria-hidden', 'true');
+
+            const value = document.createElement('span');
+            value.className = 'progression-cp-value';
+            value.textContent = heading.dataset.cp;
+
+            const minimum = heading.dataset.cpMin;
+            const tooltip = minimum
+                ? `Entry requirement: ${heading.dataset.cp} CP. Minimum requirement: ${minimum} CP.`
+                : `Combat Power required to enter: ${heading.dataset.cp} CP.`;
+            badge.dataset.tip = tooltip;
+            badge.setAttribute('aria-label', tooltip);
+            badge.append(icon, value);
+            meta.appendChild(badge);
+        }
+
+        if (heading.dataset.quest) {
+            const unlock = document.createElement('span');
+            unlock.className = 'progression-unlock rich-tip';
+            unlock.tabIndex = 0;
+
+            const condition = heading.dataset.unlockCondition || '';
+            const tooltip = `${unlockLabel} Complete Epic Quest ${heading.dataset.quest}${condition ? ` by ${condition}` : ''}`;
+            unlock.dataset.tip = tooltip;
+            unlock.setAttribute('aria-label', tooltip);
+
+            const label = document.createElement('span');
+            label.className = 'progression-unlock-label';
+
+            const lockIcon = document.createElement('img');
+            lockIcon.src = '/images/unlock-icon.svg';
+            lockIcon.alt = '';
+            lockIcon.setAttribute('aria-hidden', 'true');
+            label.appendChild(lockIcon);
+
+            const quest = document.createElement('span');
+            quest.className = 'epic-quest-reference';
+
+            const icon = document.createElement('img');
+            icon.src = '/images/epic-quest-icon.png';
+            icon.alt = '';
+            icon.setAttribute('aria-hidden', 'true');
+
+            const name = document.createElement('span');
+            name.textContent = heading.dataset.quest;
+            quest.append(icon, name);
+            unlock.append(label, quest);
+            meta.appendChild(unlock);
+        }
+
+        heading.appendChild(meta);
+    });
+};
+
+window.refreshProgressionForceCards = () => {
+    const table = document.querySelector('.progression-table-wrap #gridtable');
+    const cards = document.querySelector('.progression-force-cards');
+    if (!table || !cards) return;
+
+    const labels = [...table.querySelectorAll('thead th')].slice(1).map((cell) => cell.textContent.trim());
+    const fragment = document.createDocumentFragment();
+
+    table.querySelectorAll('tbody tr').forEach((row) => {
+        const cells = [...row.cells];
+        if (cells.length !== labels.length + 1) return;
+
+        const card = document.createElement('article');
+        card.className = 'progression-force-card';
+
+        const title = document.createElement('h4');
+        title.className = 'progression-force-card-title';
+        const skillIcon = cells[0].querySelector('img');
+        if (skillIcon) {
+            const image = skillIcon.cloneNode(true);
+            image.alt = '';
+            title.appendChild(image);
+        }
+        title.append(document.createTextNode(cells[0].textContent.trim()));
+        card.appendChild(title);
+
+        const details = document.createElement('dl');
+        details.className = 'progression-force-card-details';
+        cells.slice(1).forEach((cell, index) => {
+            const label = document.createElement('dt');
+            label.textContent = labels[index];
+            const value = document.createElement('dd');
+            const content = cell.cloneNode(true);
+            content.querySelectorAll('.progression-force-tier-label').forEach((tierLabel) => tierLabel.remove());
+            value.append(...content.childNodes);
+            details.append(label, value);
+        });
+        card.appendChild(details);
+        fragment.appendChild(card);
+    });
+
+    cards.replaceChildren(fragment);
+};
+
 function updateCurrentProgressionStage() {
     const headings = [...document.querySelectorAll('.progression-phase > h2')];
     const groups = [...document.querySelectorAll('.progression-nav-group')];
@@ -51,7 +170,35 @@ function updateCurrentProgressionStage() {
         } else {
             summary?.removeAttribute('aria-current');
         }
+
+        if (group.dataset.manualPinned !== 'true') {
+            group.open = index === activeIndex;
+        }
     });
+
+    const activePhase = headings[activeIndex].closest('.progression-phase');
+    let activeRegion = null;
+    document.querySelectorAll('.progression-region-title').forEach((heading) => {
+        if (heading.closest('.progression-phase') === activePhase
+            && heading.getBoundingClientRect().top <= activationLine) {
+            activeRegion = heading;
+        }
+    });
+
+    const regionLinks = [...document.querySelectorAll('.progression-subnav a')];
+    regionLinks.forEach((link) => {
+        if (activeRegion && link.getAttribute('href') === `#${activeRegion.id}`) {
+            link.setAttribute('aria-current', 'location');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
+
+    if (activeRegion) {
+        const activeLink = regionLinks.find((link) => link.getAttribute('href') === `#${activeRegion.id}`);
+        const group = activeLink?.closest('.progression-nav-group');
+        if (group && group.dataset.manualPinned !== 'true') group.open = true;
+    }
 }
 
 let progressionStageUpdateQueued = false;
@@ -225,4 +372,148 @@ class InfoSystem {
             this.currentPanel = null;
         }
     }
+}
+
+function setupHeroCarousel() {
+    const banner = document.querySelector('.hero-banner');
+    if (!banner || banner.querySelector('.hero-slide')) return;
+
+    const slides = [
+        '/images/NeverEndingDarknessBanner.png',
+        '/images/CrimsonCradleOfFlamesBanner.png',
+        '/images/AltarOfInvocationBanner.png',
+        '/images/SavageWhiteGhostCastleBanner.png',
+        '/images/SunkenHolyGroundBanner.png',
+        '/images/BirthOfOriginBanner.png',
+        '/images/oh1.png',
+        '/images/WiltingTowerBanner.png'
+    ];
+    const fragment = document.createDocumentFragment();
+
+    slides.forEach((src, index) => {
+        const slide = document.createElement('div');
+        slide.className = `hero-slide${index === 0 ? ' is-active' : ''}`;
+        slide.style.backgroundImage = `url("${src}")`;
+        slide.setAttribute('aria-hidden', 'true');
+        fragment.appendChild(slide);
+    });
+    banner.prepend(fragment);
+
+    let activeIndex = 0;
+    window.setInterval(() => {
+        const current = banner.querySelectorAll('.hero-slide');
+        if (current.length < 2) return;
+        const leaving = current[activeIndex];
+        leaving.classList.remove('is-active');
+        leaving.classList.add('is-leaving');
+        activeIndex = (activeIndex + 1) % current.length;
+        current[activeIndex].classList.add('is-active');
+        window.setTimeout(() => leaving.classList.remove('is-leaving'), 1400);
+    }, 8000);
+}
+
+function setupProgressiveSectionLoading() {
+    const sections = document.querySelectorAll('.progression-phase, .progression-region');
+    if (!sections.length) return;
+
+    sections.forEach((section) => {
+        section.classList.add('progressive-section');
+        section.querySelectorAll('img').forEach((image) => {
+            image.loading = 'lazy';
+            image.decoding = 'async';
+        });
+    });
+
+    if (!('IntersectionObserver' in window)) {
+        sections.forEach((section) => section.classList.add('progressive-loaded'));
+        return;
+    }
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const section = entry.target;
+            section.classList.add('progressive-loaded');
+            section.querySelectorAll('img').forEach((image) => {
+                if (image.dataset.src) {
+                    image.src = image.dataset.src;
+                    image.removeAttribute('data-src');
+                }
+            });
+            sectionObserver.unobserve(section);
+        });
+    }, { rootMargin: '280px 0px', threshold: 0.02 });
+
+    sections.forEach((section) => sectionObserver.observe(section));
+}
+
+function setupPresentationalAnimations() {
+    const pageLoader = document.createElement('div');
+    pageLoader.className = 'page-loading';
+    pageLoader.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(pageLoader);
+    const finishPageLoader = () => {
+        window.setTimeout(() => {
+            pageLoader.classList.add('is-finished');
+            window.setTimeout(() => pageLoader.remove(), 240);
+        }, 120);
+    };
+    if (document.readyState === 'complete') {
+        finishPageLoader();
+    } else {
+        window.addEventListener('load', finishPageLoader, { once: true });
+    }
+
+    const revealTargets = document.querySelectorAll(
+        '.hero-banner, .resource-index-header, .feature-card, .guide-card, .guide-section, .stat-table, .progression-phase, .progression-region, .guide-modal-scroll > *'
+    );
+
+    if (!('IntersectionObserver' in window)) {
+        revealTargets.forEach((element) => element.classList.add('reveal-visible'));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('reveal-visible');
+            observer.unobserve(entry.target);
+        });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+    revealTargets.forEach((element, index) => {
+        if (element.classList.contains('reveal-visible')) return;
+        element.classList.add('reveal-ready');
+        element.style.transitionDelay = `${Math.min(index % 6, 5) * 45}ms`;
+        observer.observe(element);
+    });
+
+    const mutationObserver = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+            mutation.addedNodes.forEach((node) => {
+                if (!(node instanceof Element)) return;
+                node.querySelectorAll('.guide-card, .guide-section, .stat-table, .guide-modal-scroll > *').forEach((element) => {
+                    if (element.classList.contains('reveal-ready') || element.classList.contains('reveal-visible')) return;
+                    element.classList.add('reveal-ready');
+                    observer.observe(element);
+                });
+                if (node.matches('.guide-card, .guide-section, .stat-table')) {
+                    if (!node.classList.contains('reveal-ready') && !node.classList.contains('reveal-visible')) {
+                        node.classList.add('reveal-ready');
+                        observer.observe(node);
+                    }
+                }
+            });
+        });
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+    setupHeroCarousel();
+    setupProgressiveSectionLoading();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupPresentationalAnimations, { once: true });
+} else {
+    setupPresentationalAnimations();
 }
