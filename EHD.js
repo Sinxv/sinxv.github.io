@@ -581,11 +581,11 @@ export const data = {
                 br: "Ver calculadoras"
             },
             update_title: {
-                en: "Hedgyhelper v2.0.1",
-                es: "Hedgyhelper v2.0.1",
-                kr: "Hedgyhelper v2.0.1",
-                jp: "Hedgyhelper v2.0.1",
-                br: "Hedgyhelper v2.0.1"
+                en: "Hedgyhelper v2.0.1rev2",
+                es: "Hedgyhelper v2.0.1rev2",
+                kr: "Hedgyhelper v2.0.1rev2",
+                jp: "Hedgyhelper v2.0.1rev2",
+                br: "Hedgyhelper v2.0.1rev2"
             },
             update_date: {
                 en: "December 1, 2026",
