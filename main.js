@@ -213,6 +213,14 @@ function queueCurrentProgressionStageUpdate() {
 }
 
 if (document.querySelector('.progression-layout')) {
+    const collapseAllButton = document.querySelector('.progression-toc-collapse');
+    collapseAllButton?.addEventListener('click', () => {
+        document.querySelectorAll('.progression-toc .progression-nav-group').forEach((group) => {
+            group.dataset.manualPinned = 'true';
+            group.open = false;
+        });
+    });
+
     queueCurrentProgressionStageUpdate();
     window.addEventListener('scroll', queueCurrentProgressionStageUpdate, { passive: true });
     window.addEventListener('resize', queueCurrentProgressionStageUpdate);
