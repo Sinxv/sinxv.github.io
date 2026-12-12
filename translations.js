@@ -1,6 +1,27 @@
-import { data } from '/EHD.js';
+import { data, serverProfiles, terminologyLanguageNames } from '/EHD.js';
 
 const translations = data.translations;
+window.elhelperServerProfiles = serverProfiles;
+window.elhelperTerminologyLanguageNames = terminologyLanguageNames;
+
+function getStoredPreference(name) {
+    try {
+        const stored = localStorage.getItem(name);
+        if (stored !== null) return stored;
+    } catch (_) {}
+
+    const cookie = String(document.cookie || '').split('; ').find((item) => item.startsWith(`${name}=`));
+    if (cookie) {
+        const value = decodeURIComponent(cookie.slice(name.length + 1));
+        try {
+            if (localStorage.getItem(name) !== value) localStorage.setItem(name, value);
+        } catch (_) {}
+        return value;
+    }
+
+    return null;
+}
+
 const RICH_COLOR_NAMES = new Set([
     'warn', 'danger', 'info', 'success', 'mute', 'dps', 'heal', 'tank'
 ]);
@@ -8,7 +29,7 @@ const RICH_COLOR_NAMES = new Set([
 // Enhanced Translation Manager
 class TranslationManager {
     constructor() {
-        this.currentLang = localStorage.getItem('elhelper-lang') || 'en';
+        this.currentLang = getStoredPreference('elhelper-lang') || 'en';
         this.glossaryEntries = this.buildGlossaryEntries();
         this.glossaryTooltip = null;
         this._inlineImgRegistry = new Map();
@@ -51,23 +72,23 @@ class TranslationManager {
 
     findBaseObjectForKey(key) {
         const parts = key.split('.');
+        let imageBaseObject = null;
+        let terminologyBaseObject = null;
         
-        // 1. Try the key itself
-        const self = this.getObjectByPath(key);
-        if (self && typeof self === 'object' && self.img) {
-            return self;
-        }
-        
-        // 2. Walk up the tree
-        for (let drop = 1; drop <= 5; drop++) {
+        for (let drop = 0; drop <= parts.length; drop++) {
             const candidateKey = parts.slice(0, parts.length - drop).join('.');
             if (!candidateKey) continue;
             const candidate = this.getObjectByPath(candidateKey);
-            if (candidate && typeof candidate === 'object' && candidate.img) {
-                return candidate;
+            if (candidate && typeof candidate === 'object') {
+                if (!terminologyBaseObject && candidate.terminology) terminologyBaseObject = candidate;
+                if (!imageBaseObject && candidate.img) imageBaseObject = candidate;
             }
         }
-        return null;
+
+        if (terminologyBaseObject && imageBaseObject && terminologyBaseObject !== imageBaseObject) {
+            return { ...imageBaseObject, ...terminologyBaseObject };
+        }
+        return terminologyBaseObject || imageBaseObject;
     }
 
     applyTranslations(context = document) {
@@ -329,12 +350,81 @@ class TranslationManager {
         }
     }
 
-    getLocalizedValue(value) {
+    getServerProfile() {
+        const selectedServer = getStoredPreference('elhelper-server');
+        const legacyRegion = getStoredPreference('elhelper-region');
+        const serverId = serverProfiles[selectedServer]
+            ? selectedServer
+            : legacyRegion === 'na' || legacyRegion === 'int' ? 'na-int' : 'eu';
+        return serverProfiles[serverId];
+    }
+
+    getTerminologyLanguage() {
+        const profile = this.getServerProfile();
+        const savedLanguage = getStoredPreference('elhelper-terminology-lang');
+        return profile.terminologyLanguages.includes(savedLanguage)
+            ? savedLanguage
+            : profile.defaultTerminologyLanguage;
+    }
+
+    resolveTerminologyTokens(value, baseObject = this._currentBaseObject) {
+        if (Array.isArray(value)) {
+            return value.map(item => this.resolveTerminologyTokens(item, baseObject));
+        }
+        if (typeof value !== 'string') {
+            return value;
+        }
+
+        const terminology = baseObject?.terminology;
+        if (!terminology || typeof terminology !== 'object') return value;
+
+        const preferredLanguage = this.getTerminologyLanguage();
+        const defaultLanguage = this.getServerProfile().defaultTerminologyLanguage;
+        const languages = [
+            preferredLanguage,
+            defaultLanguage,
+            'en',
+            this.currentLang,
+            ...Object.keys(terminology)
+        ].filter((language, index, list) => language && list.indexOf(language) === index);
+
+        return value.replace(/\[terminology\.(\d+)\]/g, (marker, rawIndex) => {
+            const index = Number(rawIndex);
+            for (const language of languages) {
+                const localizedTerms = terminology[language];
+                let term;
+
+                if (Array.isArray(localizedTerms)) {
+                    term = localizedTerms[index];
+                } else if (typeof localizedTerms === 'string' && index === 0) {
+                    term = localizedTerms;
+                } else if (localizedTerms && typeof localizedTerms === 'object') {
+                    term = localizedTerms[index];
+                }
+
+                if (typeof term === 'string') return term;
+            }
+
+            const indexedTerm = terminology[index];
+            if (indexedTerm && typeof indexedTerm === 'object') {
+                for (const language of languages) {
+                    const term = indexedTerm[language];
+                    if (typeof term === 'string') return term;
+                }
+            }
+
+            console.warn(`Terminology entry not found: ${marker}`);
+            return marker;
+        });
+    }
+
+    getLocalizedValue(value, baseObject = this._currentBaseObject) {
         if (value === null || value === undefined) return '';
-        if (typeof value === 'string') return value;
-        if (Array.isArray(value)) return value.map(v => this.getLocalizedValue(v)).join(' ');
+        if (typeof value === 'string') return this.resolveTerminologyTokens(value, baseObject);
+        if (Array.isArray(value)) return value.map(v => this.getLocalizedValue(v, baseObject)).join(' ');
         if (typeof value === 'object') {
-            return value[this.currentLang] || value.en || '';
+            const scope = value.terminology ? value : baseObject;
+            return this.resolveTerminologyTokens(value[this.currentLang] || value.en || '', scope);
         }
         return String(value);
     }
@@ -444,12 +534,12 @@ class TranslationManager {
 
         const value = entry[this.currentLang] || entry.en || entry;
         if (Array.isArray(value)) {
-            return value.join('<br>');
+            return this.resolveTerminologyTokens(value, entry).join('<br>');
         }
         if (value && typeof value === 'object') {
-            return value[this.currentLang] || value.en || '';
+            return this.resolveTerminologyTokens(value[this.currentLang] || value.en || '', entry);
         }
-        return String(value || '');
+        return this.resolveTerminologyTokens(String(value || ''), entry);
     }
 
     getGlossaryEntryForText(text) {
@@ -679,7 +769,7 @@ class TranslationManager {
             return '';
         }
 
-        let text = String(value);
+        let text = this.resolveTerminologyTokens(String(value));
 
         text = text.replace(/\[quest:([^|\]]+)\|([^\]]+)\]/gi, (match, name, condition) => {
             const safeName = this.escapeHtml(name.trim());
@@ -956,10 +1046,8 @@ class TranslationManager {
             value = value[k];
         }
 
-        if (isMultiline) {
-            return value[this.currentLang] || null;
-        }
-        return value[this.currentLang] || null;
+        const localizedValue = value[this.currentLang] || null;
+        return this.resolveTerminologyTokens(localizedValue, this.findBaseObjectForKey(key));
     }
 
     switchLanguage(lang) {

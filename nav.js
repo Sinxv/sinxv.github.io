@@ -1,11 +1,22 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const serverProfiles = window.elhelperServerProfiles || {};
+    const terminologyLanguageNames = window.elhelperTerminologyLanguageNames || {};
+
     function readPreference(name) {
         try {
             const stored = localStorage.getItem(name);
             if (stored !== null) return stored;
         } catch (_) {}
-        const match = document.cookie.split('; ').find((item) => item.startsWith(`${name}=`));
-        return match ? decodeURIComponent(match.slice(name.length + 1)) : null;
+
+        const cookie = document.cookie.split('; ').find((item) => item.startsWith(`${name}=`));
+        if (cookie) {
+            const value = decodeURIComponent(cookie.slice(name.length + 1));
+            try {
+                if (localStorage.getItem(name) !== value) localStorage.setItem(name, value);
+            } catch (_) {}
+            return value;
+        }
+        return null;
     }
 
     function savePreference(name, value) {
@@ -17,19 +28,49 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    function getSavedServer() {
+        const savedServer = readPreference("elhelper-server");
+        if (serverProfiles[savedServer]) return savedServer;
+
+        const legacyRegion = readPreference("elhelper-region");
+        const migratedServer = legacyRegion === "na" || legacyRegion === "int" ? "na-int" : "eu";
+        const server = serverProfiles[migratedServer] ? migratedServer : Object.keys(serverProfiles)[0];
+        if (server) savePreference("elhelper-server", server);
+        return server;
+    }
+
+    function getTerminologyLanguage(server) {
+        const profile = serverProfiles[server];
+        if (!profile) return "";
+        const savedLanguage = readPreference("elhelper-terminology-lang");
+        return profile.terminologyLanguages.includes(savedLanguage)
+            ? savedLanguage
+            : profile.defaultTerminologyLanguage;
+    }
+
     // Overlay for mobile menu
     const overlay = document.createElement("div");
     overlay.id = "nav-overlay";
     document.body.appendChild(overlay);
 
     // Language-aware nav labels
+    function getUiText(key, fallback) {
+        return window.translationManager?.getTranslation(`general.${key}`) || fallback;
+    }
+
     function getNavLabels() {
         const lang = localStorage.getItem("elhelper-lang") || "en";
-        const labels = {
+        const fallback = {
             en: { home: "Home", progression: "Game Progression", guides: "Guides", calculators: "Calculators" },
             es: { home: "Inicio", progression: "Progresión del Juego", guides: "Guías", calculators: "Calculadoras" }
         };
-        return labels[lang] || labels.en;
+        const labels = fallback[lang] || fallback.en;
+        return {
+            home: getUiText("nav.home", labels.home),
+            progression: getUiText("nav.progression", labels.progression),
+            guides: getUiText("nav.guides", labels.guides),
+            calculators: getUiText("nav.calculators", labels.calculators)
+        };
     }
 
     function updateNavigationLabels() {
@@ -229,35 +270,48 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function getSettingsHTML() {
         const savedLang = readPreference("elhelper-lang") || "en";
-        const savedRegion = readPreference("elhelper-region") || "default";
+        const savedServer = getSavedServer();
+        const serverProfile = serverProfiles[savedServer];
+        const terminologyLanguage = getTerminologyLanguage(savedServer);
+        const terminologyLanguages = serverProfile?.terminologyLanguages || [];
         const nerdMode = readPreference("elhelper-nerd-mode") === "true";
         
         return `
             <div class="settings-header">
-                <span>Preferences</span>
-                <small>Display &amp; data</small>
+                <span>${getUiText("settings.preferences", "Preferences")}</span>
+                <small>${getUiText("settings.display_data", "Display &amp; data")}</small>
             </div>
             <div class="settings-section">
-                <label for="lang-select">Language</label>
+                <label for="lang-select">${getUiText("settings.language", "Language")}</label>
                 <select id="lang-select">
                     <option value="en" ${savedLang === 'en' ? 'selected' : ''}>English</option>
-                    <option value="es" ${savedLang === 'es' ? 'selected' : ''}>Español (WIP)</option>
-                    <option value="kr" ${savedLang === 'kr' ? 'selected' : ''}>한국어 (WIP)</option>
+                    <option value="es" disabled ${savedLang === 'es' ? 'selected' : ''}>Español (WIP)</option>
+                    <!--
+                    <option value="kr" disabled ${savedLang === 'kr' ? 'selected' : ''}>한국어</option>
                     <option value="jp" disabled ${savedLang === 'jp' ? 'selected' : ''}>日本語</option>
-                    <option value="br" disabled ${savedLang === 'br' ? 'selected' : ''}>Português</option>
+                    <option value="br" disabled ${savedLang === 'br' ? 'selected' : ''}>Português</option> -->
                 </select>
             </div>
             <div class="settings-section">
-                <label for="region-select">Server Region</label>
-                <select id="region-select">
-                    <option value="default" ${savedRegion === 'default' ? 'selected' : ''}>Default (EU/KR/JP/CN)</option>
-                    <option value="na" ${savedRegion === 'na' ? 'selected' : ''}>NA/INT</option>
+                <label for="server-select">${getUiText("settings.server", "Server")}</label>
+                <select id="server-select">
+                    ${Object.entries(serverProfiles).map(([id, profile]) =>
+                        `<option value="${id}" ${savedServer === id ? 'selected' : ''}>${profile.label}</option>`
+                    ).join('')}
+                </select>
+            </div>
+            <div class="settings-section" id="terminology-language-section" ${terminologyLanguages.length > 1 ? '' : 'hidden'}>
+                <label for="terminology-language-select">${getUiText("settings.terminology_language", "Terminology Language")}</label>
+                <select id="terminology-language-select">
+                    ${terminologyLanguages.map((lang) =>
+                        `<option value="${lang}" ${terminologyLanguage === lang ? 'selected' : ''}>${getUiText(`terminology_languages.${lang}`, terminologyLanguageNames[lang] || lang)}</option>`
+                    ).join('')}
                 </select>
             </div>
             <div class="settings-section settings-toggle-section">
                 <div>
-                    <label for="nerd-mode-switch">Nerd Mode</label>
-                    <small>Detailed stat tables and advanced info</small>
+                    <label for="nerd-mode-switch">${getUiText("settings.nerd_mode", "Nerd Mode")}</label>
+                    <small>${getUiText("settings.nerd_mode_description", "Detailed stat tables and advanced info")}</small>
                 </div>
                 <label class="switch">
                     <input type="checkbox" id="nerd-mode-switch" ${nerdMode ? 'checked' : ''}>
@@ -269,9 +323,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function bindSettingsEvents(container) {
         const langSelect = container.querySelector("#lang-select");
-        const regionSelect = container.querySelector("#region-select");
+        const serverSelect = container.querySelector("#server-select");
+        const terminologyLanguageSection = container.querySelector("#terminology-language-section");
+        const terminologyLanguageSelect = container.querySelector("#terminology-language-select");
         const modeSwitch = container.querySelector("#mode-switch");
         const nerdModeSwitch = container.querySelector("#nerd-mode-switch");
+
+        function refreshTerminologyLanguageOptions(server, preferredLanguage) {
+            const profile = serverProfiles[server];
+            if (!profile || !terminologyLanguageSection || !terminologyLanguageSelect) return;
+
+            const languages = profile.terminologyLanguages;
+            const selectedLanguage = languages.includes(preferredLanguage)
+                ? preferredLanguage
+                : profile.defaultTerminologyLanguage;
+            terminologyLanguageSelect.innerHTML = languages.map((lang) =>
+                `<option value="${lang}">${getUiText(`terminology_languages.${lang}`, terminologyLanguageNames[lang] || lang)}</option>`
+            ).join('');
+            terminologyLanguageSelect.value = selectedLanguage;
+            terminologyLanguageSection.hidden = languages.length < 2;
+            savePreference("elhelper-terminology-lang", selectedLanguage);
+        }
+
+        function refreshCurrentContent() {
+            window.translationManager?.applyTranslations();
+            const openOverlay = document.getElementById('guide-modal-overlay');
+            if (openOverlay) {
+                const hash = window.location.hash.replace('#', '');
+                if (hash && window.openGuide) window.openGuide(hash);
+            }
+        }
         
         if (langSelect) {
             langSelect.addEventListener("change", (e) => {
@@ -279,25 +360,26 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (window.translationManager) {
                     window.translationManager.switchLanguage(lang);
                 }
+                updateNavigationLabels();
             });
         }
         
-        if (regionSelect) {
-            regionSelect.addEventListener("change", (e) => {
-                const region = e.target.value;
-                savePreference("elhelper-region", region);
-                
-                if (window.translationManager) {
-                    window.translationManager.applyTranslations();
-                }
-                
-                const openOverlay = document.getElementById('guide-modal-overlay');
-                if (openOverlay) {
-                    const hash = window.location.hash.replace('#', '');
-                    if (hash && window.openGuide) {
-                        window.openGuide(hash);
-                    }
-                }
+        if (serverSelect) {
+            serverSelect.addEventListener("change", (e) => {
+                const server = e.target.value;
+                savePreference("elhelper-server", server);
+                refreshTerminologyLanguageOptions(
+                    server,
+                    readPreference("elhelper-terminology-lang")
+                );
+                window.location.reload();
+            });
+        }
+
+        if (terminologyLanguageSelect) {
+            terminologyLanguageSelect.addEventListener("change", (e) => {
+                savePreference("elhelper-terminology-lang", e.target.value);
+                refreshCurrentContent();
             });
         }
         
@@ -467,7 +549,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function clearPreferenceCookies() {
-        ['elhelper-mode', 'elhelper-lang', 'elhelper-region', 'elhelper-nerd-mode', 'elhelper-cookie-consent']
+        ['elhelper-mode', 'elhelper-lang', 'elhelper-server', 'elhelper-terminology-lang', 'elhelper-region', 'elhelper-nerd-mode', 'elhelper-cookie-consent']
             .forEach((name) => {
                 document.cookie = `${name}=; max-age=0; path=/; samesite=lax`;
             });
@@ -498,7 +580,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const choice = button.dataset.cookieChoice;
                 if (choice === 'accept') {
                     setCookiePreference('elhelper-cookie-consent', 'accept');
-                    ['elhelper-mode', 'elhelper-lang', 'elhelper-region', 'elhelper-nerd-mode'].forEach((name) => {
+                    ['elhelper-mode', 'elhelper-lang', 'elhelper-server', 'elhelper-terminology-lang', 'elhelper-nerd-mode'].forEach((name) => {
                         const value = readPreference(name);
                         if (value !== null) setCookiePreference(name, value);
                     });

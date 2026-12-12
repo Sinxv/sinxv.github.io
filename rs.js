@@ -411,7 +411,8 @@ function t(path, vars = {}) {
     }
     const lang = window.translationManager?.currentLang || 'en';
     const str = node[lang] || node.en || FALLBACK[path] || path;
-    return applyVars(str, vars);
+    const manager = window.translationManager;
+    return applyVars(manager?.resolveTerminologyTokens(str, manager.findBaseObjectForKey(full)) ?? str, vars);
 }
 function applyVars(str, vars) {
     for (const [k, v] of Object.entries(vars)) str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), v);

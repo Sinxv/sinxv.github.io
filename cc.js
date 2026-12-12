@@ -72,8 +72,14 @@ function t(path) {
     const lang = window.translationManager?.currentLang || 'en';
     if (path === 'ui.title') {
         const title = data.translations?.system?.crit?.title;
-        if (typeof title === 'string') return title;
-        if (title && typeof title === 'object') return title[lang] || title.en || UI_TRANSLATIONS.en[path];
+        const manager = window.translationManager;
+        if (typeof title === 'string') {
+            return manager?.resolveTerminologyTokens(title, manager.findBaseObjectForKey('system.crit.title')) ?? title;
+        }
+        if (title && typeof title === 'object') {
+            const value = title[lang] || title.en || UI_TRANSLATIONS.en[path];
+            return manager?.resolveTerminologyTokens(value, title) ?? value;
+        }
     }
     return UI_TRANSLATIONS[lang]?.[path] || UI_TRANSLATIONS.en[path] || path;
 }

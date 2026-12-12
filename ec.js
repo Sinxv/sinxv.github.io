@@ -153,7 +153,9 @@ function t(path) {
         node = node[k];
     }
     const lang = window.translationManager?.currentLang || 'en';
-    return node[lang] || node.en || FALLBACK[path] || path;
+    const value = node[lang] || node.en || FALLBACK[path] || path;
+    const manager = window.translationManager;
+    return manager?.resolveTerminologyTokens(value, manager.findBaseObjectForKey(keys.join('.'))) ?? value;
 }
 
 const clamp = (val, min, max) => Math.max(min, Math.min(max, val));

@@ -294,7 +294,8 @@ class InfoSystem {
   } 
     getLocalizedValue(obj) {
         const lang = localStorage.getItem('elhelper-lang') || 'en';
-        return obj?.[lang] || obj?.en || '';
+        const value = obj?.[lang] || obj?.en || '';
+        return window.translationManager?.resolveTerminologyTokens(value, obj?.terminology ? obj : null) ?? value;
     }
     
     setupEventListeners() {

@@ -77,51 +77,35 @@ function getTranslationObject(key) {
     return node;
 }
 
-function getCurrentRegion() {
-    return localStorage.getItem('elhelper-region') || 'default';
-}
-
-function isNAFilterEnabled() {
-    return getCurrentRegion() === 'na';
-}
-
-function getLocalizedValue(value) {
+function getLocalizedValue(value, terminologyContext = null) {
     const lang = getCurrentLang();
 
     if (value === null || value === undefined) {
         return '';
     }
 
+    if (typeof value === 'string') {
+        return window.translationManager?.resolveTerminologyTokens(value, terminologyContext) ?? value;
+    }
+
     if (Array.isArray(value)) {
         return value.flatMap(item => {
-            const resolved = getLocalizedValue(item);
+            const resolved = getLocalizedValue(item, terminologyContext);
             return Array.isArray(resolved) ? resolved : [resolved];
         });
     }
 
     if (typeof value === 'object') {
-        // Check for region_na override first if NA filter is enabled
-        if (isNAFilterEnabled() && Object.prototype.hasOwnProperty.call(value, 'region_na')) {
-            const regionData = value.region_na;
-            if (regionData && typeof regionData === 'object') {
-                if (Object.prototype.hasOwnProperty.call(regionData, lang)) {
-                    return getLocalizedValue(regionData[lang]);
-                }
-                if (Object.prototype.hasOwnProperty.call(regionData, 'en')) {
-                    return getLocalizedValue(regionData.en);
-                }
-            }
-        }
-        
+        const scope = value.terminology ? value : terminologyContext;
         // Normal language fallback
         if (Object.prototype.hasOwnProperty.call(value, lang)) {
-            return getLocalizedValue(value[lang]);
+            return getLocalizedValue(value[lang], scope);
         }
         if (Object.prototype.hasOwnProperty.call(value, 'en')) {
-            return getLocalizedValue(value.en);
+            return getLocalizedValue(value.en, scope);
         }
         return Object.values(value).flatMap(item => {
-            const resolved = getLocalizedValue(item);
+            const resolved = getLocalizedValue(item, scope);
             return Array.isArray(resolved) ? resolved : [resolved];
         });
     }
@@ -189,7 +173,7 @@ function createFragmentFromHtml(html) {
 }
 
 function renderParagraphElements(value, baseObject = null) {
-    const resolved = getLocalizedValue(value);
+    const resolved = getLocalizedValue(value, baseObject);
     const lines = Array.isArray(resolved) ? resolved : [resolved];
     return lines.flatMap(line => {
         const rendered = getRenderedText(line, baseObject);
@@ -233,7 +217,7 @@ function renderMechanicEntry(item) {
         if (videoEl) wrapper.appendChild(videoEl);
     }
 
-    const nameText = getLocalizedValue(item.name);
+    const nameText = getLocalizedValue(item.name, item);
     if (nameText) {
         // Ensure nameText is a string before calling toLowerCase
         const nameStr = Array.isArray(nameText) ? nameText.join(' ') : String(nameText);
@@ -243,9 +227,7 @@ function renderMechanicEntry(item) {
         wrapper.id = anchorId;
         
         const nameWrapper = createElement('div', { class: 'mechname-wrapper' }, []);
-        const renderedName = window.translationManager?.renderRichText 
-            ? window.translationManager.renderRichText(nameStr) 
-            : nameStr;
+        const renderedName = getRenderedText(nameStr, item);
         const nameEl = createElement('div', { class: 'mechname', html: renderedName }, []);
         nameWrapper.appendChild(nameEl);
         
@@ -256,7 +238,7 @@ function renderMechanicEntry(item) {
     }
 
     if (item.forcedat) {
-        wrapper.appendChild(createElement('div', { class: 'mechforcedat' }, [getLocalizedValue(item.forcedat)]));
+        wrapper.appendChild(createElement('div', { class: 'mechforcedat' }, [getLocalizedValue(item.forcedat, item)]));
     }
 
     if (item.description) {
@@ -280,7 +262,7 @@ function renderMechanicEntry(item) {
         wrapper.appendChild(createElement('div', { class: 'concept' }));
         Object.values(item.concepts).forEach(concept => {
             if (concept.title) {
-                wrapper.appendChild(createElement('div', { class: 'ctitle' }, [getLocalizedValue(concept.title)]));
+                wrapper.appendChild(createElement('div', { class: 'ctitle' }, [getLocalizedValue(concept.title, concept)]));
             }
             if (concept.description) {
                 renderParagraphElements(concept.description, concept).forEach(el => wrapper.appendChild(el));
@@ -348,14 +330,14 @@ function renderMechanicEntry(item) {
         }
         
         // Add the name as a ctitle
-        const nameText = getLocalizedValue(value.name);
+        const nameText = getLocalizedValue(value.name, value);
         if (nameText) {
             subWrapper.appendChild(createElement('div', { class: 'ctitle' }, [nameText]));
         }
         
         // Add forcedat if present
         if (value.forcedat) {
-            subWrapper.appendChild(createElement('div', { class: 'mechforcedat' }, [getLocalizedValue(value.forcedat)]));
+            subWrapper.appendChild(createElement('div', { class: 'mechforcedat' }, [getLocalizedValue(value.forcedat, value)]));
         }
         
         if (value.description) {
@@ -417,7 +399,7 @@ function renderConceptEntry(concept) {
         wrapper.appendChild(icoWrapper);
     }
 
-    const titleText = getLocalizedValue(concept.title || concept.name);
+    const titleText = getLocalizedValue(concept.title || concept.name, concept);
     if (titleText) {
         wrapper.appendChild(createElement('div', { class: 'ctitle' }, [titleText]));
     }
@@ -494,12 +476,10 @@ function renderMechanicGroup(label, mechanics) {
     
     entries.forEach(([key, item]) => {
         if (item && typeof item === 'object' && item.separation !== undefined) {
-            const sepText = getLocalizedValue(item.separation);
+            const sepText = getLocalizedValue(item.separation, item);
             if (sepText) {
                 // Run through renderRichText if available, otherwise use as-is
-                const renderedText = window.translationManager?.renderRichText 
-                    ? window.translationManager.renderRichText(sepText) 
-                    : sepText;
+                const renderedText = getRenderedText(sepText, item);
                 group.appendChild(createElement('div', { class: 'mech-separation', html: renderedText }, []));
             }
         } else {
@@ -517,8 +497,8 @@ function renderRaidSection(sectionKey, guideId) {
     }
 
     const sectionWrapper = createElement('div', { class: 'guide-raid-section' }, []);
-    const title = getLocalizedValue(section.name);
-    const number = getLocalizedValue(section.num);
+    const title = getLocalizedValue(section.name, section.titlekey);
+    const number = getLocalizedValue(section.num, section);
 
     if (number) {
         sectionWrapper.appendChild(createElement('h3', { class: 'RAID_DUNG_NUM' }, [number]));
@@ -535,10 +515,10 @@ function renderRaidSection(sectionKey, guideId) {
             imgphaseHeader.id = `${guideId}${index + 1}`;
             const phaseHeader = imgphaseHeader.appendChild(createElement('div', { class: 'phaseheader' }))
             if (phaseData.phasenum) {
-                phaseHeader.appendChild(createElement('div', { class: 'PHASENUM' }, [getLocalizedValue(phaseData.phasenum)]));
+                phaseHeader.appendChild(createElement('div', { class: 'PHASENUM' }, [getLocalizedValue(phaseData.phasenum, phaseData)]));
             }
             if (phaseData.phasebname) {
-                phaseHeader.appendChild(createElement('div', { class: 'PHASEBNAME' }, [getLocalizedValue(phaseData.phasebname)]));
+                phaseHeader.appendChild(createElement('div', { class: 'PHASEBNAME' }, [getLocalizedValue(phaseData.phasebname, phaseData)]));
             }
             phaseWrapper.appendChild(imgphaseHeader);
             phaseWrapper.appendChild(createElement('hr', { class: 'titledivider' }));
@@ -623,7 +603,7 @@ function resolveHeaderLabel(col) {
     if (col.labelKey && col.labelKey.includes('.')) {
         return getTranslation(col.labelKey) || col.labelKey;
     }
-    return col.labelKey || getLocalizedValue(col.label) || '';
+    return col.labelKey || getLocalizedValue(col.label, col) || '';
 }
 
 function createCellLines(lines) {
@@ -651,7 +631,7 @@ function renderRowGroupsTable(tableSpec) {
     const totalCols = tableSpec.columns ? tableSpec.columns.length : 4;
 
     if (tableSpec.titleKey || tableSpec.title) {
-        const titleText = tableSpec.titleKey ? getTranslation(tableSpec.titleKey) : getLocalizedValue(tableSpec.title);
+        const titleText = tableSpec.titleKey ? getTranslation(tableSpec.titleKey) : getLocalizedValue(tableSpec.title, tableSpec);
         table.appendChild(createElement('tr', {}, [
             createElement('th', { class: 'table-title-collapser', colspan: String(totalCols) }, [titleText])
         ]));
@@ -663,13 +643,13 @@ function renderRowGroupsTable(tableSpec) {
         )));
     }
 
-    if (getLocalizedValue(tableSpec.title) === 'Set Effects' && tableSpec.columns.length === 3) {
+    if (getLocalizedValue(tableSpec.title, tableSpec) === 'Set Effects' && tableSpec.columns.length === 3) {
         tableSpec.rowGroups.forEach((group) => {
-            const groupLabel = group.labelKey ? getTranslation(group.labelKey) : getLocalizedValue(group.label);
+            const groupLabel = group.labelKey ? getTranslation(group.labelKey) : getLocalizedValue(group.label, group);
             const rangeLines = String(group.range || '').split('\n').filter(Boolean);
             const rangeContent = rangeLines.map(line => createElement('div', { html: getRenderedText(line) }, []));
             const effectRows = (Array.isArray(group.rows) ? group.rows : []).map(row => {
-                const label = row.labelKey ? getTranslation(row.labelKey) : getLocalizedValue(row.label);
+                const label = row.labelKey ? getTranslation(row.labelKey) : getLocalizedValue(row.label, row);
                 return createElement('div', { class: 'set-effect-description-line', html: getRenderedText(label) }, []);
             });
 
@@ -684,14 +664,14 @@ function renderRowGroupsTable(tableSpec) {
         return wrapper;
     }
 
-    if (getLocalizedValue(tableSpec.title) === 'Effect Combinations' && tableSpec.columns.length === 4) {
+    if (getLocalizedValue(tableSpec.title, tableSpec) === 'Effect Combinations' && tableSpec.columns.length === 4) {
         tableSpec.rowGroups.forEach((group) => {
-            const groupLabel = group.labelKey ? getTranslation(group.labelKey) : getLocalizedValue(group.label);
+            const groupLabel = group.labelKey ? getTranslation(group.labelKey) : getLocalizedValue(group.label, group);
             const groupRange = String(group.range || '');
             const rows = Array.isArray(group.rows) ? group.rows : [];
 
             rows.forEach((row, rowIndex) => {
-                const effectLabel = row.labelKey ? getTranslation(row.labelKey) : getLocalizedValue(row.label);
+                const effectLabel = row.labelKey ? getTranslation(row.labelKey) : getLocalizedValue(row.label, row);
                 const effectRange = String(row.range || '');
                 const cells = [];
                 if (rowIndex === 0) {
@@ -722,7 +702,7 @@ function renderRowGroupsTable(tableSpec) {
 
     function getRowsSignature(rows) {
         return rows.map(row => {
-            const label = row.labelKey ? getTranslation(row.labelKey) : getLocalizedValue(row.label);
+            const label = row.labelKey ? getTranslation(row.labelKey) : getLocalizedValue(row.label, row);
             const range = row.range !== undefined ? String(row.range) : '';
             return `${label}|||${range}`;
         }).sort().join(':::');
@@ -741,14 +721,14 @@ function renderRowGroupsTable(tableSpec) {
         if (renderedSignatures.has(sig)) {
             const existing = mergedGroups.find(mg => mg.signature === sig);
             if (existing) {
-                existing.effect1Labels.push(group.labelKey ? getTranslation(group.labelKey) : getLocalizedValue(group.label));
+                existing.effect1Labels.push(group.labelKey ? getTranslation(group.labelKey) : getLocalizedValue(group.label, group));
                 existing.effect1Ranges.push(group.range !== undefined ? String(group.range) : '');
             }
         } else {
             renderedSignatures.add(sig);
             mergedGroups.push({
                 signature: sig,
-                effect1Labels: [group.labelKey ? getTranslation(group.labelKey) : getLocalizedValue(group.label)],
+                effect1Labels: [group.labelKey ? getTranslation(group.labelKey) : getLocalizedValue(group.label, group)],
                 effect1Ranges: [group.range !== undefined ? String(group.range) : ''],
                 rows: group.rows
             });
@@ -919,7 +899,7 @@ function renderTableFromSpec(tableSpec) {
     }, []);
 
     if (tableSpec.titleKey || tableSpec.title) {
-        const titleText = tableSpec.titleKey ? getTranslation(tableSpec.titleKey) : getLocalizedValue(tableSpec.title);
+        const titleText = tableSpec.titleKey ? getTranslation(tableSpec.titleKey) : getLocalizedValue(tableSpec.title, tableSpec);
         table.appendChild(createElement('tr', {}, [
             createElement('th', { class: 'table-title-collapser', colspan: String(tableSpec.columns.length) }, [titleText])
         ]));
@@ -993,7 +973,7 @@ function renderTableFromSpec(tableSpec) {
     if (Array.isArray(tableSpec.rowHeaders) && tableSpec.rowHeaders.length) {
         let cursor = 0;
         tableSpec.rowHeaders.forEach(group => {
-            const label = group.labelKey ? getTranslation(group.labelKey) : getLocalizedValue(group.label);
+            const label = group.labelKey ? getTranslation(group.labelKey) : getLocalizedValue(group.label, group);
             table.appendChild(createElement('tr', {}, [
                 createElement('th', { rowspan: String(group.rowspan || 1) }, [label])
             ]));
@@ -1014,7 +994,7 @@ function renderTabbedTable(tableSpec) {
     const wrapper = createElement('div', { class: 'collapsible-table tabbed-table' }, []);
 
     if (tableSpec.titleKey || tableSpec.title) {
-        const titleText = tableSpec.titleKey ? getTranslation(tableSpec.titleKey) : getLocalizedValue(tableSpec.title);
+        const titleText = tableSpec.titleKey ? getTranslation(tableSpec.titleKey) : getLocalizedValue(tableSpec.title, tableSpec);
         wrapper.appendChild(createElement('h2', { class: 'table-section-title' }, [titleText]));
     }
 
@@ -1081,7 +1061,7 @@ function renderTabbedTable(tableSpec) {
             class: `tab-button${index === 0 ? ' active' : ''}`,
             type: 'button',
             dataset: { tabIndex: index }
-        }, [getLocalizedValue(tab.label) || tab.label]);
+        }, [getLocalizedValue(tab.label, tab) || tab.label]);
 
         tabButton.addEventListener('click', () => renderTab(index));
         tabNav.appendChild(tabButton);
@@ -1170,7 +1150,7 @@ function renderGenericValue(container, key, value, sectionKey, parentKey) {
                     altText = '';
                 } else if (typeof imgData === 'object') {
                     src = imgData.src;
-                    altText = getLocalizedValue(imgData.alt) || '';
+                    altText = getLocalizedValue(imgData.alt, imgData) || '';
                 }
                 if (!src) return;
 
@@ -1348,7 +1328,7 @@ function renderGenericSection(sectionKey, providedSection) {
     }
 
     const sectionWrapper = createElement('div', { class: 'guide-generic-section' }, []);
-    const sectionTitle = getLocalizedValue(section.title || section.name);
+    const sectionTitle = getLocalizedValue(section.title || section.name, section);
     if (sectionTitle) {
         sectionWrapper.appendChild(createElement('h3', { class: 'guide-generic-title' }, [sectionTitle]));
     }
@@ -1465,10 +1445,8 @@ function renderVariantBlock(variantData, variantKey) {
     
     const wrapper = createElement('div', { class: `variant-block ${config.cssClass}` }, []);
     
-    const headerText = getLocalizedValue(variantData.name) || config.defaultName;
-    const renderedHeader = window.translationManager?.renderRichText 
-        ? window.translationManager.renderRichText(headerText) 
-        : headerText;
+    const headerText = getLocalizedValue(variantData.name, variantData) || config.defaultName;
+    const renderedHeader = getRenderedText(headerText, variantData);
     const header = createElement('div', { class: `variant-header ${config.headerClass}`, html: renderedHeader }, []);
     wrapper.appendChild(header);
     
@@ -1501,7 +1479,7 @@ function renderVariantsSection(variants) {
 function renderVideoElement(videoData) {
     if (!videoData || !videoData.src) return null;
     
-    const src = getLocalizedValue(videoData.src);
+    const src = getLocalizedValue(videoData.src, videoData);
     if (!src) return null;
     
     const wrapper = createElement('div', { class: 'mech-video-wrapper' }, []);
@@ -1548,7 +1526,7 @@ function renderVideoElement(videoData) {
     
     // Add caption if provided
     if (videoData.caption) {
-        const captionText = getLocalizedValue(videoData.caption);
+        const captionText = getLocalizedValue(videoData.caption, videoData);
         if (captionText) {
             const caption = createElement('div', { class: 'guide-video-caption' }, [captionText]);
             wrapper.appendChild(caption);
@@ -1748,7 +1726,7 @@ function renderGuideStatusWarnings(entry) {
             }
         }
         
-        const message = getLocalizedValue(config.info);
+        const message = getLocalizedValue(config.info, config);
         if (!message) return;
         
         const warning = createElement('div', {
@@ -1904,7 +1882,7 @@ function createStatusIcon(statusKey, customLabel, showText = false) {
     // Only use customLabel if provided, otherwise use config.label
     const labelText = customLabel || config.label || null;
     // Use getLocalizedValue for info since it's now a multilingual object
-    const tooltipText = getLocalizedValue(config.info) || '';
+    const tooltipText = getLocalizedValue(config.info, config) || '';
     
     const icon = createElement('span', {
         class: `mech-status-icon ${config.class}`,
@@ -2106,8 +2084,8 @@ function updateUrlForGuide(guideId) {
 function updateMetaTags(entry) {
     if (!entry.meta) return;
     
-    const title = getLocalizedValue(entry.meta.title) || '';
-    const description = getLocalizedValue(entry.meta.description) || '';
+    const title = getLocalizedValue(entry.meta.title, entry.meta) || '';
+    const description = getLocalizedValue(entry.meta.description, entry.meta) || '';
     const image = entry.meta.image || '';
     const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${entry.id}`;
     
@@ -2291,6 +2269,7 @@ function showInlineCalculator(entry) {
         renderCalculatorWidget(entry, panel);
     }
     panel.hidden = false;
+    window.translationManager?.applyTranslations(panel);
     overlay.querySelector('.calculator-modal')?.setAttribute(
         'aria-label',
         getTranslation(entry.titleKey) || entry.id
@@ -2345,7 +2324,7 @@ function renderGuideCard(entry) {
         titleText,
         isCalculator ? 'calculator' : entry.category,
         entry.belongsto,
-        isCalculator ? getLocalizedValue(entry.summary) : '',
+        isCalculator ? getLocalizedValue(entry.summary, entry) : '',
         entry.searchTerms
     ].filter(Boolean).join(' ').toLowerCase();
     const card = createElement('article', {
@@ -2384,7 +2363,7 @@ function renderGuideCard(entry) {
             isCalculator ? '+' : '→'
         ])
     );
-    const summary = getLocalizedValue(entry.summary);
+    const summary = getLocalizedValue(entry.summary, entry);
     trigger.querySelector('.guide-card-title').id = `guide-card-title-${entry.id}`;
     card.appendChild(trigger);
     if (isCalculator && summary) card.appendChild(createElement('p', { class: 'guide-card-summary' }, [summary]));
@@ -2555,7 +2534,7 @@ function renderGenericImage(value) {
                 captionType = 'default';
             } else if (typeof imgData === 'object') {
                 src = imgData.src;
-                altText = getLocalizedValue(imgData.alt) || '';
+                altText = getLocalizedValue(imgData.alt, imgData) || '';
                 captionType = imgData.captionType || 'default';
             }
             if (!src) return;
@@ -2801,8 +2780,8 @@ function showMechBackButton(modal, scrollContainer, previousScroll, target) {
 
 window.openGuide = openGuide;
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeGuideManager);
+if (document.readyState === 'loading' || document.readyState === 'interactive') {
+    document.addEventListener('DOMContentLoaded', initializeGuideManager, { once: true });
 } else {
     initializeGuideManager();
 }

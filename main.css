@@ -2496,6 +2496,10 @@ body.light-mode .lower .info {
     padding: 10px 0;
 }
 
+.settings-section[hidden] {
+    display: none;
+}
+
 .settings-toggle-section {
     flex-direction: row;
     align-items: center;

@@ -4,29 +4,34 @@ function getCurrentLang() {
     return window.translationManager?.currentLang || localStorage.getItem('elhelper-lang') || 'en';
 }
 
-function getLocalizedValue(value) {
+function getLocalizedValue(value, terminologyContext = null) {
     const lang = getCurrentLang();
 
     if (value === null || value === undefined) {
         return '';
     }
 
+    if (typeof value === 'string') {
+        return window.translationManager?.resolveTerminologyTokens(value, terminologyContext) ?? value;
+    }
+
     if (Array.isArray(value)) {
         return value.flatMap(item => {
-            const resolved = getLocalizedValue(item);
+            const resolved = getLocalizedValue(item, terminologyContext);
             return Array.isArray(resolved) ? resolved : [resolved];
         }).join(' ');
     }
 
     if (typeof value === 'object') {
+        const scope = value.terminology ? value : terminologyContext;
         if (Object.prototype.hasOwnProperty.call(value, lang)) {
-            return getLocalizedValue(value[lang]);
+            return getLocalizedValue(value[lang], scope);
         }
         if (Object.prototype.hasOwnProperty.call(value, 'en')) {
-            return getLocalizedValue(value.en);
+            return getLocalizedValue(value.en, scope);
         }
         return Object.values(value).flatMap(item => {
-            const resolved = getLocalizedValue(item);
+            const resolved = getLocalizedValue(item, scope);
             return Array.isArray(resolved) ? resolved : [resolved];
         }).join(' ');
     }
@@ -56,8 +61,8 @@ export function initConceptTriggers(context = document) {
         
         if (concept) {
             el.classList.add('info-trigger');
-            el.dataset.infoTitle = getLocalizedValue(concept.title);
-            el.dataset.infoContent = getLocalizedValue(concept.content);
+            el.dataset.infoTitle = getLocalizedValue(concept.title, concept);
+            el.dataset.infoContent = getLocalizedValue(concept.content, concept);
         }
     });
 }
@@ -74,7 +79,7 @@ export function initTableNotes(context = document) {
             if (cell) {
                 cell.classList.add('has-note');
                 cell.dataset.infoTitle = "Stat Information";
-                cell.dataset.infoContent = getLocalizedValue(note);
+                cell.dataset.infoContent = getLocalizedValue(note, note);
                 cell.dataset.noteType = noteType;
             }
         }

@@ -1,7 +1,79 @@
+export const terminologyLanguageNames = {
+    en: "English",
+    es: "Spanish",
+    it: "Italian",
+    br: "Portuguese",
+    zh: "Chinese",
+    "zh-tw": "Chinese (Traditional)",
+    "zh-cn": "Chinese (Simplified)",
+    kr: "Korean",
+    jp: "Japanese",
+    de: "German",
+    fr: "French",
+    pl: "Polish"
+};
+
+export const serverProfiles = {
+    "na-int": {
+        label: "NA/INT",
+        terminologyLanguages: ["en", "br"],
+        defaultTerminologyLanguage: "en"
+    },
+    eu: {
+        label: "EU",
+        terminologyLanguages: ["en", "es", "it", "de", "fr", "pl"],
+        defaultTerminologyLanguage: "en"
+    },
+    kr: {
+        label: "KR",
+        terminologyLanguages: ["kr"],
+        defaultTerminologyLanguage: "kr"
+    },
+    tw: {
+        label: "TW",
+        terminologyLanguages: ["zh-tw"],
+        defaultTerminologyLanguage: "zh-tw"
+    },
+    jp: {
+        label: "JP",
+        terminologyLanguages: ["jp"],
+        defaultTerminologyLanguage: "jp"
+    }
+};
+
 export const data = {
     translations: {
         // General terms used across all pages
         general: {
+            nav: {
+                home: { en: "Home", es: "Inicio" },
+                progression: { en: "Game Progression", es: "Progresión del Juego" },
+                guides: { en: "Guides", es: "Guías" },
+                calculators: { en: "Calculators", es: "Calculadoras" }
+            },
+            settings: {
+                preferences: { en: "Preferences", es: "Preferencias" },
+                display_data: { en: "Display & data", es: "Visualización y datos" },
+                language: { en: "Language", es: "Idioma" },
+                server: { en: "Server", es: "Servidor" },
+                terminology_language: { en: "Terminology Language", es: "Idioma de terminología" },
+                nerd_mode: { en: "Nerd Mode", es: "Modo detallado" },
+                nerd_mode_description: { en: "Detailed stat tables and advanced info", es: "Tablas de estadísticas detalladas e información avanzada" }
+            },
+            terminology_languages: {
+                en: { en: "English", es: "Inglés" },
+                es: { en: "Spanish", es: "Español" },
+                it: { en: "Italian", es: "Italiano" },
+                br: { en: "Portuguese", es: "Portugués" },
+                zh: { en: "Chinese", es: "Chino" },
+                "zh-tw": { en: "Chinese (Traditional)", es: "Chino (tradicional)" },
+                "zh-cn": { en: "Chinese (Simplified)", es: "Chino (simplificado)" },
+                kr: { en: "Korean", es: "Coreano" },
+                jp: { en: "Japanese", es: "Japonés" },
+                de: { en: "German", es: "Alemán" },
+                fr: { en: "French", es: "Francés" },
+                pl: { en: "Polish", es: "Polaco" }
+            },
             gp_title: {
                 en: "Game Progression"
             },
@@ -21,39 +93,49 @@ export const data = {
             },
             progression_href: {
                 leveling: {
-                    en: "Leveling"
+                    en: "Leveling",
+                    es: "Nivelación",
+                    kr: "레벨링",
                 },
                 earlygame: {
-                    en: "Earlygame"
+                    en: "Earlygame",
+                    es: "Early",
+                    kr: "초기 게임"
                 },
                 midgame: {
-                    en: "Midgame"
+                    en: "Midgame",
+                    es: "Midgame",
+                    kr: "중기 게임"
                 },
                 lategame: {
-                    en: "Lategame"
+                    en: "Lategame",
+                    es: "Lategame",
+                    kr: "후기 게임"
                 },
                 endgame: {
-                    en: "Endgame"
+                    en: "Endgame",
+                    es: "Endgame",
+                    kr: "종료 게임"
                 }
             },
             progression_subhref: {
-                choose_path: { en: "Choosing a Path" },
-                elrianode: { en: "Elrianode" },
-                class_henir: { en: "Class Advancement & Henir" },
-                varnimyr: { en: "Varnimyr" },
-                rigomor: { en: "Rigomor & Master Road" },
-                pruinaum: { en: "Pruinaum" },
-                pruinaum_outskirts: { en: "Pruinaum Outskirts" },
-                tirnog: { en: "Tirnog" },
-                abyss: { en: "Abyss" },
-                monaterra: { en: "Monaterra" },
-                serpentium: { en: "Serpentium" },
-                atmaram: { en: "Atma'ram" },
-                mirror_del: { en: "Mirror Del" },
-                doom_aporia: { en: "Doom Aporia" },
-                nebulon: { en: "Early Nebulon" },
-                high_entropy: { en: "High Entropy" },
-                nebulon_raid: { en: "Nebulon Raid" }
+                choose_path: { en: "Choosing a Path", es: "Eligiendo una vía" },
+                elrianode: { en: "Elrianode", es: "Elrianode"},
+                class_henir: { en: "Class Advancement & Henir", es: "Avance de Clase y Henir" },
+                varnimyr: { en: "Varnimyr", es: "Varnimyr" },
+                rigomor: { en: "Rigomor & [terminology.0] [terminology.1]", es: "Rigomor y [terminology.0] [terminology.1]", terminology: {"es":["Camino del","Maestro"],"en":["Master","Road"]}},
+                pruinaum: { en: "Pruinaum", es: "Pruinaum" },
+                pruinaum_outskirts: { en: "Pruinaum Outskirts", es: "Las afueras de Pruinaum" },
+                tirnog: { en: "Tirnog", es: "Tirnog" },
+                abyss: { en: "Abyss", es: "Abismo" },
+                monaterra: { en: "Monaterra", es: "Monaterra" },
+                serpentium: { en: "Serpentium", es: "Serpentium" },
+                atmaram: { en: "Atma'ram", es: "Atma'ram" },
+                mirror_del: { en: "Mirror Del", es: "Mirror Del" },
+                doom_aporia: { en: "Doom Aporia", es: "Doom Aporia" },
+                nebulon: { en: "Nebulon's 1st Instance", es: "1ra Instancia de Nebulon" },
+                high_entropy: { en: "[terminology.0]", es: "[terminology.0]", terminology: {"es":["Espacio-Tiempo de Henir - Entropía Alta"],"en":["Henir's Time and Space - High Entropy"]}},
+                nebulon_raid: { en: "Nebulon Raid", es: "Raid de Nebulon" }
             },
             resource_search: {
                 guides: {
@@ -116,10 +198,10 @@ export const data = {
                 },
                 tips: {
                     en: "Tips & Tricks",
-                    es: "Consejos y Trucos",
+                    es: "Consejos y trucos",
                     kr: "팁과 요령",
                     jp: "ヒントとコツ",
-                    br: "Dicas e Truques"
+                    br: "Dicas e truques"
                 }
             },
             back: {
@@ -138,9 +220,11 @@ export const data = {
             },
             dev: {
                 en: "Developed by sinxaegh.",
+                es: "Desarrollado por sinxaegh.",
             },
             contribuitors: {
-                en: "Info by Frenny, Paradoxicide, Arvisna, Lucario82, kalmias, Ashal, Raybuken, Ritsu, GloomyBun and other anonymous fellows."
+                en: "Authors to some of the info provided: Frenny, Paradoxicide, Arvisna, Lucario82, kalmias, Ashal, Raybuken, Ritsu, GloomyBun and other anonymous fellows.",
+                es: "Autores de cierta información proporcionada: Frenny, Paradoxicide, Arvisna, Lucario82, kalmias, Ashal, Raybuken, Ritsu, GloomyBun y otros compañeros anónimos."
             },
             footer_discord: {
                 en: "on discord",
@@ -150,7 +234,8 @@ export const data = {
                 br: "no discord"
             },
             wipguide: {
-                en: "Guide sections is under heavy reworking and is unavailable for the moment."
+                en: "Guide sections is under heavy reworking and is unavailable for the moment.",
+                es: "La sección de guías está en proceso de reestructuración y no está disponible por el momento."
             },
             open_guide: {
                 en: "Open full guide",
@@ -175,141 +260,215 @@ export const data = {
             },
             guidedisclaimer: {
                 title: {
-                    en: "Guides relevant to the following section:" 
+                    en: "Guides relevant to the section:",
+                    es: "Guias relevantes a la sección"
                 },
                 elrianode: {
                     link1: {
-                        en: "Socketing"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Incrustado"],"en":["Socketing"]},
                     }
                 },
                 varnimyr: {
                     link1: {
-                        en: "Crimson Tower of Howling Flames"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Torre Carmín de las Llamas Aullantes"],"en":["Crimson Tower of Howling Flames"]},
                     },
                     link2: {
-                        en: "Never Ending Darkness"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Oscuridad Sin Fin"],"en":["Never-Ending Darkness"]},
                     },
                     link3: {
-                        en: "Crimson Cradle of Flames"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Cuna Carmín de las Llamas"],"en":["Crimson Cradle of Flames"]},
                     },
                     link4: {
-                        en: "Mystic Enhancement"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Mejora Mística"],"en":["Mystic Enhancement"]},
                     },
                 },
                 masterroad: {
                     link1: {
-                        en: "Master Artifact"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Artefacto Maestro"],"en":["Master Artifact"]},
                     }
                 },
                 pruinaum: {
                     link1: {
-                        en: "Imprint"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Estampa"],"en":["Imprint"]},
                     },
                     link2: {
-                        en: "Weapon Advancement System"
+                        en: "Weapon Advancement System",
+                        es: "Sistema de Avance de Armas"
                     },
                     link3: {
-                        en: "Savage White-Ghost Castle"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Castillo del Fantasma Blanco Salvaje"],"en":["Savage White-Ghost Castle"]},
                     },
                     link4: {
-                        en: "Altar of Invocation"
+                        en: "Altar [terminology.0] [terminology.1]",
+                        es: "Altar [terminology.0] [terminology.1]",
+                        terminology: {"es":["de","Invocación"],"en":["of","Invocation"]},
                     },
                 },
                 midgame: {
                     link1: {
-                        en: "Shadow Effect"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Efecto de Sombra"],"en":["Shadow Effect"]},
                     },
                     link2: {
-                        en: "Reforge"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Reforjar"],"en":["Reforge"]},
                     },
                     link3: {
-                        en: "How to build my character"
+                        en: "How to build my character",
+                        es: "Como armar a mi personaje"
                     },
                     link4: {
-                        en: "How to DPS correctly"
+                        en: "How to DPS",
+                        es: "Como hacer DPS"
                     },
                     link5: {
-                        en: "Sunken Holy Ground"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Terreno Sagrado Hundido"],"en":["Sunken Holy Ground"]},
                     },
                     link6: {
-                        en: "Blooming Mineral Field"
+                        en: "[terminology.0] Mineral [terminology.1]",
+                        es: "[terminology.0] Mineral [terminology.1]",
+                        terminology: {"es":["Campo","Floreciente"],"en":["Blooming","Field"]},
                     },
                     link7: {
-                        en: "Nightmare's Crib"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Cuna de Pesadilla"],"en":["Nightmare's Crib"]},
                     },
                     link8: {
-                        en: "Birth of Origin"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Nacimiento del Origen"],"en":["Birth of Origin"]},
                     },
                     link9: {
-                        en: "Harconium Tuning System"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Sistema de Ajuste de Harconium"],"en":["Harconium Tuning System"]},
                     },
                 },
                 lategame: {
                     link1: {
-                        en: "Circuits and Chips"
+                        en: "Circuits and Chips",
+                        es: "Circuitos y Chips"
                     },
                     link2: {
-                        en: "Master Artifact"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Artefacto Maestro"],"en":["Master Artifact"]},
                     },
                     link3: {
-                        en: "Reforge"
+                        en: "Reforge",
+                        es: "Reforja"
                     },
                     link4: {
-                        en: "Serpentium Tower"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Torre de Serpentium"],"en":["Serpentium Tower"]},
                     },
                     link5: {
-                        en: "Orchestra Hall"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Sala de la Orquesta"],"en":["Orchestra Hall"]},
                     },
                     link6: {
-                        en: "Cornerstone of Prophecy"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Piedra Angular de la Profecía"],"en":["Cornerstone of Prophecy"]},
                     },
                     link7: {
-                        en: "Nightmare: Reset Room"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Pesadilla: Sala de Reinicio"],"en":["Nightmare: Reset Room"]},
                     },
                     link8: {
-                        en: "Queen's Throne Hall"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Sala del Trono de la Reina"],"en":["Queen's Throne Hall"]},
                     },
                     link9: {
-                        en: "Wilting Tower: Flight"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Torre Marchita: Vuelo"],"en":["Wilting Tower: Flight"]},
                     },
                     link10: {
-                        en: "Wilting Tower: Fall"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Torre Marchita: Caída"],"en":["Wilting Tower: Fall"]},
                     },
                     link11: {
-                        en: "Weapon Advancement System"
+                        en: "Weapon Advancement System",
+                        es: "Sistema de Avance de Armas"
                     },
                     link12: {
-                        en: "Stat Change"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Cambio de Estadísticas"],"en":["Stat Change"]},
                     },
                 },
                 endgame: {
                     link1: {
-                        en: "T-Tree Solution"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Solución del Árbol T"],"en":["T-Tree Solution"]},
                     },
                     link2: {
-                        en: "Bioweapon Shelter"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Refugio de Armamento Biológico"],"en":["Bioweapon Shelter"]},
                     },
                     link3: {
-                        en: "Progressive Zone"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Zona Progresiva"],"en":["Progressive Zone"]},
                     },
                     link4: {
-                        en: "Operation Undertow: Alpha"
+                        en: "[terminology.0]: [terminology.1]",
+                        es: "[terminology.0]: [terminology.1]",
+                        terminology: {"es":["Operación Resaca","Alfa"],"en":["Operation Undertow","Alpha"]},
                     },
                     link5: {
-                        en: "Operation Undertow: Omega"
+                        en: "[terminology.0]: [terminology.1]",
+                        es: "[terminology.0]: [terminology.1]",
+                        terminology: {"es":["Operación Resaca","Omega"],"en":["Operation Undertow","Omega"]},
                     },
                     link6: {
-                        en: "Cartridge System"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Sistema de Cartuchos"],"en":["Cartridge System"]},
                     },
                     link7: {
-                        en: "Stat Change"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Cambio de Estadísticas"],"en":["Stat Change"]},
                     },
                     link8: {
-                        en: "Reforge"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {"es":["Reforjar"],"en":["Reforge"]},
                     },
                 },
                 lower: {
-                    en: "Click a link to open the guide, you can always access guides in the <Guides> section."
+                    en: "Click a link to open the guide, you can always access guides in the <Guides> section.",
+                    es: "Haz clic en un enlace para abrir la guía, siempre puedes acceder a las guías en la sección <Guías>."
                 }
             },
             wip: {
@@ -331,23 +490,29 @@ export const data = {
         system: {
             simulator: {
                 undertow: {
-                    title: { en: 'Operation Undertow: Omega - Parry Simulator' },
+                    title: { en: '[terminology.0]: [terminology.1] - Parry Simulator', es: "[terminology.0]: [terminology.1] - Simulador de Parry", terminology: {"es":["Operación Resaca","Omega"],"en":["Operation Undertow","Omega"]}},
                     sections: {
-                        title: { en: 'Practice the Parry System' },
+                        title: { en: 'Practice the Parry System', es: 'Practica el Sistema de Parry' },
                         intro: {
                             en: [
                                 'Marcus telegraphs parry windows with colored flashes. The color determines when to parry.',
                                 'Use the arrow keys to move. Press F1 to parry.',
                                 'Pick a mechanic below to drill its timing.'
+                            ],
+                            es: [
+                                'Marcus indica las ventanas de parry con destellos de colores. El color determina cuándo hacer parry.',
+                                'Usa las flechas para moverte. Presiona F1 para hacer parry.',
+                                'Elige una mecánica abajo para practicar su temporización.'
                             ]
                         }
                     },
                     mechanics: {
-                        marcus_base:      { en: 'Marcus — Base Parry' },
-                        methane_orb:      { en: 'Giant Methane Orb' },
-                        parry_discharge:  { en: 'Parry Discharge' }
+                        marcus_base:      { en: 'Marcus — Base Parry', es: 'Marcus — Parry Base' },
+                        methane_orb:      { en: 'Giant Methane Orb', es: 'Orb de Metano Gigante' },
+                        parry_discharge:  { en: 'Parry Discharge', es: 'Descarga de Parry' }
                     }
                 },
+                /*
                 radio: {
                     title: { en: 'Operation Undertow: Alpha - Radio Transmission Simulator' },
                     sections: {
@@ -448,22 +613,25 @@ export const data = {
                             explanation: { en: 'Solo practice — no fail on this message. Party assignment: 2 units in Zone {a}, 4 units in Zone {b}.' }
                         }
                     }
-                }
+                } DISABLED UNTIL I KNOW HOW THE HELL THE MECH WORKS */
             },
             stat_change: {
                 sections: {
-                    title: { en: 'Stat Change'},
+                    title: { en: '[terminology.0]', es: "[terminology.0]", terminology: {"es":["Cambio de Estadísticas"],"en":["Stat Change"]}},
                     img: {
                         ico: [
                             {src: "/images/module.png", inline: true}
                         ]
                     },
                     content: {
-                        en: ["!Stat Change! is an effect added as a replacement to the Bonus effects per Enhancement lv. weapons until !Submergence of Abyss!, this system is introduced along !Undead Dragon's Will!. Currently only the forementioned weapon and Nebulon Suit Armor have Stat Change System.","@@warn:Stat Change System can be accessed through NPC Haivan at Camp: Steel Wall or NPC T-Tree Almighty at Camp: Subsector F.@@","Players can consume !20,000,000 ED! to reroll all Stat Change stat options, stat types are unique (cannot appear more than once per roll). When performing Stat Change, using [pic:img.ico.0]Core Data Backup Modules allows you to choose whether or not to keep your current roll, useful for when you already have a good roll."]
+                        en: ["[terminology.0] [terminology.1]! is an effect added as a replacement to the Bonus effects per Enhancement lv. weapons until ![terminology.2] [terminology.3] [terminology.4]!, this system is introduced along ![terminology.5] [terminology.6] [terminology.7]!. Currently only the forementioned weapon and Nebulon [terminology.9]Armor have Stat Change System.","@@warn:Stat Change System can be accessed through [terminology.10] Haivan at Camp: Steel Wall or [terminology.11] T[terminology.12] [terminology.13]at Camp: [terminology.14] F.@@","Players can consume !20,000,000 ED! to reroll all Stat Change stat options, stat types are unique (cannot appear more than once per roll). When performing Stat Change, using [pic:img.ico.0][terminology.15] [terminology.19] you to choose whether or not to keep your current roll, [terminology.20] [terminology.21] [terminology.22]."],
+                        es: ["[terminology.0] [terminology.1]! es un efecto agregado como reemplazo a los efectos de Bonificación por nivel de Mejora de armas hasta ¡[terminology.2] [terminology.3] [terminology.4]!, este sistema se introduce junto con ![terminology.5] [terminology.6] [terminology.7]!. Actualmente, solo el arma mencionada y la Armadura [terminology.8]Nebulon [terminology.9]tienen el Sistema de Cambio de Estadísticas.","@@warn:El Sistema de Cambio de Estadísticas se puede acceder a través del [terminology.10] Haivan en Campamento: Steel Wall o del [terminology.11] T[terminology.12] [terminology.13]en Campamento: [terminology.14] F.@@","Los jugadores pueden consumir !20,000,000 ED! para volver a tirar todas las opciones de estadísticas del Cambio de Estadísticas, los tipos de estadísticas son únicos (no pueden aparecer más de una vez por tirada). Al realizar el Cambio de Estadísticas, usar [pic:img.ico.0][terminology.15] [terminology.19] elegir si mantener o no la tirada actual, [terminology.20] [terminology.21] [terminology.22]."],
+                        terminology: {"es":["¡Cambio de","Estadísticas","Las profundidades de Jinete","del","Abismo","Voluntad","del","Draconecrón","del Traje ","","PNJ","PNJ Todopoderoso Arbol","","","Subsectór","Módulos de Respaldo de Datos Principales","de","Datos","Principales","permite","útil cuando ya tienes","una buena","tirada"],"en":["!Stat","Change","Submergence","of","Abyss","Undead","Dragon's","Will","","Suit ","NPC","NPC","-Tree","Almighty ","Subsector","Core Data Backup Modules","Data","Core","Module","allows","useful when you already have","a good","roll"]},
                     },
                     table: {
                         title: {
-                            en: "Possible Stats"
+                            en: "Possible Stats",
+                            es: "Estadísticas Posibles"
                         },
                         nerd: true,
                         columns: [
@@ -656,9 +824,9 @@ export const data = {
             stage1_title: { en: "Level 1 to Master Class", es: "Nivel 1 a Clase Maestra", kr: "레벨 1에서 마스터 클래스까지", jp: "レベル1からマスタークラスまで", br: "Nível 1 a Classe Mestra" },
             contents: { en: "List of Content", es: "Lista de Contenido", kr: "콘텐츠 목록", jp: "コンテンツ一覧", br: "Lista de Conteúdo" },
             sections: {
-                intro: { en: ["This part of the game has a lot of cut content and is a mere shadow of what it was in the early days, so it should be doable in 4-5ish hours."], es: ["Esta parte del juego tiene mucho contenido recortado y es una mera sombra de lo que era en los primeros días, por lo que debería ser posible en unas 4-5 horas."], kr: ["게임의 이 부분에는 잘린 콘텐츠가 많으며 초기의 그림자에 불과하므로 약 4-5시간 만에 완료할 수 있습니다."], jp: ["ゲームのこの部分には多くのカットコンテンツがあり、初期の頃の影に過ぎないため、約4〜5時間で完了できるはずです。"], br: ["Esta parte do jogo tem muito conteúdo cortado e é uma mera sombra do que era nos primeiros dias, então deve ser possível em cerca de 4-5 horas."] },
+                intro: { en: ["This part of the game has a lot of cut content and is a mere shadow of what it was in the early days, so it should be doable in 4-5ish hours."], es: ["Esta parte del juego tiene mucho contenido eliminado y es una mera sombra de lo que era en los primeros días, por lo que debería ser posible en unas 4-5 horas."], kr: ["이 게임 부분에는 많은 컷 콘텐츠가 있으며 초기 시절의 그림자에 불과하므로 약 4~5시간 정도면 완료할 수 있습니다."], jp: ["このゲームの部分には多くのカットコンテンツがあり、初期の頃の影に過ぎないため、約4〜5時間で完了できるはずです。"], br: ["Esta parte do jogo tem muito conteúdo cortado e é apenas uma sombra do que era nos primeiros dias, então deve ser possível em cerca de 4 a 5 horas."] },
                 first_dungeon: {
-                    title: { en: "Leveling", es: "", kr: "", jp: "", br: ""},
+                    title: { en: "Leveling", es: "Nivelado", kr: "", jp: "", br: ""},
                     img: {
                         primary: [
                             { src: "/images/charcui.png", float:"center", alt:"Character Creation Screen prompted when first making an account or creating a new character."}
@@ -670,21 +838,35 @@ export const data = {
                     },
                     content: { 
                         en: [
-                            "[img:img.primary.0]","Once you finish deciding which character to create and complete the tutorial, you'll notice a couple of buttons. For now, only focus on the 'Dungeon' button. This will open a list of dungeons divided by region, you can only see the next region once you complete a quest that unlocks it, or after completing the last dungeon of the previous region, and entering the level range required to play in the next region. Click the 'Start Dungeon' button to enter the dungeon your Main Quest asks you to do.",
-                            "After completing the first dungeon 'Tree of El' (The dungeons of the leveling section are different for Kyrim, Lithia, Noah and Laby) you will receive[pic:img.ico.0]'Growing Adventurer's Equipment Cube'.",
-                            "This cube gives you a Top Piece, Bottom Piece, Gloves, Shoes and Weapon; The equipment you will use for the entirety of the leveling up section, Which will only revolve around following your Main Quest (MQ), so just do all the dungeons your MQ ask you to do until you're level 99.",
-                            "Once you reach the 2nd region, Elder (while you follow your main quest), you will get a pet called [pic:img.ico.1] 'Phoru', this pet auto collects all drops, which is essential in order to get some headstart money. (Should be around 25M ED by the time you reach level 99)"
+                            "[img:img.primary.0]","Once you finish deciding which character to create and complete the tutorial, you'll notice a couple of buttons. For now, only focus on the '[terminology.0]' button. This will open a list of dungeons divided by region, you can only see the next region once you complete a quest that unlocks it, or after completing the last dungeon of the previous region, and entering the level range required to play in the next region. Click the '[terminology.1]' button to enter the dungeon your [terminology.2] asks you to do.",
+                            "After completing the first dungeon 'Tree of El' (The dungeons of the leveling section are different for Kyrim, Lithia, Noah and Laby) you will receive[pic:img.ico.0]'[terminology.3]'.",
+                            "This cube gives you a [terminology.4]; The equipment you will use for the entirety of the leveling up section, Which will only revolve around following your [terminology.5], so just do all the dungeons your MQ ask you to do until you're level 99.",
+                            "Once you reach the 2nd region, Elder (while you follow your [terminology.6]), you will get a pet called [pic:img.ico.1] 'Phoru', this pet auto collects all drops, which is essential in order to get some headstart money. (Should be around 25M ED by the time you reach level 99)"
                         ],
+                        es: [
+                            "[img:img.primary.0]",
+                            "Una vez que termines de decidir qué personaje crear y completes el tutorial, notarás un par de botones. Por ahora, solo concéntrate en el botón '[terminology.0]'. Esto abrirá una lista de mazmorras divididas por región. Solo podrás ver la siguiente región cuando completes una misión que la desbloquee, o después de completar la última mazmorra de la región anterior y alcanzar el nivel necesario para jugar en la siguiente. Haz clic en el botón '[terminology.1]' para entrar en la mazmorra que te pide tu [terminology.2].",
+                            "Después de completar la primera mazmorra, 'Tree of El' (las mazmorras de la sección de nivelación son diferentes para Kyrim, Lithia, Noah y Laby), recibirás [pic:img.ico.0] '[terminology.3]'.",
+                            "Este cubo te da una [terminology.4], el equipo que usarás durante toda la etapa de nivelación, que consiste en seguir la [terminology.5]. Completa las mazmorras que te pida tu MQ hasta llegar al nivel 99.",
+                            "Al llegar a la segunda región, Elder (mientras sigues tu [terminology.6]), obtendrás una mascota llamada [pic:img.ico.1] 'Phoru'. Esta mascota recoge automáticamente los objetos que caen, lo cual es esencial para conseguir dinero al principio. (Deberías tener alrededor de 25 millones de ED al llegar al nivel 99.)"
+                        ],
+                        terminology: {"es":["Mazmorra","Iniciar Mazmorra","Misión Principal","Cubo de Equipo de Aventurero en Crecimiento","Pieza Superior, Pieza Inferior, Guantes, Zapatos y Arma","Misión Principal (MQ)","misión principal"],"en":["Dungeon","Start Dungeon","Main Quest","Growing Adventurer's Equipment Cube","Top Piece, Bottom Piece, Gloves, Shoes and Weapon","Main Quest (MQ)","Main Quest"]},
                     },
                 },
                 choose_path: {
-                    title: { en: "Choosing a Path", es: "Elegir un Camino", kr: "경로 선택", jp: "道を選ぶ", br: "Escolhendo um Caminho" },
+                    title: { en: "Choosing a Path", es: "Elegir una vía", kr: "경로 선택", jp: "道を選ぶ", br: "Escolhendo um Caminho" },
                     content: { 
                         en: [
-                        "Reaching level 15 unlocks the '1st Class Promotion Quest' where you will be able to choose between 1 of the 4 paths each character has.",
-                        "You can complete this just by following the main quest, as you will still enter all the dungeons that the promotion quest asks for.",
-                        "This is later repeated; Upon reaching level 40, and even later, level 70 you will get further promotions that will grant new passives, new skills and enhancements of previous skills you obtained."
+                        "Reaching level 15 unlocks the '[terminology.0]' where you will be able to choose between 1 of the 4 paths each character has.",
+                        "You can complete this just by following the [terminology.1], as you will still enter all the dungeons that the promotion quest asks for.",
+                        "This is later repeated; Upon reaching level 40, and even later, level 70 you will get further promotions that will grant new [terminology.2], new [terminology.3] and [terminology.4] for previously obtained [terminology.3]."
                         ],
+                        es: [
+                            "Al alcanzar el nivel 15, se desbloquea la '[terminology.0]', donde podrás elegir uno de los cuatro caminos de tu personaje.",
+                            "Puedes completarla siguiendo la [terminology.1], ya que también entrarás en todas las mazmorras que solicita la misión de promoción.",
+                            "Esto se repite más adelante: al alcanzar el nivel 40 y, posteriormente, el nivel 70, obtendrás nuevas promociones que otorgarán nuevas [terminology.2], [terminology.3] y [terminology.4]."
+                        ],
+                        terminology: {"es":["Misión de Promoción de 1.ª Clase","misión principal","pasivas","habilidades","mejoras de habilidades"],"en":["1st Class Promotion Quest","Main Quest","passives","skills","skill enhancements"]},
                     }
                 }
             },
@@ -696,7 +878,7 @@ export const data = {
             content_elrianode_armor: { en: "Earlygame", es: "", kr: "", jp: "", br: "" },
             sections: {
                 elrianode_armor: {
-                    title: { en: "Earlygame", es: "Juego Temprano", kr: "", jp: "", br: ""},
+                    title: { en: "Earlygame", es: "Early", kr: "", jp: "", br: ""},
                     img: {
                         primary: [
                             { src:"/images/elrianodesdui.png"}
@@ -709,26 +891,15 @@ export const data = {
                     es: [
                         "En la 2ª Guía del Dr. Pho, Lección 1, notarás que la primera misión es Limpiar 3 Mazmorras de la Región de Elrianode.",
                         "Una vez que termines eso, podrás reclamar la Armadura de Elrianode Restaurada y un conjunto de accesorios IB de 30 días de los Guardianes Caballeros de Elrios.",
-                        "Tanto la armadura como los Quemadores de Hielo son realmente buenos para el juego temprano, ya que junto con tu arma, son una fuente principal de Poder de Combate."
+                        "Tanto la armadura como los IB son realmente buenos para el juego temprano, ya que junto con tu arma, son una fuente principal de Poder de Combate."
                     ],
-                    kr: [
-                        "닥터 포의 두 번째 가이드, 레슨 1에서 첫 번째 임무가 엘리아노드 지역 던전 3개를 클리어하는 것임을 알게 될 것입니다.",
-                        "그것을 끝내면 복원된 엘리아노드 갑옷과 30일 엘리오스 가디언 나이트 IB 액세서리 세트를 청구할 수 있습니다.",
-                        "갑옷과 아이스 버너는 모두 초기 게임에 정말 좋습니다. 무기와 함께 전투력의 주요 원천이기 때문입니다."
-                    ],
-                    jp: [
-                        "ドクター・ポーの2番目のガイド、レッスン1では、最初のミッションがエルリアノード地域のダンジョン3つをクリアすることだと気付くでしょう。",
-                        "それを終えると、修復されたエルリアノードアーマーと30日間のエルリオスガーディアンナイツIBアクセサリーセットを請求できます。",
-                        "アーマーとアイスバーナーはどちらも初期のゲームにとって本当に良いです。武器と一緒に戦闘力の主な源だからです。"
-                    ],
-                    br: [
-                        "No 2º Guia do Dr. Pho, Lição 1, você notará que a primeira missão é Limpar 3 Masmorras da Região de Elrianode.",
-                        "Depois de terminar isso, você poderá reivindicar a Armadura Elrianode Restaurada e um conjunto de acessórios IB de 30 dias dos Cavaleiros Guardiões de Elrios.",
-                        "Tanto a armadura quanto os Queimadores de Gelo são realmente bons para o início do jogo, pois, junto com sua arma, são uma fonte principal de Poder de Combate."
-                    ]}
+                    }
                 },
                 socketing: {
-                    title: { en: "Socketing", es: "Encajonado", kr: "소켓", jp: "ソケット", br: "Socketing" },
+                    title: { 
+                        en: "[terminology.0]", es: "[terminology.0]", kr: "[terminology.0]", jp: "[terminology.0]", br: "[terminology.0]",
+                        terminology: {"es":["Encrustado"],"en":["Socketing"]},
+                    },
                     img: {
                         primary: [ 
                             {src: "/images/socketing.png", alt: "Socketing UI in-game." }
@@ -913,11 +1084,17 @@ export const data = {
                 // MYSTIC ENHANCEMENT SYSTEM EXPLANATION START
                 mystic: {
                     title: {
-                        en: "Mystic Enhancement",
-                        es: "Mejora Mística",
-                        kr: "신비한 강화",
-                        jp: "神秘の強化",
-                        br: "Aprimoramento Místico"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            "es":["Mejora Mística"],
+                            "en":["Mystic Enhancement"],
+                            "kr":["신비한 강화"],
+                            "jp":["神秘の強化"],
+                            "br":["Aprimoramento Místico"]}
                     },
                     content: {
                         intro: {
@@ -1082,12 +1259,19 @@ export const data = {
                 },
                 // MASTER ARTIFACT SYSTEM EXPLANATION START
                 artifact_system: {
-                    title: {
-                        en: "Master Artifact",
-                        es: "",
-                        kr: "",
-                        jp: "",
-                        br: ""
+                    titlekey: {
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            "es":["Artefacto Maestro"],
+                            "en":["Master Artifact"],
+                            "kr":["마스터 아티팩트"],
+                            "jp":["マスターアーティファクト"],
+                            "br":["Artefato Mestre"]
+                        }
                     },
                     intro: {
                         en: [
@@ -1438,10 +1622,17 @@ export const data = {
                 },
                 ctohf: {
                     titlekey: {
-                        en: "Crimson Tower of Howling Flames", es: "Torre Carmín de los Lamentos", kr: "울부짖는 불꽃의 붉은 탑", jp: "叫ぶ炎の紅い塔", br: "Torre Carmim dos Uivos",
+                        en: "[terminology.0]", es: "[terminology.0]", kr: "[terminology.0]", jp: "[terminology.0]", br: "[terminology.0]",
+                        terminology: {
+                            en: ["Crimson Tower of Howling Flames"],
+                            es: ["Torre Carmín de las Llamas Aullantes"],
+                            kr: ["울부짖는 불꽃의 붉은 탑"],
+                            jp: ["叫ぶ炎の紅い塔"],
+                            br: ["Torre Carmim dos Uivos"]
+                        }
                     },
                     num: { en: "1st Dungeon", es: "1ra Mazmorra", kr: "첫 번째 던전", jp: "最初のダンジョン", br: "1ª Masmorra" },
-                    name: { en: "- Crimson Tower of Howling Flames -", es: "- Torre Carmín de los Lamentos -", kr: "- 울부짖는 불꽃의 붉은 탑 -", jp: "- 叫ぶ炎の紅い塔 -", br: "- Torre Carmim dos Uivos -"},
+                    name: { en: "- [terminology.0] -", es: "- [terminology.0] -", kr: "- [terminology.0] -", jp: "- [terminology.0] -", br: "- [terminology.0] -"},
                     content: {
                         phase1: {
                             phasenum: { en: "Phase 1", es: "Fase 1", kr: "1단계", jp: "フェーズ1", br: "Fase 1" },
@@ -1544,10 +1735,21 @@ export const data = {
                 // ROSSO RAID 2nd DUNGEON
                 ned: {
                     titlekey: {
-                        en: "Never-Ending Darkness", es: "Oscuridad Infinita", kr: "끝없는 어둠", jp: "終わらない闇", br: "Escuridão Infinita"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Never-Ending Darkness"],
+                            es: ["Oscuridad Infinita"],
+                            kr: ["끝없는 어둠"],
+                            jp: ["終わらない闇"],
+                            br: ["Escuridão Infinita"],
+                        }
                     },
                     num: { en: "2nd Dungeon", es: "2da Mazmorra", kr: "두 번째 던전", jp: "2番目のダンジョン", br: "2ª Masmorra" },
-                    name: { en: "- Never-Ending Darkness -", es: "- Oscuridad Infinita -", kr: "- 끝없는 어둠 -", jp: "- 終わらない闇 -", br: "- Escuridão Infinita -"},
+                    name: { en:"- [terminology.0] -", es:"- [terminology.0] -", kr:"- [terminology.0] -", jp:"- [terminology.0] -", br:"- [terminology.0] -"},
                     content: {
                         phase1: {
                             phasenum: { en: "Phase 1", es: "Fase 1", kr: "1단계", jp: "フェーズ1", br: "Fase 1" },
@@ -1645,10 +1847,21 @@ export const data = {
                 // ROSSO RAID 3rd DUNGEON
                 ccof: {
                     titlekey: {
-                        en: "Crimson Cradle of Flames", es: "Cuna Carmín de Llamas", kr: "진홍빛 불꽃의 요람", jp: "紅い炎の芽", br: "Berço Escarlate de Chamas"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Crimson Cradle of Flames"],
+                            es: ["Cuna Carmín de Llamas"],
+                            kr: ["진홍빛 불꽃의 요람"],
+                            jp: ["紅い炎の芽"],
+                            br: ["Berço Escarlate de Chamas"],
+                        }
                     },
                     num: { en: "3rd Dungeon", es: "3ra Mazmorra", kr: "세 번째 던전", jp: "3番目のダンジョン", br: "3ª Masmorra" },
-                    name: { en: "- Crimson Cradle of Flames -", es: "- Cuna Carmín de Llamas -", kr: "- 진홍빛 불꽃의 요람 -", jp: "- 紅い炎の芽 -", br: "- Berço Escarlate de Chamas -"},
+                    name: { en:"- [terminology.0] -", es:"- [terminology.0] -", kr:"- [terminology.0] -", jp:"- [terminology.0] -", br:"- [terminology.0] -"},
                     content: {
                         phase1: {
                             phasenum: { en: "Phase 1", es: "Fase 1", kr: "1단계", jp: "フェーズ1", br: "Fase 1" },
@@ -1768,11 +1981,18 @@ export const data = {
                     br: "Chefes podem ser congelados 3 vezes a cada 60 segundos (reinicia ao limpar a fase) *"
                 },
                 mystic_access: {
-                    en: "To access this system, go to Blacksmith → Mystic Enhancement, Each change costs 200,000 ED but even if you roll, as long as you dont apply it, you can keep your previous values. *",
-                    es: "Para acceder a este sistema, ve al Herrero → Mejora Mística, Cada cambio cuesta 200,000 ED pero incluso si tiras, siempre que no lo apliques, puedes mantener tus valores anteriores. *",
-                    kr: "이 시스템에 접근하려면 대장장이 → 신비한 강화로 이동하세요. 각 변경에는 200,000 ED가 들지만 롤을 해도 적용하지 않으면 이전 값을 유지할 수 있습니다. *",
-                    jp: "このシステムにアクセスするには、鍛冶屋 → 神秘の強化に移動します。各変更には200,000 EDかかりますが、ロールしても適用しなければ以前の値を保持できます。 *",
-                    br: "Para acessar este sistema, vá ao Ferreiro → Aprimoramento Místico, Cada alteração custa 200.000 ED, mas mesmo se você rolar, desde que não aplique, pode manter seus valores anteriores. *"
+                    en: "To access this system, go to Blacksmith → [terminology.0], Each change costs 200,000 ED but even if you roll, as long as you dont apply it, you can keep your previous values. *",
+                    es: "Para acceder a este sistema, ve al Herrero → [terminology.0], Cada cambio cuesta 200,000 ED pero incluso si tiras, siempre que no lo apliques, puedes mantener tus valores anteriores. *",
+                    kr: "이 시스템에 접근하려면 대장장이 → [terminology.0]. 각 변경에는 200,000 ED가 들지만 롤을 해도 적용하지 않으면 이전 값을 유지할 수 있습니다. *",
+                    jp: "このシステムにアクセスするには、鍛冶屋 → [terminology.0].各変更には200,000 EDかかりますが、ロールしても適用しなければ以前の値を保持できます。 *",
+                    br: "Para acessar este sistema, vá ao Ferreiro → [terminology.0], Cada alteração custa 200.000 ED, mas mesmo se você rolar, desde que não aplique, pode manter seus valores anteriores. *",
+                    terminology: {
+                        en: ["Mystic Enhancement"],
+                        es: ["Mejora Mística"],
+                        kr: ["신비한 강화"],
+                        jp: ["神秘的な強化"],
+                        br: ["Aprimoramento Místico"],
+                    }
                 },
                 spiritstoneassembly_access: {
                     en: "To access this system, go to Denif in Elrianode or Vasili / Chief Betty in Magmelia → Spirit Stone Assembly, Each change costs 200,000 ED. similarly to previous systems, even if you roll, as long as you dont apply it, you can keep your previous values. *",
@@ -2835,11 +3055,15 @@ export const data = {
             sections: {
                 swgc: {
                     titlekey: {
-                        en: "Savage White-Ghost Castle",
-                        es: "Castillo del Fantasma Blanco Salvaje",
-                        kr: "",
-                        jp: "",
-                        br: ""
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Savage White-Ghost Castle"],
+                            es: ["Castillo del Fantasma Blanco Salvaje"],
+                        }
                     },
                     num: {
                         en: "",
@@ -2849,12 +3073,11 @@ export const data = {
                         br: ""
                     },
                     name: {
-                        en: "- Savage White-Ghost Castle -",
-                        es: "",
-                        kr: "",
-                        jp: "",
-                        br: ""
-                    },
+                        en:"- [terminology.0] -",
+                        es:"- [terminology.0] -",
+                        kr:"- [terminology.0] -",
+                        jp:"- [terminology.0] -",
+                        br:"- [terminology.0] -"},
                     content: {
                         phase1: {
                             phasenum: {
@@ -3284,13 +3507,16 @@ export const data = {
                 },
                 aoi: {
                     titlekey: {
-                        en: "Altar of Invocation",
-                        es: "Altar de Invocación"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        terminology: {
+                            en: ["Altar of Invocation"],
+                            es: ["Altar de Invocación"],
+                        }
                     },
                     name: {
-                        en: "- Altar of Invocation -",
-                        es: "- Altar de Invocación -"
-                    },
+                        en:"- [terminology.0] -",
+                        es:"- [terminology.0] -"},
                     content: {
                         phase1:{
                             phasenum: {
@@ -3797,7 +4023,7 @@ export const data = {
                     content: { en: ["!Pruinaum Outskirts!","[img:img.primary.0]Small filler region that offers new daily quests: Completing Plegas' Gaze / Plegas' Reflection (limited to 1 time per day) gives a material called Artifact Spirit Stone Fragment that serves to further upgrade the Master Artifact by wedging a special socket into it. Plegas' Reflection also serves as an EXP farming dungeon, a better alternative to Trosh's Nest if you have enough power. Theres 2 mandatory tasks in this region: Clear Plegas' Gaze and Plegas' Reflection to clear Quests 1 and 2 of Dr. Pho's Pruinaum Outskirts guide, rewarding you wedges and free stones to socket into your Master Artifact, the stats are near perfect. It's still recommended to do these daily to perfect the socket values."] }
                 },
                 weaponadvancement: {
-                    title: { en: "Weapon Advancement" },
+                    title: { en: "Weapon Advancement", es: "Avance de Arma", kr: "무기 강화", jp: "武器強化", br: "Aprimoramento de Arma" },
                     content: { en: "For raid weapons starting from Vestige of Soul - Weapon of Requiem, a small icon will appear above the weapon in the character UI, which grants access to the Weapon Advancement quest. This will task you with certain quests to complete in order to enhance the weapon even further."},
                     table: {
                         title: 'Quest List',
@@ -3868,7 +4094,16 @@ export const data = {
                     content: { en: ["[img:img.primary.0]This region introduces the next armor progression set, Tenebrous Armor, along with its dedicated upgrade materials, [pic:img.ico.1]Tenebrous Aura and [pic:img.ico.0]Tasma Aura.","!Dr. Pho's Guide Rewards!","Clearing quests 1 through 3 of Dr. Pho's Tirnog Guide rewards you with:","-[pic:img.ico.2] Full +10 r18 Tenebrous Armor","-[pic:img.ico.3] 4 Shadow Identification Scrolls","-[pic:img.ico.4] 12 Shadow Effect Stat Choice Tickets","Tenebrous pieces !are unequipable by default! and can only be equipped after using a !Shadow Identification Scroll! on them. After identifying, use the stat choice tickets to set the desired set effects. The stats these tickets provide are fixed to 80% of their maximum possible value, so to max out your stats, you must complete tirnog dungeons once daily to drop additional Tenebrous pieces, then identify them, and extract their useful effects to improve your main armor's rolls. (Refer to Shadow Effect Guide for details)."] }
                 },
                 shadoweffect: {
-                    title: { en: "Shadow Effect"},
+                    title: { 
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: "Shadow Effect"
+                        }
+                    },
                     content: { en: ["Tenebrous Armor can be identified using the Shadow Effect Identification Scroll to grant special Shadow effects. There are 3 lines that can be identified, and once identified, that piece can no longer be identified. Identified Shadow effects can be extracted and stored for later use via Magmelia > Vasili > Effect Storage, allowing you to apply them to the corresponding piece and identification line when desired.","The Following table shows all possible effects.","Note: ◆◇◇, ◆◆◇ and ◆◆◆ refers to the slot the effect uses in each piece of the armor, they're alternatively called line 1, 2 and 3, each armor piece is limited to 1 stat per line."]},
                     table: {
                         nerd: true,
@@ -4280,10 +4515,21 @@ export const data = {
                 },
                 shg: {
                     titlekey: {
-                        en: "Sunken Holy Ground", es: "Tierra Santa Hundida", kr: "가라앉은 성지", jp: "沈んだ聖地", br: "Terra Santa Afundada"    
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Sunken Holy Ground"],
+                            es: ["Tierra Santa Hundida"],
+                            kr: ["가라앉은 성지"],
+                            jp: ["沈んだ聖地"],
+                            br: ["Terra Santa Afundada"],
+                        }
                     },
                     num: { en: "1st Dungeon", es: "1ra Mazmorra", kr: "", jp: "1番目のダンジョン", br: "1ª Masmorra" },
-                    name: { en: "- Sunken Holy Ground -", es: "- Tierra Santa Hundida -", kr: "- 가라앉은 성지 -", jp: "- 沈んだ聖地 -", br: "- Terra Santa Afundada -" },
+                    name: { en:"- [terminology.0] -", es:"- [terminology.0] -", kr:"- [terminology.0] -", jp:"- [terminology.0] -", br:"- [terminology.0] -"},
                     content: {
                         phase1: {
                             phasenum: { en: "Phase 1", es: "Fase 1", kr: "1단계", jp: "フェーズ1", br: "Fase 1" },
@@ -4400,10 +4646,21 @@ export const data = {
                 // ABYSS RAID 2nd DUNGEON
                 bmf: {
                     titlekey:{
-                        en: "Blooming Mineral Field", es: "Campo Mineral Floreciente", kr: "개화하는 광물 지대", jp: "開花する鉱物地帯", br: "Campo Mineral Florescente"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Blooming Mineral Field"],
+                            es: ["Campo Mineral Floreciente"],
+                            kr: ["개화하는 광물 지대"],
+                            jp: ["開花する鉱物地帯"],
+                            br: ["Campo Mineral Florescente"],
+                        }
                     },
                     num: { en: "2nd Dungeon", es: "2da Mazmorra", kr: "", jp: "2番目のダンジョン", br: "2ª Masmorra" },
-                    name: { en: "- Blooming Mineral Field -", es: "- Campo Mineral Floreciente -", kr: "- 개화하는 광물 지대 -", jp: "- 開花する鉱物地帯 -", br: "- Campo Mineral Florescente -" },
+                    name: { en:"- [terminology.0] -", es:"- [terminology.0] -", kr:"- [terminology.0] -", jp:"- [terminology.0] -", br:"- [terminology.0] -"},
                     content: {
                         phase1: {
                             phasenum: { en: "Phase 1", es: "Fase 1", kr: "1단계", jp: "フェーズ1", br: "Fase 1" },
@@ -4507,10 +4764,21 @@ export const data = {
                 // ABYSS RAID 3rd DUNGEON
                 nc: {
                     titlekey:{
-                        en: "Nightmare's Crib", es: "Cuna de la Pesadilla", kr: "악몽의 요람", jp: "悪夢の揺り籠", br: "Berço do Pesadelo"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Nightmare's Crib"],
+                            es: ["Cuna de la Pesadilla"],
+                            kr: ["악몽의 요람"],
+                            jp: ["悪夢の揺り籠"],
+                            br: ["Berço do Pesadelo"],
+                        }
                     },
                     num: { en: "3rd Dungeon (Optional)", es: "3ra Mazmorra (Opcional)", kr: "", jp: "", br: "" },
-                    name: { en: "- Nightmare's Crib -", es: "- Cuna de la Pesadilla -", kr: "- 악몽의 요람 -", jp: "- 悪夢の揺り籠 -", br: "- Berço do Pesadelo -" },
+                    name: { en:"- [terminology.0] -", es:"- [terminology.0] -", kr:"- [terminology.0] -", jp:"- [terminology.0] -", br:"- [terminology.0] -"},
                     description: { en: "This dungeon is optional, since it's not required to clear it in order to enter Birth of Origin, you can choose to do this instead of Blooming Mineral Field since clearing any of those 2 grants access to the next dungeon." },
                     content: {
                         phase1: {
@@ -4610,10 +4878,21 @@ export const data = {
                 // ABYSS RAID 4th DUNGEON
                 boo: {
                     titlekey: {
-                        en: "Birth of Origin", es: "Nacimiento del Origen", kr: "기원의 탄생", jp: "起源の誕生", br: "Nascimento da Origem"
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Birth of Origin"],
+                            es: ["Nacimiento del Origen"],
+                            kr: ["기원의 탄생"],
+                            jp: ["起源の誕生"],
+                            br: ["Nascimento da Origem"],
+                        }
                     },
                     num: { en: "4th Dungeon", es: "4ta Mazmorra", kr: "", jp: "4番目のダンジョン", br: "4ª Masmorra" },
-                    name: { en: "- Birth of Origin -", es: "- Nacimiento del Origen -", kr: "- 기원의 탄생 -", jp: "- 起源の誕生 -", br: "- Nascimento da Origem -" },
+                    name: { en:"- [terminology.0] -", es:"- [terminology.0] -", kr:"- [terminology.0] -", jp:"- [terminology.0] -", br:"- [terminology.0] -"},
                     content: {
                         phase1: {
                             phasenum: { en: "Phase 1", es: "Fase 1", kr: "1단계", jp: "フェーズ1", br: "Fase 1" },
@@ -4829,7 +5108,7 @@ export const data = {
                 },
                 harconiumtuning: {
                     title: {
-                        en: "Harconium Tuning System"
+                        en: "Harconium Tuning"
                     },
                     content: {
                         en: ["Clearing Monaterra dungons drop Harconium Tuning Reactors, which are divided into pieces, top, bottom, gloves and shoes. These are used to imbue additional effects into the Tenebrous Armor, into the Modification Slot via Magmelia > Vasili > Equipment Modification.","For the modification effect to be active, all 4 modification slots need to be socketed, similar to Tenebrous Armor Set Effect, except the effects can be different this time.","The table below shows all the possible effects a Reactor can have:","Note: Condition and Effect values are rolled independently."]
@@ -5183,11 +5462,15 @@ export const data = {
                 },
                 st: {
                     titlekey: {
-                        en: "Serpentium Tower",
-                        es: "Torre Serpentium",
-                        kr: "",
-                        jp: "",
-                        br: ""
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Serpentium Tower"],
+                            es: ["Torre Serpentium"],
+                        }
                     },
                     num: {
                         en: "",
@@ -5197,12 +5480,11 @@ export const data = {
                         br: ""
                     },
                     name: {
-                        en: "- Serpentium Tower -",
-                        es: "- Torre Serpentium -",
-                        kr: "",
-                        jp: "",
-                        br: ""
-                    },
+                        en:"- [terminology.0] -",
+                        es:"- [terminology.0] -",
+                        kr:"- [terminology.0] -",
+                        jp:"- [terminology.0] -",
+                        br:"- [terminology.0] -"},
                     content: {
                         phase1: {
                             phasenum: {
@@ -5936,11 +6218,15 @@ export const data = {
                 },
                 oh: {
                     titlekey: {
-                        en: "Orchestra Hall",
-                        es: "Sala de la Orquesta",
-                        kr: "",
-                        jp: "",
-                        br: ""
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Orchestra Hall"],
+                            es: ["Sala de la Orquesta"],
+                        }
                     },
                     num: {
                         en: "",
@@ -5950,12 +6236,11 @@ export const data = {
                         br: ""
                     },
                     name: {
-                        en: "- Orchestra Hall -",
-                        es: "- Sala de la Orquesta -",
-                        kr: "",
-                        jp: "",
-                        br: ""
-                    },
+                        en:"- [terminology.0] -",
+                        es:"- [terminology.0] -",
+                        kr:"- [terminology.0] -",
+                        jp:"- [terminology.0] -",
+                        br:"- [terminology.0] -"},
                     content: {
                         phase1: {
                             phasenum: {
@@ -6515,7 +6800,7 @@ export const data = {
                 },
                 circhip: {
                     title: {
-                        en: "Circuits and Chips"
+                        en: "Circuits and Chips", es: "Circuitos y Chips", kr: "회로와 칩", jp: "回路とチップ", br: "Circuitos e Chips"
                     },
                     content: {
                         en: ["You can obtain 'Circuit Amplifier' through purchase or Serpentium dungeon play. You can socket them into the Exascale Armor via Camp: Steel Wall > Haivan > Equip Circuit.","Circuits are divided into 3 variants/colors and 3 shapes with different rotations:","Colors: Compute (Red), Cycle (Blue) and Restore (Green).","Shapes: 3 Shapes: T, L and I.","Rotations: T (&top; &vdash; &dashv; &bot;) L (&ulcorner; &llcorner; &lrcorner; &urcorner;), I (I &mdash;).","There are 3 set effects, 1 per circuit color, and each one gives different effects. Usually, Red and Blue are used for DPS, while Green is used for Supporting, the effects of each set are the following:"],
@@ -6654,6 +6939,20 @@ export const data = {
             sections: {
                 // DOOM APORIA RAID START
                 cop: {
+                    titlekey: {
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Cornerstone of Prophecy"],
+                            es: ["Piedra Angular de la Profecía"],
+                            kr: [""],
+                            jp: [""],
+                            br: [""]
+                        }
+                    },
                     stdiff: {
                         diffs: { 
                             s2: {
@@ -6873,6 +7172,20 @@ export const data = {
                     },
                     // DOOM APORIA 2nd DUNGEON
                 nrr: {
+                    titlekey: {
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Nightmare: Reset Room"],
+                            es: ["Pesadilla: Habitación de Reinicio"],
+                            kr: [""],
+                            jp: [""],
+                            br: [""]
+                        }
+                    },
                     num: { en: "2nd Dungeon", es: "2da Mazmorra", kr: "두 번째 던전", jp: "2番目のダンジョン", br: "2ª Masmorra" },
                     name: { en: "- Nightmare: Reset Room -", es: "- Pesadilla: Sala de Reinicio -", kr: "- 악몽: 리셋 룸 -", jp: "- ナイトメア：リセットルーム -", br: "- Pesadelo: Sala de Reinício -"},
                     content: {
@@ -7116,6 +7429,20 @@ export const data = {
                     },
                     // DOOM APORIA 3rd DUNGEON
                 qth: {
+                    titlekey: {
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Queen's Throne Hall"],
+                            es: ["Sala del Trono de la Reina"],
+                            kr: ["여왕의 왕좌 홀"],
+                            jp: ["女王の玉座の間"],
+                            br: ["Salão do Trono da Rainha"]
+                        },
+                    },
                     stdiff: {
                         diffs: { 
                             s2: {
@@ -7418,6 +7745,20 @@ export const data = {
                 },
                 // DOOM APORIA 4th DUNGEON
                 wtfl: {
+                    titlekey: {
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Wilting Tower: Flight"],
+                            es: ["Torre Marchita: Vuelo"],
+                            kr: ["시들어가는 탑: 비행"],
+                            jp: ["しおれた塔：飛行"],
+                            br: ["Torre Murcha: Voo"]
+                        },
+                    },
                     stdiff: {
                         diffs: { 
                             s2: {
@@ -7697,6 +8038,20 @@ export const data = {
                 },
                 // DOOM APORIA 5th DUNGEON
                 wtfa: { 
+                    titlekey: {
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: "Wilting Tower: Fall",
+                            es: "Torre Marchita: Caída",
+                            kr: "시들어가는 탑: 추락",
+                            jp: "しおれた塔：落下",
+                            br: "Torre Murcha: Queda"
+                        }
+                    },
                     stdiff: {
                         diffs: { 
                             s2: {
@@ -7886,11 +8241,11 @@ export const data = {
         },
         stage8: {
             title: { en: "Stage 8", es: "Etapa 8", kr: "8단계", jp: "ステージ8", br: "Estágio 8" },
-            content_tts: { en: "T-Tree Solution", es: "Solución del Arbol T", region_na: { en: "T-Tree Solution", es: "T-Tree Solution", br: "T-Tree Solution"} },
-            content_bs: { en: "Bioweapon Shelter", es: "Refugio de Armamento Biológico", region_na: { en: "Bioweapon Shelter", es: "Bioweapon Shelter", br: "Bioweapon Shelter"} },
-            content_pz: { en: "Progressive Zone", es: "Zona Progressiva", region_na: { en: "Progressive Zone", es: "Progressive Zone", br: "Progressive Zone"} },
-            content_oua: { en: "Operation Undertow: Alpha", es: "Operación Resaca: Alfa", region_na: { en: "Operation Undertow: Alpha", es: "Operation Undertow: Alpha", br: "Operation Undertow: Alpha"} },
-            content_ouo: { en: "Operation Undertow: Omega", es: "Operación Resaca: Omega", region_na: { en: "Operation Undertow: Omega", es: "Operation Undertow: Omega", br: "Operation Undertow: Omega"} },
+            content_tts: { en: "[terminology.0]", es: "[terminology.0]", terminology: {"es":["Solución del Arbol T"],"en":["T-Tree Solution"]}},
+            content_bs: { en: "[terminology.0]", es: "[terminology.0]", terminology: {"es":["Refugio de Armamento Biológico"],"en":["Bioweapon Shelter"]}},
+            content_pz: { en: "[terminology.0]", es: "[terminology.0]", terminology: {"es":["Zona Progressiva"],"en":["Progressive Zone"]}},
+            content_oua: { en: "[terminology.0]", es: "[terminology.0]", terminology: {"es":["Operación Resaca: Alfa"],"en":["Operation Undertow: Alpha"]}},
+            content_ouo: { en: "[terminology.0] [terminology.1]: Omega", es: "[terminology.0] [terminology.1]: Omega", terminology: {"es":["Operación","Resaca"],"en":["Operation","Undertow"]}},
             sections: {
                 he: {
                     img: {
@@ -7922,12 +8277,12 @@ export const data = {
                 },
                 tts: {
                     titlekey: {
-                        en: "T-Tree Solution",
-                        es: "Solución del Arbol T",
-                        region_na: { en: "T-Tree Solution", es: "T-Tree Solution", br: "T-Tree Solution"},
-                        kr: "",
-                        jp: "",
-                        br: ""
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {"es":["Solución del Arbol T",null],"en":["T-Tree Solution","T-Tree Solution"],"br":[null,""]},
                     },
                     num: {
                         en: "",
@@ -7937,12 +8292,12 @@ export const data = {
                         br: ""
                     },
                     name: {
-                        en: "- T-Tree Solution -",
-                        es: "- Solución del Arbol T -",
-                        region_na: { en: "- T-Tree Solution -", es: "- T-Tree Solution -", br: "- T-Tree Solution -"},
-                        kr: "",
-                        jp: "",
-                        br: ""
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {"es":["- Solución del Arbol T -",null],"en":["- T-Tree Solution -","- T-Tree Solution -"],"br":[null,""]},
                     },
                     content: {
                         phase1: {
@@ -7988,7 +8343,6 @@ export const data = {
                                     note: {
                                         en: ["If strength/bravery skills are not used, Absorption will end without performing the swings or Super Glitter gaining damage reduction."],
                                         es: ["Si no se usan habilidades de fuerza/valentía, la Absorción terminará sin que se realicen balanceos y Supper Glitter no gana reducción de daño."],
-                                        region_na: {es: "Si no se usan habilidades Strength/Bravery, la Absorción terminará sin que se realicen balanceos y Super Glitter no gana reducción de daño."},
                                         kr: "", jp: "", br: ""
                                     }
                                 },
@@ -8049,12 +8403,10 @@ export const data = {
                                     wipetimed: true,
                                     groggy: true,
                                     description: {
-                                        en: ["Super Glitter charges back and forth multiple times, then stops at the center and creates a red box that surrounds it, afterwards will slam the ground multiple times, causing methane (green) ampoules to fall on both sides of the arena slowly rolling towards the Super Glitter. Players should use Dungeon Function Key (F1) on the ampoules until they turn purple, and then allow them to reach them to roll. After being delivered 6 purple capsules, mech will end. Otherwise, if Super Glitter ingests too many green capsules, timer will automatically expire."],
-                                        es: ["Super Glitter embiste de un lado a otro varias veces, luego se detiene en el centro y crea una caja roja que lo rodea, después golpeará el suelo varias veces, causando que ampollas de metano (verdes) caigan en ambos lados de la arena rodando lentamente hacia Super Glitter. Los jugadores deben usar la Tecla de Función de Mazmorra (F1) en las ampollas hasta que se vuelvan púrpuras, y luego permitir que rueden hacia él. Después de entregar 6 ampollas púrpuras, la mecánica terminará. De lo contrario, si Super Glitter ingiere demasiadas ampollas verdes, se ejecutara un wipe."],
-                                        region_na: {
-                                            es: ["Super Glitter embiste de un lado a otro varias veces, luego se detiene en el centro y crea una caja roja que lo rodea, después golpeará el suelo varias veces, causando que ampollas de metano (verdes) caigan en ambos lados de la arena rodando lentamente hacia Super Glitter. Los jugadores deben usar la Dungeon Function Key (F1) en las ampollas hasta que se vuelvan púrpuras, y luego permitir que rueden hacia él. Después de entregar 6 ampollas púrpuras, la mecánica terminará. De lo contrario, si Super Glitter ingiere demasiadas ampollas verdes, se ejecutara un wipe."],
-                                        },
-                                        kr: "", jp: "", br: ""
+                                        en: ["Super Glitter charges back and forth multiple times, then stops at the center and creates a red box that surrounds it, afterwards will slam the ground multiple times, causing methane (green) ampoules to fall on both sides of the arena slowly rolling towards the Super Glitter. Players should use [terminology.0] [terminology.1] [terminology.2] (F1) on the ampoules until they turn purple, and then allow them to reach them to roll. After being delivered 6 purple capsules, mech will end. Otherwise, if Super Glitter ingests too many green capsules, timer will automatically expire."],
+                                        es: ["Super Glitter embiste de un lado a otro varias veces, luego se detiene en el centro y crea una caja roja que lo rodea, después golpeará el suelo varias veces, causando que ampollas de metano (verdes) caigan en ambos lados de la arena rodando lentamente hacia Super Glitter. Los jugadores deben usar la [terminology.0] [terminology.1] [terminology.2] (F1) en las ampollas hasta que se vuelvan púrpuras, y luego permitir que rueden hacia él. Después de entregar 6 ampollas púrpuras, la mecánica terminará. De lo contrario, si Super Glitter ingiere demasiadas ampollas verdes, se ejecutara un wipe."],
+                                        kr: "", jp: "", br: "",
+                                        terminology: {"es":["Tecla de Función","de","Mazmorra"],"en":["Dungeon","Function","Key"]},
                                     },
                                     note: {
                                         en: ["Avoid using F1 on purple ampoules since they will explode, cause lethal damage and reduce consumable effectiveness by 95% for 15s."],
@@ -8207,19 +8559,22 @@ export const data = {
                 },
                 bs: {
                     titlekey: {
-                        en: "Bioweapon Shelter",
-                        es: "Refugio de Armas Biológicas",
-                        kr: "",
-                        jp: "",
-                        br: ""
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Bioweapon Shelter"],
+                            es: ["Refugio de Armas Biológicas"],
+                        }
                     },
                     name: {
-                        en: "- Bioweapon Shelter -",
-                        es: "- Refugio de Armas Biológicas -",
-                        kr: "",
-                        jp: "",
-                        br: ""
-                    },
+                        en:"- [terminology.0] -",
+                        es:"- [terminology.0] -",
+                        kr:"- [terminology.0] -",
+                        jp:"- [terminology.0] -",
+                        br:"- [terminology.0] -"},
                     content: {
                         phase1: {
                             phasenum: { en: "Phase 1", es: "Fase 1", kr: "1단계", jp: "フェーズ1", br: "Fase 1" },
@@ -8301,12 +8656,10 @@ export const data = {
                                         name: { en: "Escape Plan - Active and Tenacious Plan", es: "Plan de Escape - Plan Activo y Tenaz", kr: "", jp: "", br: "" },
                                         derivationClass: "derivation-red",
                                         description: {
-                                            en: ["A player who was not yet been devoured must use Active/Tenacity skills in order to be freed."],
-                                            es: ["Un jugador que aún no ha sido devorado debe usar habilidades Activas/Tenacidad para liberarlo."],
-                                            region_na: {
-                                                es: ["Un jugador que aún no ha sido devorado debe usar habilidades Active/Tenacity para liberarlo."],
-                                            },
-                                            kr: "", jp: "", br: ""
+                                            en: ["A player who was not yet been devoured must use [terminology.0]/[terminology.1] skills in order to be freed."],
+                                            es: ["Un jugador que aún no ha sido devorado debe usar habilidades [terminology.0]/[terminology.1] para liberarlo."],
+                                            kr: "", jp: "", br: "",
+                                            terminology: {"es":["Activas","Tenacidad"],"en":["Active","Tenacity"]},
                                         }
                                     },
                                     reddarkbluederivation: {
@@ -8327,11 +8680,9 @@ export const data = {
                                         derivationClass: "derivation-red",
                                         description: {
                                             en: ["A player who was not yet been devoured must use their Hyperactive skill in order to be freed."],
-                                            es: ["Un jugador que aún no ha sido devorado debe usar su habilidad Hiperactiva para liberarlo."],
-                                            region_na: {
-                                                es: ["Un jugador que aún no ha sido devorado debe usar su Hiperactiva para liberarlo."],
-                                            },
-                                            kr: "", jp: "", br: ""
+                                            es: ["Un jugador que aún no ha sido devorado debe usar su [terminology.0]Hiperactiva para liberarlo."],
+                                            kr: "", jp: "", br: "",
+                                            terminology: {"es":["habilidad "],"en":[""]},
                                         }
                                     },
                                     greenderivation: {
@@ -8351,12 +8702,10 @@ export const data = {
                                         name: { en: "Escape Plan - Master Escapist Techniques", es: "Plan de Escape - Técnicas Maestras de Escape", kr: "", jp: "", br: "" },
                                         derivationClass: "derivation-red",
                                         description: {
-                                            en: ["5 players who have not yet been devoured must use any stage of their master skill in order to be freed."],
-                                            es: ["5 jugadores que aún no han sido devorados deben usar cualquier etapa de su habilidad maestra para liberarlo."],
-                                            region_na: {
-                                                es: ["5 jugadores que aún no han sido devorados deben usar cualquier stage de su master skill para liberarlo."],
-                                            },
-                                            kr: "", jp: "", br: ""
+                                            en: ["5 players who have not yet been devoured must use any [terminology.0] of their [terminology.1] [terminology.2] in order to be freed."],
+                                            es: ["5 jugadores que aún no han sido devorados deben usar cualquier [terminology.0] de su [terminology.1] [terminology.2] para liberarlo."],
+                                            kr: "", jp: "", br: "",
+                                            terminology: {"es":["etapa","habilidad","maestra"],"en":["stage","master","skill"]},
                                         }
                                     }
                                 }
@@ -8529,19 +8878,22 @@ export const data = {
                 },
                 pz: {
                     titlekey: {
-                        en: "Progressive Zone",
-                        es: "Zona Progresiva",
-                        kr: "",
-                        jp: "",
-                        br: ""
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Progressive Zone"],
+                            es: ["Zona Progresiva"],
+                        }
                     },
                     name: {
-                        en: "- Progressive Zone -",
-                        es: "- Zona Progresiva -",
-                        kr: "",
-                        jp: "",
-                        br: ""
-                    },
+                        en:"- [terminology.0] -",
+                        es:"- [terminology.0] -",
+                        kr:"- [terminology.0] -",
+                        jp:"- [terminology.0] -",
+                        br:"- [terminology.0] -"},
                     content: {
                         phase1: {
                             phasenum: { en: "Phase 1", es: "Fase 1", kr: "1단계", jp: "フェーズ1", br: "Fase 1" },
@@ -8587,11 +8939,9 @@ export const data = {
                                     inv: true,
                                     description: {
                                         en: ["4 holograms spawn in random locations, each performing a plus (+) shaped double slash on the direction they face. Players should find the blind spots (similar to 21-3-1, aka. Queen Throne's Hall Invite Abyss Mech) to avoid the attacks."],
-                                        es: ["Aparecen 4 hologramas en ubicaciones aleatorias, cada uno realizando un doble corte en forma de cruz (+) en la dirección que miran. Los jugadores deben encontrar los puntos ciegos (similar a la mecánica en 21-3-1 de Invitación al Abismo (Salón del Trono de la Reina) para evitar los ataques."],
-                                        region_na: {
-                                            es: ["Aparecen 4 hologramas en ubicaciones aleatorias, cada uno realizando un doble corte en forma de cruz (+) en la dirección que miran. Los jugadores deben encontrar los puntos ciegos (similar a la mecánica de Invite Abyss en 21-3-1 (Queen's Throne Hall) para evitar los ataques."],
-                                        },
-                                        kr: "", jp: "", br: ""
+                                        es: ["Aparecen 4 hologramas en ubicaciones aleatorias, cada uno realizando un doble corte en forma de cruz (+) en la dirección que miran. Los jugadores deben encontrar los puntos ciegos (similar a la mecánica [terminology.0]en 21-3-1 [terminology.1]([terminology.2] [terminology.3] [terminology.4]) para evitar los ataques."],
+                                        kr: "", jp: "", br: "",
+                                        terminology: {"es":["","de Invitación al Abismo ","Salón del Trono de","la","Reina"],"en":["de Invite Abyss ","","Queen's","Throne","Hall"]},
                                     }
                                 },
                                 hologramdive: {
@@ -8884,19 +9234,22 @@ export const data = {
                 },
                 oua: {
                     titlekey: {
-                        en: "Operation Undertow: Alpha",
-                        es: "Operación Resaca: Alfa",
-                        kr: "",
-                        jp: "",
-                        br: ""
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Operation Undertow: Alpha"],
+                            es: ["Operación Resaca: Alfa"],
+                        }
                     },
                     name: {
-                        en: "- Operation Undertow: Alpha -",
-                        es: "- Operación Resaca: Alfa -",
-                        kr: "",
-                        jp: "",
-                        br: ""
-                    },
+                        en:"- [terminology.0] -",
+                        es:"- [terminology.0] -",
+                        kr:"- [terminology.0] -",
+                        jp:"- [terminology.0] -",
+                        br:"- [terminology.0] -"},
                     content: {
                         phase1: {
                             phasenum: { en: "Phase 1", es: "Fase 1", kr: "1단계", jp: "フェーズ1", br: "Fase 1" },
@@ -9019,12 +9372,10 @@ export const data = {
                                     timed: true,
                                     inv: true,
                                     description: {
-                                        en: ["Glitter Commander teleports away. Immediately after, 4 barriers (Zones 1 to 4) appear at set locations. The exact number of each zone is hidden and will only be revealed upon contact. Random players will receive whispers containing scrambled pieces of an Intercepted Radio Signal. Players must type their fragments in chat to piece the full message together and determine the correct action.","@@info:!Scrambled Message Pieces!@@","Zones: zo... ...ne (Zone One) @@mute:|@@ ...ne tw... (Zone Two) @@mute:|@@ ...on... ...hre... (Zone Three) @@mute:|@@ z...e fo... (Zone Four) | Al... ...ne (All zone)","Modifiers: ...+... (+) | ...-... (-) @@mute:|@@ ...ept... (except)","Units: ze.. u...ts (0) @@mute:|@@ on... un... (1) @@mute:|@@ ...wo ...its (2) @@mute:|@@ th... uni... (3) @@mute:|@@ ..ou... ...nits (4) @@mute:|@@ ...ve ...ni... (5)","@@info:!Full Command Phrases!@@","Com.... ...ire at all zo... = Commence fire at all zones. @@mute:|@@ ..men... foc... fi... = Commence focus fire.","...vac... to the sa... ...ne = Evacuate to the safe zone..","Eva... fro... the zo... = Evacuate from the zone. @@mute:|@@ ...cua... ...om the ...afe ...ne = Evacuate from the safe zone","...vac... fr... ...sign... zo... = Evacuate from Designated Zone","Fr... th... des... ne, = From the designated zone @@mute:|@@ Fr... th... ...arg... ...ne = From the Target Zone","... uat... imm... = Evacuate immediately","Sa.... ...ne has ...ang... = Safe zone has changed","Fr... th... ...ren... ..ne, = From the current zone.","@@info:!Examples & How to React!@@","Example 1 @@mute:(Exclusion)@@: Com.... ...ire at all zo... ...ept... z...e fo... (Commence fire at all zones except Zone Four) = Zone 4 is the only safe zone.","Example 2 @@mute:(Unit Allocation)@@: zo... ...ne ... ...wo ...its + ...on... ...hre... ... ..ou... ...nits (Zone One: 2 units / Zone Three: 4 units) = 2 players must enter Zone 1, and 4 players must enter Zone 3.","Example 3 @@mute:(Mid-way Change)@@: Sa.... ...ne has ...ang... Fr... th... ...ren... ..ne, ... z...e fo... (Safe zone has changed. From the current zone, to Zone Four) = The previous safe zone is no longer valid; all players must move to Zone 4 immediately.","Example 4 @@mute:(All Out Attack)@@: Com.... ...ire at all zo... (Commence fire at all zones) = All zones will be attacked. Players must stay outside of all 4 barriers.","@@warn:+ and - modifiers apply mathematically: If a message says ^'zone 1 ...+... zone 2'^, then they're refering to ^zone 3^.@@"],
-                                        es: ["Glitter Commander se teletransporta. Inmediatamente después, aparecerán 4 barreras (Zonas 1 a 4) en ubicaciones fijas. El número exacto de cada zona está oculto y solo se revelará al entrar en contacto con ella. Jugadores aleatorios recibirán susurros con fragmentos codificados de una Señal de Radio Interceptada. Los jugadores deben escribir sus fragmentos en el chat para armar el mensaje completo y determinar la acción correcta.","@@info:!Fragmentos de Mensajes Codificados!@@","Zonas: zo... ...na (Zona Uno) | ...na do... (Zona Dos) | ...on... ...re... (Zona Tres) | z...a cua... (Zona Cuatro) | To... ...na (Todas las zonas)","Modificadores: ...+... (+) | ...-... (-) | ...ept... (excepto)","Unidades: ce.. u...da... (0) | un... un...da... (1) | ...o ...da... (2) | tr... uni...da... (3) | ..ua... ...da... (4) | ...nc... ...da... (5)","@@info:!Frases de Comando Completas!@@","Com.... ...go en to... zo... = Comenzar fuego en todas las zonas.","...vac... a la zo... se... ...na = Evacuar a la zona segura.","..men... fue... conc... = Comenzar fuego concentrado.","Eva... de... la zo... = Evacuar de la zona.","...cua... ...de la ...ona se... ...na = Evacuar de la zona segura.","...vac... de... ...na des... ...na = Evacuar de la Zona Designada.","De... la zo... des... na, = Desde la zona designada.","... cua... inm... = Evacuar de inmediato.","Zo.... ...gu... ha cam... = La zona segura ha cambiado.","De... la zo... ac... ..na, = Desde la zona actual.","@@info:!Ejemplos y Cómo Reaccionar!@@","Ejemplo 1 (Exclusión): Com.... ...go en to... zo... ...ept... z...a cua... (Comenzar fuego en todas las zonas excepto Zona Cuatro) = La Zona 4 es la única zona segura.","Ejemplo 2 (Asignación de Unidades): zo... ...na ... ...o ...da... + ...on... ...re... ... ..ua... ...da... (Zona Uno: 2 unidades / Zona Tres: 4 unidades) = 2 jugadores deben entrar a la Zona 1, y 4 jugadores deben entrar a la Zona 3.","Ejemplo 3 (Cambio a Mitad del Mecanismo): Zo.... ...gu... ha cam... De... la zo... ac... ..na, ... z...a cua... (La zona segura ha cambiado. Desde la zona actual, a la Zona Cuatro) = La zona segura anterior ya no es válida; todos los jugadores deben moverse a la Zona 4 de inmediato.","Ejemplo 4 (Ataque Total): Com.... ...go en to... zo... (Comenzar fuego en todas las zonas) = Todas las zonas serán atacadas. Los jugadores deben quedarse fuera de las 4 barreras.","@@warn:Los modificadores + y - se aplican matematicamente: Si un mensaje dice ^'zona 1 ...+... zona 2'^, entonces el mensaje se refiere a la ^zona 3^.@@"],
-                                        region_na: {
-                                            es: ["Glitter Commander se teletransporta. Inmediatamente después, aparecerán 4 barreras (Zonas 1 a 4) en ubicaciones fijas. El número exacto de cada zona está oculto y solo se revelará al entrar en contacto con ella. Jugadores aleatorios recibirán susurros con fragmentos codificados de una Señal de Radio Interceptada. Los jugadores deben escribir sus fragmentos en el chat para armar el mensaje completo y determinar la acción correcta.","@@info:!Fragmentos de Mensajes Codificados (Inglés)!@@","Zonas: zo... ...ne (Zone One) | ...ne tw... (Zone Two) | ...on... ...hre... (Zone Three) | z...e fo... (Zone Four) | Al... ...ne (All zone)","Modificadores: ...+... (+) | ...-... (-) | ...ept... (except)","Unidades: ze.. u...ts (0) | on... un... (1) | ...wo ...its (2) | th... uni... (3) | ..ou... ...nits (4) | ...ve ...ni... (5)","@@info:!Frases de Comando Completas!@@","Com.... ...ire at all zo... = Commence fire at all zones (Comenzar fuego en todas las zonas).","...vac... to the sa... ...ne = Evacuate to the safe zone (Evacuar a la zona segura).","..men... foc... fi... = Commence focus fire (Comenzar fuego concentrado).","Eva... fro... the zo... = Evacuate from the zone (Evacuar de la zona).","...cua... ...om the ...afe ...ne = Evacuate from the safe zone (Evacuar de la zona segura).","...vac... fr... ...sign... zo... = Evacuate from Designated Zone (Evacuar de la Zona Designada).","Fr... th... des... ne, = From the designated zone (Desde la zona designada).","... uat... imm... = Evacuate immediately (Evacuar de inmediato).","Sa.... ...ne has ...ang... = Safe zone has changed (La zona segura ha cambiado).","Fr... th... ...ren... ..ne, = From the current zone (Desde la zona actual).","@@info:!Ejemplos y Cómo Reaccionar!@@","Ejemplo 1 (Exclusión): Com.... ...ire at all zo... ...ept... z...e fo... (Commence fire at all zones except Zone Four) = La Zona 4 es la única zona segura.","Ejemplo 2 (Asignación de Unidades): zo... ...ne ... ...wo ...its + ...on... ...hre... ... ..ou... ...nits (Zone One: 2 units / Zone Three: 4 units) = 2 jugadores deben entrar a la Zona 1, y 4 jugadores deben entrar a la Zona 3.","Ejemplo 3 (Cambio a Mitad del Mecanismo): Sa.... ...ne has ...ang... Fr... th... ...ren... ..ne, ... z...e fo... (Safe zone has changed. From the current zone, to Zone Four) = La zona segura anterior ya no es válida; todos los jugadores deben moverse a la Zona 4 de inmediato.","Ejemplo 4 (Ataque Total): Com.... ...ire at all zo... (Commence fire at all zones) = Todas las zonas serán atacadas. Los jugadores deben quedarse fuera de las 4 barreras.","@@warn:Los modificadores + y - se aplican matematicamente: Si un mensaje dice ^'zone 1 ...+... zone 2'^, entonces el mensaje se refiere a la ^zona 3^.@@"]
-                                        },
-                                        kr: "", jp: "", br: ""
+                                        en: ["Glitter Commander teleports away. Immediately after, 4 barriers (Zones 1 to 4) appear at set locations. The exact number of each zone is hidden and will only be revealed upon contact. Random players will receive whispers containing scrambled pieces of an Intercepted Radio Signal. Players must type their fragments in chat to piece the full message together and determine the correct action.","@@info:!Scrambled Message Pieces!@@","Zones: zo... ...[terminology.1] ([terminology.2] [terminology.3]) @@mute:|@@ ...[terminology.1] [terminology.4]... ([terminology.2] [terminology.5]) @@mute:|@@ ...on... ...[terminology.6]... ([terminology.2] [terminology.7]) @@mute:|@@ z...[terminology.8] [terminology.9]... ([terminology.2] [terminology.10]) | [terminology.11]... ...[terminology.1] ([terminology.12] [terminology.13])","Modifiers: ...+... (+) | ...-... (-) @@mute:|@@ ...ept... ([terminology.14])","Units: [terminology.15].. u...[terminology.16] (0) @@mute:|@@ [terminology.17]... un... (1) @@mute:|@@ ...[terminology.19] ...[terminology.20] (2) @@mute:|@@ [terminology.21]... uni... (3) @@mute:|@@ ..[terminology.22]... ...[terminology.23] (4) @@mute:|@@ ...[terminology.24] ...[terminology.25]... (5)","@@info:!Full Command Phrases!@@","Com.... ...ire at all zo... = Commence fire at all zones. @@mute:|@@ ..men... foc... fi... = Commence focus fire.","...vac... to the sa... ...ne = Evacuate to the safe zone..","Eva... fro... the zo... = Evacuate from the zone. @@mute:|@@ ...cua... ...om the ...afe ...ne = Evacuate from the safe zone","...vac... fr... ...sign... zo... = Evacuate from Designated Zone","Fr... th... des... ne, = From the designated zone @@mute:|@@ Fr... th... ...arg... ...ne = From the Target Zone","... uat... imm... = Evacuate immediately","Sa.... ...ne has ...ang... = Safe zone has changed","Fr... th... ...ren... ..ne, = From the current zone.","@@info:!Examples & How to React!@@","Example 1 @@mute:(Exclusion)@@: Com.... ...ire at all zo... ...ept... z...e fo... (Commence fire at all zones except Zone Four) = Zone 4 is the only safe zone.","Example 2 @@mute:(Unit Allocation)@@: zo... ...ne ... ...wo ...its + ...on... ...hre... ... ..ou... ...nits (Zone One: 2 units / Zone Three: 4 units) = 2 players must enter Zone 1, and 4 players must enter Zone 3.","Example 3 @@mute:(Mid-way Change)@@: Sa.... ...ne has ...ang... Fr... th... ...ren... ..ne, ... z...e fo... (Safe zone has changed. From the current zone, to Zone Four) = The previous safe zone is no longer valid; all players must move to Zone 4 immediately.","Example 4 @@mute:(All Out Attack)@@: Com.... ...ire at all zo... (Commence fire at all zones) = All zones will be attacked. Players must stay outside of all 4 barriers.","@@warn:+ and - modifiers apply mathematically: If a message says ^'zone 1 ...+... zone 2'^, then they're refering to ^zone 3^.@@"],
+                                        es: ["Glitter Commander se teletransporta. Inmediatamente después, aparecerán 4 barreras (Zonas 1 a 4) en ubicaciones fijas. El número exacto de cada zona está oculto y solo se revelará al entrar en contacto con ella. Jugadores aleatorios recibirán susurros con fragmentos codificados de una Señal de Radio Interceptada. Los jugadores deben escribir sus fragmentos en el chat para armar el mensaje completo y determinar la acción correcta.","@@info:!Fragmentos de Mensajes Codificados[terminology.0]","Zonas: zo... ...[terminology.1] ([terminology.2] [terminology.3]) | ...[terminology.1] [terminology.4]... ([terminology.2] [terminology.5]) | ...on... ...[terminology.6]... ([terminology.2] [terminology.7]) | z...[terminology.8] [terminology.9]... ([terminology.2] [terminology.10]) | [terminology.11]... ...[terminology.1] ([terminology.12] [terminology.13])","Modificadores: ...+... (+) | ...-... (-) | ...ept... ([terminology.14])","Unidades: [terminology.15].. u...[terminology.16] (0) | [terminology.17]... un...[terminology.18] (1) | ...[terminology.19] ...[terminology.20] (2) | [terminology.21]... uni...[terminology.18] (3) | ..[terminology.22]... ...[terminology.23] (4) | ...[terminology.24] ...[terminology.25]... (5)","@@info:!Frases de Comando Completas!@@","Com.... ...[terminology.26] [terminology.27] [terminology.28] zo... = [terminology.29]Comenzar fuego en todas las zonas[terminology.30]","...vac... [terminology.31] [terminology.32] [terminology.33]... ...[terminology.1] = [terminology.34]Evacuar a la zona segura[terminology.30]","..men... [terminology.35]... [terminology.36]... = [terminology.37]Comenzar fuego concentrado[terminology.30]","Eva... [terminology.38]... [terminology.39] zo... = [terminology.40]Evacuar de la zona[terminology.30]","...cua... ...[terminology.41] [terminology.42] [terminology.43]...[terminology.44] ...[terminology.1] = [terminology.45]Evacuar de la zona segura[terminology.30]","...vac... [terminology.46]... ...[terminology.47]... [terminology.48]...[terminology.49] = [terminology.50]Evacuar de la Zona Designada[terminology.30]","[terminology.51]... [terminology.52]... des... [terminology.1], = [terminology.53]Desde la zona designada[terminology.30]","... [terminology.54]... [terminology.55]... = [terminology.56]Evacuar de inmediato[terminology.30]","[terminology.57]","[terminology.58]","@@info:!Ejemplos y Cómo Reaccionar!@@","Ejemplo 1 (Exclusión): Com.... ...[terminology.26] [terminology.27] [terminology.28] zo... ...ept... z...[terminology.8] [terminology.9]... ([terminology.59] [terminology.60] [terminology.61] [terminology.62] [terminology.63] [terminology.14] [terminology.2] [terminology.10]) = La Zona 4 es la única zona segura.","Ejemplo 2 (Asignación de Unidades): zo... ...[terminology.1] ... ...[terminology.19] ...[terminology.20] + ...on... ...[terminology.6]... ... ..[terminology.22]... ...[terminology.23] ([terminology.2] [terminology.3]: 2 [terminology.64] / [terminology.2] [terminology.7]: 4 [terminology.64]) = 2 jugadores deben entrar a la Zona 1, y 4 jugadores deben entrar a la Zona 3.","Ejemplo 3 (Cambio a Mitad del Mecanismo): [terminology.65].... ...[terminology.66] [terminology.67] [terminology.68]...[terminology.69]... [terminology.70] [terminology.71]... [terminology.72]...[terminology.73] ..[terminology.1], ... z...[terminology.8] [terminology.9]... ([terminology.74] [terminology.75] [terminology.67] [terminology.76]. [terminology.77] [terminology.39] [terminology.78] [terminology.79], [terminology.31] [terminology.2] [terminology.10]) = La zona segura anterior ya no es válida; todos los jugadores deben moverse a la Zona 4 de inmediato.","Ejemplo 4 (Ataque Total): Com.... ...[terminology.26] [terminology.27] [terminology.28] zo... ([terminology.59] [terminology.60] [terminology.61] [terminology.62] [terminology.63]) = Todas las zonas serán atacadas. Los jugadores deben quedarse fuera de las 4 barreras.","@@warn:Los modificadores + y - se aplican matematicamente: Si un mensaje dice ^'[terminology.80] 1 ...+... [terminology.80] 2'^, entonces el mensaje se refiere a la ^zona 3^.@@"],
+                                        kr: "", jp: "", br: "",
+                                        terminology: {"es":["!@@","na","Zona","Uno","do","Dos","re","Tres","a","cua","Cuatro","To","Todas las","zonas","excepto","ce","da...","un","da...","o","da...","tr","ua","da...","nc...","da","go","en","to...","",".","a la","zo...","se","","fue","conc","","de","la","","de la","...ona","se","","","de","na des","","na","","De","la zo","","cua","inm","","Zo.... ...gu... ha cam... = La zona segura ha cambiado.","De... la zo... ac... ..na, = Desde la zona actual.","Comenzar fuego","en","todas","las","zonas","unidades","Zo","gu...","ha","cam"," De","la","zo","ac","","La zona","segura","cambiado","Desde","zona","actual","zona"],"en":[" (Inglés)!@@","ne","Zone","One","tw","Two","hre","Three","e","fo","Four","Al","All","zone","except","ze","ts","on","","wo","its","th","ou","nits","ve","ni","ire","at","all","Commence fire at all zones (",").","to","the","sa","Evacuate to the safe zone (","foc","fi","Commence focus fire (","fro","the","Evacuate from the zone (","om","the","","afe","Evacuate from the safe zone (","fr","sign","zo","","Evacuate from Designated Zone (","Fr","th","From the designated zone (","uat","imm","Evacuate immediately (","Sa.... ...ne has ...ang... = Safe zone has changed (La zona segura ha cambiado).","Fr... th... ...ren... ..ne, = From the current zone (Desde la zona actual).","Commence","fire","at","all","zones","units","Sa","ne","has","","ang","Fr...","th","","ren...","Safe","zone","changed","From","current","zone","zone"]},
                                     }
                                 },
                                 alloutattack: {
@@ -9209,19 +9560,22 @@ export const data = {
                 },
                 ouo: {
                     titlekey: {
-                        en: "Operation Undertow: Omega",
-                        es: "Operación Resaca: Omega",
-                        kr: "",
-                        jp: "",
-                        br: ""
+                        en: "[terminology.0]",
+                        es: "[terminology.0]",
+                        kr: "[terminology.0]",
+                        jp: "[terminology.0]",
+                        br: "[terminology.0]",
+                        terminology: {
+                            en: ["Operation Undertow: Omega"],
+                            es: ["Operación Resaca: Omega"],
+                        }
                     },
                     name: {
-                        en: "- Operation Undertow: Omega -",
-                        es: "- Operación Resaca: Omega -",
-                        kr: "",
-                        jp: "",
-                        br: ""
-                    },
+                        en:"- [terminology.0] -",
+                        es:"- [terminology.0] -",
+                        kr:"- [terminology.0] -",
+                        jp:"- [terminology.0] -",
+                        br:"- [terminology.0] -"},
                     content: {
                         phase1: {
                             phasenum: { en: "Phase 1", es: "Fase 1", kr: "1단계", jp: "フェーズ1", br: "Fase 1" },
@@ -9401,9 +9755,6 @@ export const data = {
                                     description: {
                                         en: ["Marcus teleports away as 4 devices spawn evenly distributed across the map. Each device displays either one or two glowing orange squares, which indicate the minimum number of players required to parry simultaneously. After a moderate delay, Marcus teleports to a random device to strike it. Each time Marcus' attack is parried successfully turns 1 of the device's squares green and grants the entire party 1 stack of 'Gravitational Plasticity'. Once Marcus finishes targeting all 4 devices, an instant wipe will be triggered if any of the device's squares remains orange."],
                                         es: ["Marcus se teletransporta lejos mientras 4 dispositivos aparecen distribuidos uniformemente por el mapa. Cada dispositivo muestra uno o dos cuadrados naranjas brillantes, que indican el número mínimo de jugadores requeridos para hacer parry simultáneamente. Después de un retraso moderado, Marcus se teletransporta a un dispositivo aleatorio para golpearlo. Cada vez que el ataque de Marcus es desviado (parry) exitosamente, 1 de los cuadrados del dispositivo se vuelve verde y otorga a todo el grupo 1 acumulación de 'Plasticidad Gravitacional'. Una vez que Marcus termina de apuntar a los 4 dispositivos, se activará un wipe si alguno de los cuadrados de los dispositivos permanece naranja."],
-                                        region_na: {
-                                            es: "Marcus se teletransporta lejos mientras 4 dispositivos aparecen distribuidos uniformemente por el mapa. Cada dispositivo muestra uno o dos cuadrados naranjas brillantes, que indican el número mínimo de jugadores requeridos para hacer parry simultáneamente. Después de un retraso moderado, Marcus se teletransporta a un dispositivo aleatorio para golpearlo. Cada vez que el ataque de Marcus es desviado (parry) exitosamente, 1 de los cuadrados del dispositivo se vuelve verde y otorga al grupo 1 acumulación de 'Gravitational Plasticity'. Una vez que Marcus termina de apuntar a los 4 dispositivos, se activará un wipe si alguno de los cuadrados de los dispositivos permanece naranja."
-                                        },
                                         kr: "", jp: "", br: ""
                                     }
                                 }
@@ -9413,7 +9764,7 @@ export const data = {
                 },
                 cartridge: {
                     title: {
-                        en: "Cartridge System"
+                        en: "Cartridge System", "es": "Sistema de Cartuchos", kr: "카트리지 시스템", jp: "カートリッジシステム", br: "Sistema de Cartuchos"
                     },
                     img: {
                         primary: [
@@ -9508,7 +9859,7 @@ export const data = {
         guides: {
             htd: {
                 title: {
-                    en: 'How to DPS'
+                    en: 'How to DPS', es: 'Cómo hacer DPS', kr: 'DPS하는 방법', jp: 'DPSのやり方', br: 'Como fazer DPS'
                 },
                 intro: {
                     en: [
