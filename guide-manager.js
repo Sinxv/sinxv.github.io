@@ -62,14 +62,16 @@ function getCurrentLang() {
     return window.translationManager?.currentLang || localStorage.getItem('elhelper-lang') || 'en';
 }
 
-function getTranslationObject(key) {
+function getTranslationObject(key, warnOnMissing = true) {
     if (!key) return null;
     const keys = key.split('.');
     let node = data.translations;
 
     for (const part of keys) {
         if (!node || typeof node !== 'object' || !(part in node)) {
-            console.warn(`Guide manager translation key not found: ${key}`);
+            if (warnOnMissing) {
+                console.warn(`Guide manager translation key not found: ${key}`);
+            }
             return null;
         }
         node = node[part];
@@ -496,7 +498,17 @@ function renderRaidSection(sectionKey, guideId) {
         return null;
     }
 
+    const sectionWrapper = createRaidSectionShell(section, guideId);
+    Object.entries(section.content || {}).forEach(([phaseId, phaseData], index) => {
+        sectionWrapper.appendChild(renderRaidPhase(phaseId, phaseData, guideId, index));
+    });
+
+    return sectionWrapper;
+}
+
+function createRaidSectionShell(section, guideId) {
     const sectionWrapper = createElement('div', { class: 'guide-raid-section' }, []);
+    sectionWrapper.dataset.guideId = guideId;
     const title = getLocalizedValue(section.name, section.titlekey);
     const number = getLocalizedValue(section.num, section);
 
@@ -507,51 +519,58 @@ function renderRaidSection(sectionKey, guideId) {
         sectionWrapper.appendChild(createElement('h3', { class: 'RAID_DUNG_TITLE' }, [title]));
     }
 
-    const content = section.content || {};
-    Object.entries(content).forEach(([phaseId, phaseData], index) => {
-        const phaseWrapper = createElement('div', { class: 'phase-section' }, []);
-        if (phaseData.phasenum || phaseData.phasebname) {
-            const imgphaseHeader = createElement('div', { class: 'IMGPHASEHEADER' }, []);
-            imgphaseHeader.id = `${guideId}${index + 1}`;
-            const phaseHeader = imgphaseHeader.appendChild(createElement('div', { class: 'phaseheader' }))
-            if (phaseData.phasenum) {
-                phaseHeader.appendChild(createElement('div', { class: 'PHASENUM' }, [getLocalizedValue(phaseData.phasenum, phaseData)]));
-            }
-            if (phaseData.phasebname) {
-                phaseHeader.appendChild(createElement('div', { class: 'PHASEBNAME' }, [getLocalizedValue(phaseData.phasebname, phaseData)]));
-            }
-            phaseWrapper.appendChild(imgphaseHeader);
-            phaseWrapper.appendChild(createElement('hr', { class: 'titledivider' }));
-        }
-
-        if (phaseData.concepts) {
-            const conceptsSection = renderConceptsSection(phaseData.concepts);
-            if (conceptsSection) phaseWrapper.appendChild(conceptsSection);
-        }
-
-        if (phaseData.description) {
-            renderParagraphElements(phaseData.description, phaseData).forEach(el => phaseWrapper.appendChild(el));
-        }
-
-        if (phaseData.np) {
-            const npGroup = renderMechanicGroup(getSectionLabel('np'), phaseData.np);
-            if (npGroup) phaseWrapper.appendChild(npGroup);
-        }
-
-        if (phaseData.mechs) {
-            const mechGroup = renderMechanicGroup(getSectionLabel('mechs'), phaseData.mechs);
-            if (mechGroup) phaseWrapper.appendChild(mechGroup);
-        }
-
-        if (phaseData.forcedmechs) {
-            const forcedGroup = renderMechanicGroup(getSectionLabel('forcedmechs'), phaseData.forcedmechs);
-            if (forcedGroup) phaseWrapper.appendChild(forcedGroup);
-        }
-
-        sectionWrapper.appendChild(phaseWrapper);
-    });
-
     return sectionWrapper;
+}
+
+function renderRaidPhase(phaseId, phaseData, guideId, index) {
+    const phaseWrapper = createElement('div', { class: 'phase-section' }, []);
+    phaseWrapper.dataset.phaseId = phaseId;
+    phaseWrapper.id = `${guideId}-phase-${index + 1}`;
+    if (phaseData.phasenum || phaseData.phasebname) {
+        const imgphaseHeader = createElement('div', { class: 'IMGPHASEHEADER' }, []);
+        imgphaseHeader.id = `${guideId}${index + 1}`;
+        const phaseHeader = imgphaseHeader.appendChild(createElement('div', { class: 'phaseheader' }));
+        if (phaseData.phasenum) {
+            phaseHeader.appendChild(createElement('div', { class: 'PHASENUM' }, [getLocalizedValue(phaseData.phasenum, phaseData)]));
+        }
+        if (phaseData.phasebname) {
+            phaseHeader.appendChild(createElement('div', { class: 'PHASEBNAME' }, [getLocalizedValue(phaseData.phasebname, phaseData)]));
+        }
+        phaseWrapper.appendChild(imgphaseHeader);
+        phaseWrapper.appendChild(createElement('hr', { class: 'titledivider' }));
+    }
+
+    if (phaseData.concepts) {
+        const conceptsSection = renderConceptsSection(phaseData.concepts);
+        if (conceptsSection) phaseWrapper.appendChild(conceptsSection);
+    }
+    if (phaseData.description) {
+        renderParagraphElements(phaseData.description, phaseData).forEach(el => phaseWrapper.appendChild(el));
+    }
+    if (phaseData.np) {
+        const npGroup = renderMechanicGroup(getSectionLabel('np'), phaseData.np);
+        if (npGroup) phaseWrapper.appendChild(npGroup);
+    }
+    if (phaseData.mechs) {
+        const mechGroup = renderMechanicGroup(getSectionLabel('mechs'), phaseData.mechs);
+        if (mechGroup) phaseWrapper.appendChild(mechGroup);
+    }
+    if (phaseData.forcedmechs) {
+        const forcedGroup = renderMechanicGroup(getSectionLabel('forcedmechs'), phaseData.forcedmechs);
+        if (forcedGroup) {
+            forcedGroup.id = `${guideId}-phase-${index + 1}-forced-mechanics`;
+            phaseWrapper.appendChild(forcedGroup);
+        }
+    }
+    if (phaseData.np) {
+        const normalPatterns = [...phaseWrapper.children].find(child => child.textContent.startsWith(getSectionLabel('np')));
+        if (normalPatterns) normalPatterns.id = `${guideId}-phase-${index + 1}-normal-patterns`;
+    }
+    if (phaseData.mechs) {
+        const mechanics = [...phaseWrapper.children].find(child => child.textContent.startsWith(getSectionLabel('mechs')));
+        if (mechanics) mechanics.id = `${guideId}-phase-${index + 1}-mechanics`;
+    }
+    return phaseWrapper;
 }
 
 function getSectionLabel(type) {
@@ -1341,7 +1360,7 @@ function renderGenericSection(sectionKey, providedSection) {
     return sectionWrapper;
 }
 
-function renderGuideContent(entry, container = null) {
+function renderGuideContent(entry, container = null, options = {}) {
     const contentWrapper = createElement('div', { class: 'guide-content' }, []);
 
     // Add guide-level status warnings at the very top
@@ -1376,7 +1395,7 @@ function renderGuideContent(entry, container = null) {
         });
     }
 
-    if (entry.raidKeys) {
+    if (entry.raidKeys && !options.excludeRaid) {
         entry.raidKeys.forEach(key => {
             const raidSection = renderRaidSection(key, entry.id);
             if (raidSection) {
@@ -1613,31 +1632,61 @@ function createGuideModal(entry) {
         class: 'guide-modal-title',
         id: 'guide-modal-title'
     }, [title]));
-    const content = renderGuideContent(entry);
+    const content = createElement('div', { class: 'guide-content' }, []);
     scrollContent.appendChild(content);
 
-    if (!isRaidGuide) {
-        const duplicatedTitle = [...content.querySelectorAll('.guide-generic-title')]
-            .find(element => element.textContent.trim() === title);
-        duplicatedTitle?.remove();
-    }
+    if (entry.raidKeys?.length) {
+        content.appendChild(createGuideLoadingSkeleton());
+        let loadedSections = 0;
+        entry.raidKeys.forEach(key => loadRaidGuideSectionProgressively(content, key, entry.id, () => {
+            loadedSections += 1;
+            if (loadedSections === entry.raidKeys.length) {
+                content.querySelector(':scope > .guide-loading-skeleton')?.remove();
+            }
+        }));
+    } else {
+        content.appendChild(createGuideLoadingSkeleton());
+        requestAnimationFrame(() => {
+            setTimeout(() => {
+                if (!content.isConnected) return;
+                const rendered = renderGuideContent(entry);
+                if (!isRaidGuide) {
+                    const duplicatedTitle = [...rendered.querySelectorAll('.guide-generic-title')]
+                        .find(element => element.textContent.trim() === title);
+                    duplicatedTitle?.remove();
+                }
 
-    if (entry.simulatorType === 'undertow-parry') {
-        const simHost = document.createElement('div');
-        simHost.className = 'guide-simulator-host';
-        content.appendChild(simHost);
-        renderParrySimulator(simHost, entry.simulatorOptions || {});
-    }
+                content.replaceChildren(...rendered.childNodes);
 
-    if (entry.simulatorType === 'undertow-radio') {
-        const simHost = document.createElement('div');
-        simHost.className = 'guide-simulator-host';
-        content.appendChild(simHost);
-        renderRadioSimulator(simHost, entry.simulatorOptions || {});
+                if (entry.simulatorType === 'undertow-parry') {
+                    const simHost = document.createElement('div');
+                    simHost.className = 'guide-simulator-host';
+                    content.appendChild(simHost);
+                    renderParrySimulator(simHost, entry.simulatorOptions || {});
+                }
+                if (entry.simulatorType === 'undertow-radio') {
+                    const simHost = document.createElement('div');
+                    simHost.className = 'guide-simulator-host';
+                    content.appendChild(simHost);
+                    renderRadioSimulator(simHost, entry.simulatorOptions || {});
+                }
+
+                resolveMechReferences(content);
+                initConceptTriggers(content);
+                initTableNotes(content);
+                if (window.translationManager?.applyTranslations) {
+                    window.translationManager.applyTranslations(content);
+                }
+            }, 32);
+        });
     }
 
     modal.appendChild(scrollContent);
     overlay.appendChild(modal);
+    if (isRaidGuide) {
+        const toc = createRaidGuideTableOfContents(entry);
+        if (toc) overlay.appendChild(toc);
+    }
 
     // Now that the modal is in the DOM, resolve mech references
     resolveMechReferences(scrollContent);
@@ -1651,6 +1700,119 @@ function createGuideModal(entry) {
     }, 50);
 
     return overlay;
+}
+
+function createRaidGuideTableOfContents(entry) {
+    if (!entry.raidKeys?.length) return null;
+    const toc = createElement('nav', { class: 'guide-raid-toc', 'aria-label': 'Guide contents' }, []);
+    toc.appendChild(createElement('h3', {}, ['Contents']));
+
+    entry.raidKeys.forEach(key => {
+        const section = getTranslationObject(key);
+        if (!section) return;
+        Object.entries(section.content || {}).forEach(([phaseId, phaseData], index) => {
+            const phaseName = getLocalizedValue(phaseData.phasenum, phaseData)
+                || getLocalizedValue(phaseData.phasebname, phaseData)
+                || `Phase ${index + 1}`;
+            const phaseLink = createElement('a', {
+                class: 'guide-raid-toc-phase',
+                href: `#${entry.id}-phase-${index + 1}`
+            }, [phaseName]);
+            phaseLink.addEventListener('click', event => {
+                event.preventDefault();
+                document.getElementById(`${entry.id}-phase-${index + 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            toc.appendChild(phaseLink);
+
+            [
+                [phaseData.np, 'normal-patterns', getSectionLabel('np')],
+                [phaseData.mechs, 'mechanics', getSectionLabel('mechs')],
+                [phaseData.forcedmechs, 'forced-mechanics', getSectionLabel('forcedmechs')]
+            ].forEach(([data, suffix, label]) => {
+                if (!data) return;
+                const link = createElement('a', {
+                    class: 'guide-raid-toc-subitem',
+                    href: `#${entry.id}-phase-${index + 1}-${suffix}`
+                }, [label]);
+                link.addEventListener('click', event => {
+                    event.preventDefault();
+                    document.getElementById(`${entry.id}-phase-${index + 1}-${suffix}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                toc.appendChild(link);
+            });
+        });
+    });
+
+    return toc;
+}
+
+function createGuideLoadingSkeleton(rest = false) {
+    return createElement('div', {
+        class: `guide-loading-skeleton${rest ? ' guide-loading-skeleton-rest' : ''}`,
+        'aria-label': 'Loading guide content'
+    }, []);
+}
+
+function loadRaidGuideSectionProgressively(content, sectionKey, guideId, onComplete) {
+    const section = getTranslationObject(sectionKey);
+    if (!section) return;
+
+    const sectionWrapper = createRaidSectionShell(section, guideId);
+    const phases = Object.entries(section.content || {});
+    if (!phases.length) return;
+
+    const appendPhase = (phase, index) => {
+        sectionWrapper.appendChild(renderRaidPhase(phase[0], phase[1], guideId, index));
+    };
+
+    const initializeRenderedParts = () => {
+        resolveMechReferences(sectionWrapper);
+        initConceptTriggers(sectionWrapper);
+        initTableNotes(sectionWrapper);
+        if (window.translationManager?.applyTranslations) {
+            window.translationManager.applyTranslations(sectionWrapper);
+        }
+        if (window.updateTableVisibility) {
+            window.updateTableVisibility(sectionWrapper);
+        }
+    };
+
+    setTimeout(() => {
+        if (!content.isConnected) return;
+        appendPhase(phases[0], 0);
+
+        let index = 1;
+        const appendRemaining = () => {
+            if (!content.isConnected) return;
+            const end = Math.min(index + 2, phases.length);
+            for (; index < end; index++) {
+                appendPhase(phases[index], index);
+            }
+            if (index < phases.length) {
+                if ('requestIdleCallback' in window) {
+                    window.requestIdleCallback(appendRemaining, { timeout: 250 });
+                } else {
+                    setTimeout(appendRemaining, 16);
+                }
+            } else {
+                initializeRenderedParts();
+                content.appendChild(sectionWrapper);
+                onComplete?.();
+            }
+        };
+
+        if (phases.length > 1) {
+            if ('requestIdleCallback' in window) {
+                window.requestIdleCallback(appendRemaining, { timeout: 250 });
+            } else {
+                setTimeout(appendRemaining, 16);
+            }
+        } else {
+            initializeRenderedParts();
+            content.appendChild(sectionWrapper);
+            onComplete?.();
+        }
+    }, 0);
 }
 
 // ============================================================
@@ -2313,7 +2475,12 @@ function toggleInlineCalculator(entry) {
 
 
 function getCategoryLabel(category) {
-    const label = getTranslation(`general.guide_sections.${category}`);
+    const guideSections = getTranslationObject(`general.guide_sections.${category}`, false);
+    const gameSections = guideSections
+        ? null
+        : getTranslationObject(`general.game_sections.${category}`, false);
+    const label = getLocalizedValue(guideSections || gameSections);
+    if (Array.isArray(label)) return label.join(' ');
     return label || CATEGORY_LABELS[category] || CATEGORY_LABELS.misc;
 }
 

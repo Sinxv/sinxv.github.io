@@ -484,7 +484,8 @@ export const data = {
             guide_sections: {
                 system: { en: "System Explanation", es: "Explicación del Sistema", kr: "시스템 설명", jp: "システム説明", br: "Explicação do Sistema" },
                 raid: { en: "Raid Guides", es: "Guías de Incursión", kr: "레이드 가이드", jp: "レイドガイド", br: "Guias de Raid" },
-                misc: { en: "Miscellaneous", es: "Misceláneo", kr: "기타", jp: "その他", br: "Diversos" }
+                misc: { en: "Miscellaneous", es: "Misceláneo", kr: "기타", jp: "その他", br: "Diversos" },
+                tips: { en: "Tips", es: "Consejos", kr: "팁", jp: "ヒント", br: "Dicas" }
             }
         },
         system: {
@@ -749,18 +750,18 @@ export const data = {
                 br: "Ver calculadoras"
             },
             update_title: {
-                en: "Hedgyhelper v2.0.1rev2",
-                es: "Hedgyhelper v2.0.1rev2",
-                kr: "Hedgyhelper v2.0.1rev2",
-                jp: "Hedgyhelper v2.0.1rev2",
-                br: "Hedgyhelper v2.0.1rev2"
+                en: "Hedgyhelper v2.0.3",
+                es: "Hedgyhelper v2.0.3",
+                kr: "Hedgyhelper v2.0.3",
+                jp: "Hedgyhelper v2.0.3",
+                br: "Hedgyhelper v2.0.3"
             },
             update_date: {
-                en: "December 1, 2026",
-                es: "1 de diciembre de 2026",
-                kr: "2026년 12월 1일",
-                jp: "2026年12月1日",
-                br: "1 de dezembro de 2026"
+                en: "December 28, 2026",
+                es: "28 de diciembre de 2026",
+                kr: "2026년 12월 28일",
+                jp: "2026年12月28日",
+                br: "28 de dezembro de 2026"
             },
             update_changelog: {
                 en: "Changelog",
@@ -771,9 +772,9 @@ export const data = {
             },
             update_content: {
                 en: [
-                    "Improved light mode readability across navigation, progression, and quest labels.",
-                    "Fixed calculator modal focus styling, search text, and loading indicator colors.",
-                    "Kept the footer at the bottom on pages with little content."
+                    "Fixed issues with the Game Progression's TOC (List of Content).",
+                    "Improved UDW Stat Calculator.",
+                    "Added TOC to Raid Guides"
                 ],
                 es: [
                     "Se mejoró la legibilidad del modo claro en la navegación, la progresión y las misiones.",
@@ -918,6 +919,12 @@ export const data = {
                             "The stats you should socket are Maximize and Critical until your character reaches the recommended %, then Damage to Boss (Requires a Special Magic Stone called !Dual Magic Stone of Pursuit! which is obtainable via purchase on Board, or by doing the Special Dungeon 'Heroic Dungeon' and crafting the stones via NPC Glave)",
                             "Magic Stones (Normal ones, Special ones like Dual Magic Stone of Pursuit are different) are divided in 4 Tiers: [pic:img.ico.0] Magic Stone, [pic:img.ico.2] Refined Magic Stone, [pic:img.ico.1] Advanced Magic Stone and [pic:img.ico.3] Sage's Magic Stone. each tier has a different minimum and maximum stat value, T4 having the highest, it being 12% on weapon and 6% on Armor, since Armor socket values are divided by half, as said by the item tooltip."
                         ],
+                        es: [
+                            "La Armadura, el Arma y los Disfraces de Armadura (Zapatos, Parte Inferior, Guantes, Parte Superior, Cabello, Traje) tienen Ranuras de [terminology.2]. !La Guía del Dr. Pho! proporciona armas que ya están enchufadas, pero la estadística no es perfecta, por lo que es posible que necesites cambiar los [terminology.0] para obtener mejores porcentajes de estadísticas o para cambiar las estadísticas, con el fin de coincidir con las {{https://docs.google.com/spreadsheets/d/e/2PACX-1vQkHyGXROrJ0TUrax6T5h2Sc0dta9p3xCh-Jwl_z_4l22bEEB44k03xZ9tSfvnpZWyTHTgYYqN-tFIV/pubhtml#gid=1679907376|estadísticas recomendadas de tu camino|external}}.",
+                            "El [terminology.0] se realiza infundiendo Piedras Mágicas en tu Armadura o Armas presionando la tecla de Inventario (I) -> [terminology.1]. (PD: Si obtienes una buena estadística, puedes hacer clic en el ícono cuadrado en la interfaz de usuario del [terminology.2] para bloquear la estadística, de lo contrario gastarás muchas Piedras tratando de obtener la estadística que deseas.)",
+                            "Las estadísticas que debes incrustar son [terminology.3] y [terminology.4] hasta que tu personaje alcance el % recomendado, luego Daño a Jefes (Requiere una Piedra Mágica Especial llamada ![terminology.5]! que se puede obtener mediante compra en Board, o haciendo la Mazmorra Especial '[terminology.6]' y fabricando las piedras a través del PNJ Glave)",
+                        ],
+                        terminology: {"es":["Enchufe","Encantamiento de Piedra Mágica","Enchufes","Maximizar","Crítico","Piedra Mágica Doble de Persecución","Mazmorra Heroica"],"en":["Socket","Magic Stone Enchant","Sockets","Maximize","Critical","Shining Dual Magic Stone of Pursuit","Heroic Dungeon"]},
                     },
                 },
                 el_resonance: {
@@ -927,16 +934,16 @@ export const data = {
                         "This is a system unlocked via quest, after you complete 7 dungeons from elrianode and onwards. Quest requirement after unlock is to complete 100 dungeons in your current level range, which is a lot honestly but it's worth it for the passive stats it gives over time."
                     ], es: [
                         "El Resonance es un sistema de nivelación que se comparte en toda la cuenta, aumentar su nivel te dará puntos, también conocidos como ERP, que puedes intercambiar por varias ventajas.",
-                        "Este es un sistema desbloqueado a través de una misión, después de completar 7 mazmorras de elrianode en adelante."
+                        "Este es un sistema desbloqueado a través de una misión, después de completar 7 mazmorras de elrianode en adelante. El requisito de la misión después del desbloqueo es completar 100 mazmorras en tu rango de nivel actual, lo cual es mucho, pero vale la pena por las estadísticas pasivas que ofrece con el tiempo."
                     ], kr: [
                         "엘 레조넌스는 계정 전체에서 공유되는 레벨링 시스템으로, 레벨을 올리면 ERP라고도 하는 포인트를 얻을 수 있으며, 이를 다양한 특전으로 교환할 수 있습니다.",
-                        "엘리아노드 이후의 7개 던전을 완료한 후 퀘스트를 통해 잠금 해제되는 시스템입니다."
+                        "엘리아노드 이후의 7개 던전을 완료한 후 퀘스트를 통해 잠금 해제되는 시스템입니다. 잠금 해제 후 퀘스트 요구 사항은 현재 레벨 범위에서 100개의 던전을 완료하는 것이며, 솔직히 말하면 꽤 많지만 시간이 지남에 따라 제공되는 패시브 스탯 때문에 그만한 가치가 있습니다."
                     ], jp: [
                         "エルレゾナンスはアカウント全体で共有されるレベリングシステムで、そのレベルを上げると、ERPとも呼ばれるポイントが得られ、さまざまな特典と交換できます。",
-                        "これは、エルリアノード以降の7つのダンジョンをクリアした後、クエストを通じてアンロックされるシステムです。"
+                        "これは、エルリアノード以降の7つのダンジョンをクリアした後、クエストを通じてアンロックされるシステムです。アンロック後のクエスト要件は、現在のレベル範囲で100のダンジョンをクリアすることで、正直なところかなり多いですが、時間の経過とともに提供されるパッシブステータスのためにその価値があります。"
                     ], br: [
                         "El Resonance é um sistema de nivelamento compartilhado em toda a conta, aumentar seu nível lhe dará pontos, também conhecidos como ERP, que você pode trocar por várias vantagens.",
-                        "Este é um sistema desbloqueado por meio de uma missão, após completar 7 masmorras de elrianode em diante."
+                        "Este é um sistema desbloqueado por meio de uma missão, após completar 7 masmorras de elrianode em diante. O requisito da missão após o desbloqueio é completar 100 masmorras em sua faixa de nível atual, o que é muito, mas vale a pena pelas estatísticas passivas que oferece ao longo do tempo."
                     ]},
                     table: {
                         title: 'El Resonance Effects',
@@ -965,21 +972,15 @@ export const data = {
                     }
                 },
                 third_class: {
-                    content: { en: [
-                        "After everything you got, you should be able to easily advance to {{https://elwiki.net/w/3rd_Jobs|3rd Job|external}}, which is unlocked after completing 5 quests (Information on the quest requirements is refered to in the link provided). Upon job advancement, the last batch of passives are unlocked, along {{https://elwiki.net/w/Force_Skills|Force Skills|external}}."
-                    ], es: [
-                        "Ahora que tienes una nueva armadura, una nueva arma y un par de accesorios, deberías poder avanzar fácilmente a la 3ª Clase.",
-                        "Después de completar la misión 5/5, avanzarás a la 3ª Clase, lo que desbloqueará las Habilidades de Fuerza."
-                    ], kr: [
-                        "이제 새로운 갑옷, 새로운 무기, 몇 가지 액세서리가 생겼으므로 3차 직업으로 쉽게 전직할 수 있어야 합니다.",
-                        "퀘스트 5/5를 완료하면 3차 직업으로 전직하게 되며, 포스 스킬이 잠금 해제됩니다."
-                    ], jp: [
-                        "新しいアーマー、新しい武器、いくつかのアクセサリーがあれば、簡単に3次クラスに進むことができるはずです。",
-                        "クエスト5/5を完了すると、3次クラスに進み、フォーススキルがアンロックされます。"
-                    ], br: [
-                        "Agora que você tem uma nova armadura, uma nova arma e alguns acessórios, você deve ser capaz de avançar facilmente para a 3ª Classe.",
-                        "Depois de completar a missão 5/5, você avançará para a 3ª Classe, o que desbloqueará as Habilidades de Força."
-                    ]}
+                    content: { 
+                        en: [
+                            "After everything you got, you should be able to easily advance to {{https://elwiki.net/w/3rd_Jobs|3rd Job|external}}, which is unlocked after completing 5 quests (Information on the quest requirements is refered to in the link provided). Upon job advancement, the last batch of passives are unlocked, along {{https://elwiki.net/w/Force_Skills|Force Skills|external}}."
+                        ],
+                        es: [
+                            "Después de todo lo que obtuviste, deberías poder avanzar fácilmente al {{https://elwiki.net/w/3rd_Jobs|3er Trabajo|external}}, que se desbloquea después de completar 5 misiones (la información sobre los requisitos de las misiones se encuentran en el enlace proporcionado). Al avanzar en el trabajo, se desbloquea el último lote de pasivas, junto con las {{https://elwiki.net/w/Force_Skills|[terminology.0]|external}}."
+                        ],
+                        terminology: {"es":["Habilidades de Potencia"],"en":["Force Skills"]},
+                    }
                 },
                 henir: {
                     img: {
@@ -987,16 +988,38 @@ export const data = {
                             { src:"/images/henirsdui1.png"}
                         ],
                         ico: [
-                            { src: "/images/tasfrag.webp", inline: true}
+                            { src: "/images/tasfrag.webp", inline: true},
+                            { src: "/images/forceupgradeico.webp", inline: true},
+                            { src: "/images/forceupgradeico2.webp", inline: true}
                         ]
                     },
                     content: { 
                         en: [
-                            "!Henir's Time and Space!","[img:img.primary.0]You can find this dungeon on: Dungeon List → Henir, Henir's Time and Space is a Boss Rush-like dungeon with 2 difficulties, Normal Mode (20 Bosses) and Challenge Mode (6 Bosses, Higher HP than Normal Mode).",
-                            "Clearing Henir's Time and Space up to Stage 20 (Normal Mode) will let you complete the quests from Dr. Pho's Guide Henir Tab, rewarding you the Force Skills Eroding Energy and Head Hunter, those are very useful, since Eroding Energy provides Max MP, and Head Hunter provides Damage to Bosses. you will also be given materials [pic:img.ico.0] to upgrade those Force Skills up to Elite (2nd Tier) with higher stats. Along with Illipia's Aura, which was given after 3rd class quest completion on Rare Tier, are the 3 most important Force Skills for early game.",
+                            "![Henir's Time and Space]!","[img:img.primary.0]You can find this dungeon on: Dungeon List → Henir, Henir's Time and Space is a Boss Rush-like dungeon with 2 difficulties, Normal Mode (20 Bosses) and Challenge Mode (6 Bosses, Higher HP than Normal Mode).",
+                            "Clearing up to Stage 20 (Normal Mode) will let you complete the quests from Dr. Pho's Guide Henir Tab, rewarding you the Force Skills Eroding Energy and Head Hunter, those are very useful, since Eroding Energy provides Max MP, and Head Hunter provides Damage to Bosses. you will also be given materials [pic:img.ico.0] to upgrade those Force Skills up to Elite (2nd Tier) with higher stats. Along with Illipia's Aura, which was given after 3rd class quest completion on Rare Tier, are the 3 most important Force Skills for early game.",
                             "Table below shows the stats of these 3 Force Skills at each Tier."
                         ],
+                        es: [
+                            "![terminology.0]!","[img:img.primary.0]Puedes encontrar esta mazmorra en: Lista de Mazmorras → Henir, [terminology.0] es una mazmorra tipo Boss Rush con 2 dificultades, Modo Normal (20 Jefes) y Modo Desafío (6 Jefes, con más HP que el Modo Normal).",
+                            "Completar hasta la Etapa 20 (Modo Normal) te permitirá completar las misiones de la Guía del Dr. Pho en la pestaña de Henir, recompensándote con las [terminology.1] [terminology.2] y [terminology.3], que son muy útiles, ya que [terminology.2] proporciona MP Maximo y [terminology.3] proporciona Daño a Jefes. También se te darán materiales [pic:img.ico.0] para mejorar esas [terminology.1] hasta Élite (2º Nivel) con estadísticas más altas. Junto con [terminology.4], que se otorgó después de completar la misión de 3ª clase en Nivel Raro, son las 3 [terminology.1] más importantes para el juego temprano.",
+                            "La tabla a continuación muestra las estadísticas de estas 3 [terminology.1] en cada Nivel."
+                        ],
+                        terminology: {"es":["Espacio y Tiempo de Henir","Habilidades de Fuerza","Energía Erosiva","Cazador de Cabezas","Aura de Illipia"],"en":["Henir's Time and Space","Force Skills","Eroding Energy","Head Hunter","Illipia's Aura"]},
                     }
+                },
+                henirfollowup: {
+                    img: {
+                        ico: [
+                            { src: "/images/tasfrag.webp", inline: true},
+                            { src: "/images/forceupgradeico.webp", inline: true},
+                            { src: "/images/forceupgradeico2.webp", inline: true}
+                        ]
+                    },
+                    content: { 
+                        en: ["Material Shards [pic:img.ico.0] are used to upgrade all [terminology.0].","Upgrading a [terminology.1] from Rare to Elite costs 250 of those shards, while Elite to Unique costs 750 (so 1000 per Force Skill). You can't just exchange the shards to upgrade the skill, you have to talk to NPC Glave, go to Exchange Section, and exchange the shards for the tier of [terminology.2] you want [pic:img.ico.1] for Rare to Elite, [pic:img.ico.2] for Elite to Unique, then you can upgrade the [terminology.1] by going to the Upgrade section and choosing the one you want to upgrade."],
+                        es: ["Los Fragmentos de Material [pic:img.ico.0] se utilizan para mejorar todas las [terminology.0].","Mejorar una [terminology.1] de Raro a Élite cuesta 250 de esos fragmentos, mientras que de Élite a Única cuesta 750 (así que 1000 por Habilidad de Fuerza). No puedes simplemente intercambiar los fragmentos para mejorar la habilidad, debes hablar con el PNJ Glave, ir a la Sección de Intercambio e intercambiar los fragmentos por el nivel de [terminology.2] que deseas [pic:img.ico.1] para Raro a Élite, [pic:img.ico.2] para Élite a Única, luego puedes mejorar la [terminology.1] al ir a la sección de Mejora y escogiendo la que quieres mejorar."],
+                        terminology: {"es":["Habilidades de Potencia","Habilidad de Potencia","Piedra de Mejora de Habilidad de Potencia"],"en":["Force Skills","Force Skill","Force Skill Upgrade Stone"]},
+                    },
                 }
             },
             tables: {
@@ -1005,29 +1028,30 @@ export const data = {
                     headers: {
                         h1: {en: "Skill", es: "Habilidad", kr: "스킬", jp: "スキル", br: "Habilidade"},
                         h2: {en: "Rare", es: "Raro", kr: "레어", jp: "レア", br: "Raro"},
-                        h3: {en: "Elite (250 Fragments)", es: "Élite", kr: "엘리트", jp: "エリート", br: "Elite"},
-                        h4: {en: "Unique (750 Fragments)", es: "Única", kr: "유니크", jp: "ユニーク", br: "Única"}
+                        h3: {en: "Elite", es: "Élite", kr: "엘리트", jp: "エリート", br: "Elite"},
+                        h4: {en: "Unique", es: "Única", kr: "유니크", jp: "ユニーク", br: "Única"}
                     },
                     forcename: {
-                        ee: {en: "Eroding Energy", es: "Energía Erosiva", kr: "침식 에너지", jp: "エロージングエナジー", br: "Energia Erosiva"},
-                        hh: {en: "Head Hunter", es: "Cazador de Cabezas", kr: "헤드 헌터", jp: "ヘッドハンター", br: "Caçador de Cabeças"},
-                        ia: {en: "Illipia's Aura", es: "Aura de Illipia", kr: "일리피아의 오라", jp: "イリピアのオーラ", br: "Aura de Illipia"}
+                        ee: {en: "[terminology.0]", es: "[terminology.0]", kr: "[terminology.0]", jp: "[terminology.0]", br: "[terminology.0]"},
+                        hh: {en: "[terminology.1]", es: "[terminology.1]", kr: "[terminology.1]", jp: "[terminology.1]", br: "[terminology.1]"},
+                        ia: {en: "[terminology.2]", es: "[terminology.2]", kr: "[terminology.2]", jp: "[terminology.2]", br: "[terminology.2]"},
+                        terminology: {"es":["Energía Erosiva","Cazador de Cabezas","Aura de Illipia"],"en":["Eroding Energy","Head Hunter","Illipia's Aura"]},
                     },
                     tiers: {
                         t1effects: {
                             hh: {en:["<ul><li>Damage to Bosses +40%</li><li>Physical/Magical Attack Power -18%</li></ul>"], es:["<ul><li>Daño a Jefes +40%</li><li>Poder de Ataque Físico/Mágico -18%</li></ul>"], kr:["<ul><li>보스에 대한 피해 +40%","물리/마법 공격력 -18%"], jp:["ボスへのダメージ +40%","物理/魔法攻撃力 -18%"], br:["Dano a Chefes +40%","Poder de Ataque Físico/Mágico -18%"]},
-                            ee: {en:["<ul><li>Max MP +50</li><li>MP Recovery +10/s after 3s out of combat</li><li>HP Decrease -3% after 3s out of combat</li></ul>"], es:["<ul><li>Max MP +50","Recuperación de MP +10/s después de 3s fuera de combate","Disminución de HP -3% después de 3s fuera de combate"], kr:["最大MP +50","戦闘から3秒後にMP回復 +10/s","戦闘から3秒後にHP減少 -3%"], jp:["最大MP +50","戦闘から3秒後にMP回復 +10/s","戦闘から3秒後にHP減少 -3%"], br:["Max MP +50","Recuperação de MP +10/s após 3s fora de combate","Diminuição de HP -3% após 3s fora de combate"]},
-                            ia: {en:["<ul><li>Max HP +40,000</li><li>HP Recovery +1.2%/s after 3s out of combat</li></ul>"], es:["<ul><li>Max HP +40,000</li><li>Recuperación de HP +1.2%/s después de 3s fuera de combate</li>"], kr:[], jp:["<ul><li>最大HP +40,000</li><li>戦闘から3秒後にHP回復 +1.2%/s</li>"], br:["<ul><li>Max HP +40,000</li><li>Recuperação de HP +1.2%/s após 3s fora de combate</li></ul>"]}
+                            ee: {en:["<ul><li>Max MP +50</li><li>MP Recovery +10/s after 3s out of combat</li><li>HP Decrease -3% after 3s out of combat</li></ul>"], es:["<ul><li>Max MP +50</li><li>Recuperación de MP +10/s después de 3s fuera de combate</li><li>Disminución de HP -3% después de 3s fuera de combate</li></ul>"], kr:["最大MP +50","戦闘から3秒後にMP回復 +10/s","戦闘から3秒後にHP減少 -3%"], jp:["最大MP +50","戦闘から3秒後にMP回復 +10/s","戦闘から3秒後にHP減少 -3%"], br:["Max MP +50","Recuperação de MP +10/s após 3s fora de combate","Diminuição de HP -3% após 3s fora de combate"]},
+                            ia: {en:["<ul><li>Max HP +40,000</li><li>HP Recovery +1.2%/s after 3s out of combat</li></ul>"], es:["<ul><li>Max HP +40,000</li><li>Recuperación de HP +1.2%/s después de 3s fuera de combate</li></ul>"], kr:[], jp:["<ul><li>最大HP +40,000</li><li>戦闘から3秒後にHP回復 +1.2%/s</li>"], br:["<ul><li>Max HP +40,000</li><li>Recuperação de HP +1.2%/s após 3s fora de combate</li></ul>"]}
                         },
                         t2effects: {
-                            hh: {en:["<ul><li>Damage to Bosses +60%</li><li>Physical/Magical Attack Power -20%"], es:["Daño a Jefes +60%","Poder de Ataque Físico/Mágico -20%"], kr:["보스에 대한 피해 +60%","물리/마법 공격력 -20%"], jp:["ボスへのダメージ +60%","物理/魔法攻撃力 -20%"], br:["Dano a Chefes +60%","Poder de Ataque Físico/Mágico -20%"]},
-                            ee: {en:["<ul><li>Max MP +80</li><li>MP Recovery +15/s after 3s out of combat</li><li>HP Decrease -3% after 3s out of combat</li></ul>"], es:["Max MP +80","Recuperación de MP +15/s después de 3s fuera de combate","Disminución de HP -3% después de 3s fuera de combate"], kr:["最大MP +80","戦闘から3秒後にMP回復 +15/s","戦闘から3秒後にHP減少 -3%"], jp:["最大MP +80","戦闘から3秒後にMP回復 +15/s","戦闘から3秒後にHP減少 -3%"], br:["Max MP +80","Recuperação de MP +15/s após 3s fora de combate","Diminuição de HP -3% após 3s fora de combate"]},
-                            ia: {en:["<ul><li>Max HP +70,000</li><li>HP Recovery +2%/s after 3s out of combat</li></ul>"], es:["Max HP +70,000","Recuperación de HP +2%/s después de 3s fuera de combate"], kr:["最大HP +70,000","戦闘から3秒後にHP回復 +2%/s"], jp:["最大HP +70,000","戦闘から3秒後にHP回復 +2%/s"], br:["Max HP +70,000","Recuperação de HP +2%/s após 3s fora de combate"]}
+                            hh: {en:["<ul><li>Damage to Bosses +60%</li><li>Physical/Magical Attack Power -20%</li></ul>"], es:["<ul><li>Daño a Jefes +60%</li><li>Poder de Ataque Físico/Mágico -20%</li></ul>"], kr:["<ul><li>보스에 대한 피해 +60%","물리/마법 공격력 -20%"], jp:["ボスへのダメージ +60%","物理/魔法攻撃力 -20%"], br:["Dano a Chefes +60%","Poder de Ataque Físico/Mágico -20%"]},
+                            ee: {en:["<ul><li>Max MP +80</li><li>MP Recovery +15/s after 3s out of combat</li><li>HP Decrease -3% after 3s out of combat</li></ul>"], es:["<ul><li>Max MP +80</li><li>Recuperación de MP +15/s después de 3s fuera de combate</li><li>Disminución de HP -3% después de 3s fuera de combate</li></ul>"], kr:["最大MP +80","戦闘から3秒後にMP回復 +15/s","戦闘から3秒後にHP減少 -3%"], jp:["最大MP +80","戦闘から3秒後にMP回復 +15/s","戦闘から3秒後にHP減少 -3%"], br:["Max MP +80","Recuperação de MP +15/s após 3s fora de combate","Diminuição de HP -3% após 3s fora de combate"]},
+                            ia: {en:["<ul><li>Max HP +70,000</li><li>HP Recovery +2%/s after 3s out of combat</li></ul>"], es:["<ul><li>Max HP +70,000</li><li>Recuperación de HP +2%/s después de 3s fuera de combate</li></ul>"], kr:["最大HP +70,000","戦闘から3秒後にHP回復 +2%/s"], jp:["最大HP +70,000","戦闘から3秒後にHP回復 +2%/s"], br:["<ul><li>Max HP +70,000</li><li>Recuperação de HP +2%/s após 3s fora de combate</li></ul>"]}
                         },
                         t3effects: {
-                            hh: {en:["<ul><li>Damage to Bosses +80%</li><li>Physical/Magical Attack Power -24%</li></ul>"], es:["Daño a Jefes +80%","Poder de Ataque Físico/Mágico -24%"], kr:["보스에 대한 피해 +80%","물리/마법 공격력 -24%"], jp:["ボスへのダメージ +80%","物理/魔法攻撃力 -24%"], br:["Dano a Chefes +80%","Poder de Ataque Físico/Mágico -24%"]},
-                            ee: {en:["<ul>Max MP +100</li><li>MP Recovery +25/s after 3s out of combat</li><li>HP Decrease -3% after 3s out of combat</ul>"], es:["Max MP +100","Recuperación de MP +25/s después de 3s fuera de combate","Disminución de HP -3% después de 3s fuera de combate"], kr:["最大MP +100","戦闘から3秒後にMP回復 +25/s","戦闘から3秒後にHP減少 -3%"], jp:["最大MP +100","戦闘から3秒後にMP回復 +25/s","戦闘から3秒後にHP減少 -3%"], br:["Max MP +100","Recuperação de MP +25/s após 3s fora de combate","Diminuição de HP -3% após 3s fora de combate"]},
-                            ia: {en:["<ul><li>Max HP +100,000</li><li>HP Recovery +3%/s after 3s out of combat</li></ul>"], es:["Max HP +100,000","Recuperación de HP +3%/s después de 3s fuera de combate"], kr:["最大HP +100,000","戦闘から3秒後にHP回復 +3%/s"], jp:["最大HP +100,000","戦闘から3秒後にHP回復 +3%/s"], br:["Max HP +100,000","Recuperação de HP +3%/s após 3s fora de combate"]}
+                            hh: {en:["<ul><li>Damage to Bosses +80%</li><li>Physical/Magical Attack Power -24%</li></ul>"], es:["<ul><li>Daño a Jefes +80%","Poder de Ataque Físico/Mágico -24%"], kr:["보스에 대한 피해 +80%","물리/마법 공격력 -24%"], jp:["ボスへのダメージ +80%","物理/魔法攻撃力 -24%"], br:["Dano a Chefes +80%","Poder de Ataque Físico/Mágico -24%"]},
+                            ee: {en:["<ul><li>Max MP +100</li><li>MP Recovery +25/s after 3s out of combat</li><li>HP Decrease -3% after 3s out of combat</li></ul>"], es:["<ul><li>Max MP +100</li><li>Recuperación de MP +25/s después de 3s fuera de combate</li><li>Disminución de HP -3% después de 3s fuera de combate</li></ul>"], kr:["最大MP +100","戦闘から3秒後にMP回復 +25/s","戦闘から3秒後にHP減少 -3%"], jp:["最大MP +100","戦闘から3秒後にMP回復 +25/s","戦闘から3秒後にHP減少 -3%"], br:["Max MP +100","Recuperação de MP +25/s após 3s fora de combate","Diminuição de HP -3% após 3s fora de combate"]},
+                            ia: {en:["<ul><li>Max HP +100,000</li><li>HP Recovery +3%/s after 3s out of combat</li></ul>"], es:["<ul><li>Max HP +100,000</li><li>Recuperación de HP +3%/s después de 3s fuera de combate</li></ul>"], kr:["最大HP +100,000","戦闘から3秒後にHP回復 +3%/s"], jp:["最大HP +100,000","戦闘から3秒後にHP回復 +3%/s"], br:["<ul><li>Max HP +100,000</li><li>Recuperação de HP +3%/s após 3s fora de combate</li></ul>"]}
                         }
                     }
                 },

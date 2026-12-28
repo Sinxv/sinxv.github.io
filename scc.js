@@ -110,7 +110,9 @@ export function renderStatChangeCalculator(container) {
     const state = {
         mode: 'weapon',
         enh: 12,
-        lines: [null, null, null, null]
+        lines: [null, null, null, null],
+        editingSavedId: null,
+        compareSavedId: null
     };
 
     const root = document.createElement('div');
@@ -197,6 +199,7 @@ export function renderStatChangeCalculator(container) {
         root.appendChild(renderHeader());
         root.appendChild(renderLines());
         root.appendChild(renderFooter());
+        root.appendChild(renderSavedRolls());
     }
 
     function renderScoreOnly() {
@@ -385,7 +388,224 @@ export function renderStatChangeCalculator(container) {
         const footer = document.createElement('div');
         footer.className = 'scc-footer';
         footer.appendChild(renderTotal());
+        const actions = document.createElement('div');
+        actions.className = 'scc-save-actions';
+
+        const saveButton = document.createElement('button');
+        saveButton.type = 'button';
+        saveButton.className = 'scc-save-roll';
+        saveButton.textContent = state.editingSavedId ? 'Update saved roll' : 'Save roll';
+        saveButton.addEventListener('click', saveCurrentRoll);
+        actions.appendChild(saveButton);
+
+        if (state.editingSavedId) {
+            const cancelButton = document.createElement('button');
+            cancelButton.type = 'button';
+            cancelButton.className = 'scc-cancel-edit';
+            cancelButton.textContent = 'Cancel edit';
+            cancelButton.addEventListener('click', () => {
+                state.editingSavedId = null;
+                render();
+            });
+            actions.appendChild(cancelButton);
+        }
+        footer.appendChild(actions);
         return footer;
+    }
+
+    const SAVED_ROLLS_COOKIE = 'scc_saved_rolls';
+
+    function readSavedRolls() {
+        const cookie = document.cookie.split('; ').find(part => part.startsWith(`${SAVED_ROLLS_COOKIE}=`));
+        if (!cookie) return [];
+        try {
+            const parsed = JSON.parse(decodeURIComponent(cookie.slice(cookie.indexOf('=') + 1)));
+            return Array.isArray(parsed) ? parsed : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function writeSavedRolls(rolls) {
+        const encoded = encodeURIComponent(JSON.stringify(rolls));
+        document.cookie = `${SAVED_ROLLS_COOKIE}=${encoded}; path=/; max-age=31536000; SameSite=Lax`;
+    }
+
+    function currentSnapshot() {
+        return {
+            mode: state.mode,
+            enh: state.enh,
+            lines: state.lines.map(line => line ? { statName: line.statName, value: line.value } : null)
+        };
+    }
+
+    function saveCurrentRoll() {
+        if (!window.confirm('Save this roll?')) return;
+        const defaultName = state.editingSavedId
+            ? readSavedRolls().find(roll => roll.id === state.editingSavedId)?.name
+            : '';
+        const name = window.prompt('Name for this roll:', defaultName || 'Saved roll');
+        if (!name?.trim()) return;
+
+        const rolls = readSavedRolls();
+        if (state.editingSavedId) {
+            const index = rolls.findIndex(roll => roll.id === state.editingSavedId);
+            if (index !== -1) rolls[index] = { ...rolls[index], name: name.trim(), ...currentSnapshot() };
+            state.editingSavedId = null;
+        } else {
+            rolls.push({
+                id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                name: name.trim(),
+                ...currentSnapshot()
+            });
+        }
+        writeSavedRolls(rolls);
+        render();
+    }
+
+    function snapshotTotal(snapshot) {
+        return (snapshot.lines || []).reduce((sum, line) => {
+            if (!line) return sum;
+            return sum + calculateScore(line.statName, line.value, snapshot.enh, snapshot.mode).score;
+        }, 0);
+    }
+
+    function scoreClassForTotal(total) {
+        const tier = totalTier(total, lineCount());
+        if (tier === 'low') return 'scc-score-low';
+        if (tier === 'mid') return 'scc-score-mid';
+        if (tier === 'high') return 'scc-score-high';
+        return 'scc-score-max';
+    }
+
+    function renderSavedRolls() {
+        const panel = document.createElement('section');
+        panel.className = 'scc-saved-rolls';
+        panel.appendChild(Object.assign(document.createElement('h3'), { textContent: 'Saved rolls' }));
+
+        const rolls = readSavedRolls();
+        if (!rolls.length) {
+            panel.appendChild(Object.assign(document.createElement('p'), { textContent: 'No saved rolls.' }));
+            return panel;
+        }
+
+        rolls.forEach(roll => {
+            const row = document.createElement('div');
+            row.className = 'scc-saved-roll';
+
+            const total = roundToHalf(snapshotTotal(roll)).toFixed(1);
+            const score = document.createElement('span');
+            score.className = `scc-saved-score scc-score ${scoreClassForTotal(snapshotTotal(roll))}`;
+            score.textContent = total;
+            row.appendChild(score);
+
+            const name = document.createElement('span');
+            name.className = 'scc-saved-roll-name';
+            name.textContent = roll.name;
+            row.appendChild(name);
+
+            const edit = document.createElement('button');
+            edit.type = 'button';
+            edit.textContent = 'Edit';
+            edit.addEventListener('click', () => {
+                state.mode = roll.mode || 'weapon';
+                state.enh = roll.enh ?? 12;
+                state.lines = (roll.lines || []).map(line => line ? { ...line } : null);
+                while (state.lines.length < lineCount()) state.lines.push(null);
+                state.lines.length = lineCount();
+                state.editingSavedId = roll.id;
+                render();
+            });
+            row.appendChild(edit);
+
+            const compare = document.createElement('button');
+            compare.type = 'button';
+            compare.textContent = 'Compare';
+            compare.addEventListener('click', () => {
+                state.compareSavedId = roll.id;
+                render();
+            });
+            row.appendChild(compare);
+
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.textContent = 'Remove';
+            remove.addEventListener('click', () => {
+                if (!window.confirm(`Remove "${roll.name}"?`)) return;
+                writeSavedRolls(readSavedRolls().filter(saved => saved.id !== roll.id));
+                if (state.compareSavedId === roll.id) state.compareSavedId = null;
+                if (state.editingSavedId === roll.id) state.editingSavedId = null;
+                render();
+            });
+            row.appendChild(remove);
+            panel.appendChild(row);
+        });
+
+        if (state.compareSavedId) {
+            const compared = rolls.find(roll => roll.id === state.compareSavedId);
+            if (compared) {
+                const el = (tag, className, text) => {
+                    const node = document.createElement(tag);
+                    node.className = className;
+                    if (text !== undefined) node.textContent = text;
+                    return node;
+                };
+
+                const makeDelta = delta => {
+                    const tone = delta > 0 ? 'is-positive' : delta < 0 ? 'is-negative' : 'is-even';
+                    const wrap = el('span', 'scc-comparison-delta');
+                    wrap.append(
+                        el('strong', tone, `${delta > 0 ? '+' : ''}${delta.toFixed(1)}`),
+                        el('span', 'scc-pts', ' pts')
+                    );
+                    return wrap;
+                };
+
+                const makeStat = (line, score) => {
+                    const stat = el('div', 'scc-comparison-stat');
+                    stat.append(
+                        el('span', 'scc-comparison-stat-name', line?.statName || 'Unweighted Stat'),
+                        el('span', 'scc-pts', ` (${roundToHalf(score).toFixed(1)} pts)`)
+                    );
+                    return stat;
+                };
+
+                const comparison = el('div', 'scc-comparison');
+                comparison.appendChild(el('h4', '', `Comparison against ${compared.name}`));
+
+                const count = Math.max(lineCount(), compared.lines?.length || 0);
+                for (let i = 0; i < count; i++) {
+                    const currentLine = state.lines[i];
+                    const savedLine = compared.lines?.[i];
+                    const currentScore = currentLine
+                        ? calculateScore(currentLine.statName, currentLine.value, state.enh, state.mode).score
+                        : 0;
+                    const savedScore = savedLine
+                        ? calculateScore(savedLine.statName, savedLine.value, compared.enh, compared.mode).score
+                        : 0;
+
+                    const stats = el('div', 'scc-comparison-stats');
+                    stats.append(makeStat(currentLine, currentScore), makeStat(savedLine, savedScore));
+
+                    const row = el('div', 'scc-comparison-row');
+                    row.append(
+                        el('div', 'scc-line-num', `Line ${i + 1}`),
+                        stats,
+                        makeDelta(roundToHalf(currentScore) - roundToHalf(savedScore))
+                    );
+                    comparison.appendChild(row);
+                }
+
+                const total = el('div', 'scc-comparison-total');
+                total.append(
+                    el('span', 'scc-total-label', 'Total difference'),
+                    makeDelta(roundToHalf(getTotal()) - roundToHalf(snapshotTotal(compared)))
+                );
+                comparison.appendChild(total);
+                panel.appendChild(comparison);
+            }
+        }
+        return panel;
     }
 
     function roundToHalf(value) {

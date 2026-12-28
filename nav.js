@@ -285,7 +285,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <label for="lang-select">${getUiText("settings.language", "Language")}</label>
                 <select id="lang-select">
                     <option value="en" ${savedLang === 'en' ? 'selected' : ''}>English</option>
-                    <option value="es" disabled ${savedLang === 'es' ? 'selected' : ''}>Español (WIP)</option>
+                    <option value="es" disabled ${savedLang === 'es' ? 'selected' : ''}>Español (Incompleto)</option>
                     <!--
                     <option value="kr" disabled ${savedLang === 'kr' ? 'selected' : ''}>한국어</option>
                     <option value="jp" disabled ${savedLang === 'jp' ? 'selected' : ''}>日本語</option>

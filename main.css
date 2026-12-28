@@ -2613,6 +2613,48 @@ input:checked + .slider:before {
     padding: 24px;
 }
 
+.guide-raid-toc {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    width: min(230px, 18vw);
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    transform: translateY(-50%);
+    padding: 14px 10px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    z-index: 1;
+}
+
+.guide-raid-toc h3 {
+    margin: 0 0 10px;
+}
+
+.guide-raid-toc a {
+    display: block;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.guide-raid-toc-phase {
+    margin-top: 8px;
+    font-weight: 700;
+}
+
+.guide-raid-toc-subitem {
+    padding-left: 12px;
+    font-size: 0.86em;
+    opacity: 0.82;
+}
+
+@media (max-width: 1100px) {
+    .guide-raid-toc {
+        display: none;
+    }
+}
+
 .guide-modal {
     position: relative;
     width: min(1200px, 100%);
@@ -2629,6 +2671,15 @@ input:checked + .slider:before {
     overflow: hidden; 
 }
 
+.guide-modal-overlay:has(.guide-raid-toc) {
+    padding-right: 24px;
+}
+
+.guide-modal-overlay:has(.guide-raid-toc) .guide-modal {
+    width: min(1050px, calc(100% - 300px));
+    margin-left: 0;
+}
+
 .guide-modal,
 .guide-modal:focus,
 .guide-modal:focus-visible {
@@ -2642,6 +2693,42 @@ input:checked + .slider:before {
     padding-bottom: 16px;
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.guide-loading-skeleton {
+    display: grid;
+    gap: 14px;
+    min-height: 220px;
+    margin: 18px 0;
+    padding: 20px;
+    border-radius: 12px;
+    background: linear-gradient(100deg, rgba(128, 128, 128, 0.12) 20%, rgba(190, 190, 190, 0.28) 40%, rgba(128, 128, 128, 0.12) 60%);
+    background-size: 200% 100%;
+    animation: guide-loading-shimmer 1.35s linear infinite;
+}
+
+.guide-loading-skeleton-rest {
+    min-height: 140px;
+}
+
+.guide-loading-line {
+    height: 18px;
+    border-radius: 8px;
+    background: rgba(128, 128, 128, 0.22);
+}
+
+.guide-loading-line-long {
+    width: 82%;
+}
+
+.guide-loading-line-short {
+    width: 58%;
+}
+
+@keyframes guide-loading-shimmer {
+    to {
+        background-position: -200% 0;
+    }
 }
 
 .guide-modal-title {
@@ -4474,6 +4561,131 @@ h2, h3 {
     margin-top: 20px;
     padding-top: 16px;
     border-top: 1px solid var(--border-color);
+}
+
+.scc-save-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.scc-save-actions button,
+.scc-saved-roll button {
+    padding: 7px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-color);
+    cursor: pointer;
+}
+.scc-saved-rolls {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.scc-saved-rolls h3,
+.scc-comparison h4 {
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+}
+
+.scc-saved-rolls h3::after { content: none; }
+
+.scc-saved-roll,
+.scc-comparison-row {
+    display: grid;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+}
+
+.scc-saved-roll { grid-template-columns: 70px minmax(0, 1fr) auto auto auto; }
+.scc-comparison-row { grid-template-columns: 70px minmax(0, 1fr) auto; }
+
+.scc-saved-rolls .scc-saved-score {
+    min-width: 58px;
+    color: var(--primary-color);
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    box-shadow: none;
+    text-shadow: none;
+    transform: none;
+    animation: none;
+}
+
+.scc-saved-roll-name {
+    overflow-wrap: anywhere;
+    font-weight: 700;
+}
+
+.scc-saved-roll button {
+    background: rgba(128, 128, 128, 0.12);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 13px;
+}
+
+.scc-saved-roll button:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.scc-comparison { margin-top: 20px; }
+
+.scc-comparison-stats {
+    min-width: 0;
+    font-size: 13px;
+}
+
+.scc-comparison-stat-name { overflow-wrap: anywhere; }
+
+.scc-pts {
+    color: var(--text-secondary);
+    opacity: 0.7;
+    font-weight: 400;
+}
+
+.scc-comparison-delta {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.scc-comparison-total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 6px 10px;
+}
+
+.scc-comparison-total .scc-comparison-delta { font-size: 28px; }
+.scc-comparison-total .scc-pts { font-size: 14px; }
+
+.is-positive { color: #79d7a0; }
+.is-negative { color: #ff8080; }
+.is-even { color: var(--text-secondary); }
+
+body.light-mode .is-positive { color: #237a3b; }
+body.light-mode .is-negative { color: #a12622; }
+
+@media (max-width: 600px) {
+    .scc-saved-roll { grid-template-columns: 70px repeat(3, minmax(0, 1fr)); }
+    .scc-saved-roll-name { grid-column: 2 / -1; }
+    .scc-saved-roll button { grid-row: 2; }
+    .scc-comparison-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .scc-comparison-row .scc-line-num { grid-column: 1 / -1; }
 }
 
 .scc-line-score {
