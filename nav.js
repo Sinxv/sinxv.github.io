@@ -131,7 +131,10 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 `;
     document.body.prepend(navMobile);
-
+    navMobile.querySelectorAll("ul a").forEach((a) => {
+        const inProgression = a.pathname.startsWith("/prog/") && location.pathname.startsWith("/prog/");
+        if (a.pathname === location.pathname || inProgression) a.setAttribute("aria-current", "page");
+    });
     updateNavigationLabels();
 
     // Settings icon positions
@@ -445,52 +448,34 @@ document.addEventListener("DOMContentLoaded", () => {
         bindSettingsEvents(popup);
     }
 
+    function closeMobileSettings() {
+        const nav = document.getElementById("hamburger-nav");
+        nav.querySelectorAll(".settings-popup").forEach((menu) => menu.remove());
+        nav.classList.remove("settings-open");
+    }
+
     // SETTINGS POPUP MOBILE ver.
     function toggleSettingsMenuMobile() {
-        try {
-            const hamburgerNav = document.getElementById("hamburger-nav");
-            let settingsMenu = hamburgerNav.querySelector('.settings-menu');
-            
-            if (hamburgerNav.classList.contains("open") && !hamburgerNav.classList.contains("settings-open")) {
-                hamburgerNav.classList.add("menu-slide-out");
-                setTimeout(() => {
-                    hamburgerNav.classList.remove("menu-slide-out");
-                    hamburgerNav.classList.add("settings-open");
-                    if (!settingsMenu) {
-                        let menu = document.createElement("div");
-                        menu.className = "settings-popup";
-                        menu.innerHTML = getSettingsHTML();
-                        hamburgerNav.appendChild(menu);
-                        bindSettingsEvents(menu);
-                    } else {
-                        settingsMenu.style.display = 'flex';
-                    }
-                }, 350);
-            } else if (hamburgerNav.classList.contains("settings-open")) {
-                hamburgerNav.classList.add("menu-slide-in");
-                setTimeout(() => {
-                    hamburgerNav.classList.remove("settings-open");
-                    hamburgerNav.classList.remove("menu-slide-in");
-                    if (settingsMenu) settingsMenu.remove();
-                }, 350);
-            } else {
-                hamburgerNav.classList.add("open");
-                overlay.classList.add("open");
-                document.body.style.overflow = "hidden";
-                menuIcon.setAttribute("aria-expanded", "true");
-                Array.from(hamburgerNav.children).forEach((el, i) => {
-                    el.style.setProperty('--delay', `${0.1 + i * 0.08}s`);
-                });
-                setTimeout(() => {
-                    try {
-                        toggleSettingsMenuMobile();
-                    } catch (err) {
-                        console.error('[ERROR] setTimeout toggleSettingsMenuMobile:', err);
-                    }
-                }, 350);
-            }
-        } catch (err) {
-            console.error('[ERROR] toggleSettingsMenuMobile:', err);
+        const nav = document.getElementById("hamburger-nav");
+        // ignore taps while an animation is running
+        if (nav.classList.contains("menu-slide-out") || nav.classList.contains("menu-slide-in")) return;
+
+        if (!nav.classList.contains("settings-open")) {
+            nav.classList.add("menu-slide-out");
+            setTimeout(() => {
+                nav.classList.remove("menu-slide-out");
+                closeMobileSettings();
+                const menu = document.createElement("div");
+                menu.className = "settings-popup";
+                menu.innerHTML = getSettingsHTML();
+                nav.appendChild(menu);
+                nav.classList.add("settings-open");
+                bindSettingsEvents(menu);
+            }, 350);
+        } else {
+            closeMobileSettings();
+            nav.classList.add("menu-slide-in");
+            setTimeout(() => nav.classList.remove("menu-slide-in"), 350);
         }
     }
 

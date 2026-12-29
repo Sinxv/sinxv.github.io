@@ -39,7 +39,7 @@ html.page-preload::after {
 }
 
 html.page-reveal body > .container,
-html.page-reveal body > nav,
+html.page-reveal body > nav#main-nav-desktop,
 html.page-reveal body > main {
     animation: pageRevealFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -2671,13 +2671,15 @@ input:checked + .slider:before {
     overflow: hidden; 
 }
 
-.guide-modal-overlay:has(.guide-raid-toc) {
-    padding-right: 24px;
-}
+@media (min-width: 1101px) {
+    .guide-modal-overlay:has(.guide-raid-toc) {
+        padding-right: 24px;
+    }
 
-.guide-modal-overlay:has(.guide-raid-toc) .guide-modal {
-    width: min(1050px, calc(100% - 300px));
-    margin-left: 0;
+    .guide-modal-overlay:has(.guide-raid-toc) .guide-modal {
+        width: min(1050px, calc(100% - 300px));
+        margin-left: 0;
+    }
 }
 
 .guide-modal,

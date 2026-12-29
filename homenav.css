@@ -653,3 +653,100 @@ body.light-mode nav#main-nav-mobile .theme-toggle {
     margin-top: 30px;
   }
 }
+
+/* --- MOBILE DRAWER REFRESH --- */
+nav#main-nav-mobile .hamburger-nav {
+  height: 100dvh;
+  overflow-y: auto;
+  padding-top: 72px;
+}
+
+/* align the three top buttons */
+nav#main-nav-mobile .theme-toggle { top: 15px; right: 64px; }
+nav#main-nav-mobile .settings-icon { top: 15px !important; right: 16px !important; }
+
+/* page links */
+nav#main-nav-mobile .hamburger-nav > ul {
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-color);
+}
+body nav#main-nav-mobile .hamburger-nav.hamburger-nav > ul a {
+  padding: 13px 16px;
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-color);
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+}
+body nav#main-nav-mobile .hamburger-nav.hamburger-nav > ul a:active,
+body nav#main-nav-mobile .hamburger-nav.hamburger-nav > ul a[aria-current="page"] {
+  color: var(--primary-color);
+  background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+  border-left-color: var(--primary-color);
+  font-weight: 700;
+}
+
+/* settings panel: flat, no card inside the drawer */
+nav#main-nav-mobile .hamburger-nav .settings-popup {
+  margin: 0 16px 24px;
+  padding: 0;
+  gap: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+nav#main-nav-mobile .hamburger-nav .settings-header {
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 2px solid var(--primary-color);
+}
+nav#main-nav-mobile .hamburger-nav .settings-section {
+  padding: 14px 0;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+nav#main-nav-mobile .hamburger-nav .settings-section[hidden] { display: none; }
+nav#main-nav-mobile .settings-popup label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+nav#main-nav-mobile .settings-popup select {
+  width: 100%;
+  max-width: none;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 16px;
+  color: var(--text-color);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+
+/* nerd mode row */
+nav#main-nav-mobile .hamburger-nav .settings-toggle-section {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+nav#main-nav-mobile .settings-popup .switch {
+  flex: 0 0 50px;
+  width: 50px;
+  min-width: 50px;
+  height: 24px;
+  margin: 0;
+}
+nav#main-nav-mobile .settings-popup span.slider {
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+nav#main-nav-mobile .settings-icon:focus-visible {
+  outline: 2px solid var(--primary-color);
+}

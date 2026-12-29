@@ -208,7 +208,6 @@ export const guideData = [
         titleKey: 'stage7.sections.cop.titlekey',
         raidKeys: ['stage7.sections.cop'],
         availableLanguages: ['en'],
-        noimg: true,
     },
     {
         id: 'nrr',

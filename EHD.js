@@ -774,7 +774,8 @@ export const data = {
                 en: [
                     "Fixed issues with the Game Progression's TOC (List of Content).",
                     "Improved UDW Stat Calculator.",
-                    "Added TOC to Raid Guides"
+                    "Added TOC to Raid Guides.",
+                    "Dec 29, 2026 Hotfix: Fixed TOC on Raid Guides breaking mobile display, and menu button not working on mobile... (sigh)"
                 ],
                 es: [
                     "Se mejoró la legibilidad del modo claro en la navegación, la progresión y las misiones.",
