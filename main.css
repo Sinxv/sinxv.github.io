@@ -2632,10 +2632,18 @@ input:checked + .slider:before {
     margin: 0 0 10px;
 }
 
-.guide-raid-toc a {
+.guide-raid-toc a,
+.guide-raid-toc button:not(.guide-raid-toc-close) {
     display: block;
+    width: 100%;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
     color: var(--text-color);
     text-decoration: none;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
 }
 
 .guide-raid-toc-phase {
@@ -2649,9 +2657,100 @@ input:checked + .slider:before {
     opacity: 0.82;
 }
 
+.guide-raid-toc-toggle,
+.guide-raid-toc-close,
+.guide-raid-toc-backdrop {
+    display: none;
+}
+
 @media (max-width: 1100px) {
+    .guide-raid-toc-backdrop.is-open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        border: 0;
+        background: rgba(0, 0, 0, 0.48);
+        z-index: 4;
+    }
+
     .guide-raid-toc {
-        display: none;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: min(360px, 86vw);
+        max-height: 100dvh;
+        height: 100dvh;
+        padding: 56px 16px 24px;
+        overflow-y: auto;
+        transform: translateX(-105%);
+        visibility: hidden;
+        border-right: 1px solid var(--border-color);
+        border-radius: 0 16px 16px 0;
+        background: var(--card-bg);
+        box-shadow: 16px 0 50px rgba(0, 0, 0, 0.42);
+        z-index: 5;
+        transition: transform 0.25s ease, visibility 0.25s ease;
+    }
+
+    .guide-raid-toc.is-open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .guide-raid-toc-close {
+        display: grid;
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        background: var(--bg-color);
+        color: var(--text-color);
+        font: inherit;
+        font-size: 26px;
+        cursor: pointer;
+    }
+
+    .guide-raid-toc-toggle {
+        display: flex;
+        position: absolute;
+        z-index: 6;
+        top: 50%;
+        left: 7px;
+        width: 38px;
+        min-height: 86px;
+        transform: translateY(-50%);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        border: 1px solid var(--primary-color);
+        border-radius: 10px;
+        background: var(--card-bg);
+        color: var(--primary-color);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+    }
+
+    .guide-raid-toc-toggle > span:first-child {
+        font-size: 1.7rem;
+        line-height: 1;
+    }
+
+    .guide-raid-toc-toggle-label {
+        writing-mode: vertical-rl;
+        font-size: 0.65rem;
+        letter-spacing: 0.04em;
+    }
+
+    .guide-raid-toc-close:focus-visible,
+    .guide-raid-toc-toggle:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
     }
 }
 
@@ -2727,6 +2826,31 @@ input:checked + .slider:before {
     width: 58%;
 }
 
+.media-loading {
+    background-color: #4a4a55;
+    background-image: linear-gradient(100deg, #41414c 20%, #62626d 45%, #41414c 70%);
+    background-size: 200% 100%;
+    animation: media-loading-shimmer 1.35s linear infinite;
+}
+
+img.media-loading {
+    color: transparent;
+}
+
+.media-loaded {
+    background-image: none;
+    animation: none;
+}
+
+@keyframes media-loading-shimmer {
+    to { background-position: -200% 0; }
+}
+
+body.light-mode .media-loading {
+    background-color: #e4e4e9;
+    background-image: linear-gradient(100deg, #e0e0e5 20%, #f5f5f8 45%, #e0e0e5 70%);
+}
+
 @keyframes guide-loading-shimmer {
     to {
         background-position: -200% 0;
@@ -2754,16 +2878,90 @@ input:checked + .slider:before {
     float: right;
 }
 
+.table-title-collapser[aria-expanded="false"]::after {
+    content: '▶ ';
+}
+
+.table-title-collapser:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+}
+
 .tab-nav {
-    margin-left: 20px;
     display: flex;
     gap: 4px;
+    max-width: 100%;
+    overflow-x: auto;
     margin-bottom: 0;
     border-bottom: 2px solid #444;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-section-title {
+    min-width: 0;
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.collapsible-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 18px 0 8px;
+}
+
+.table-collapse-toggle {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--primary-color);
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.table-collapse-toggle:hover,
+.table-collapse-toggle:focus-visible {
+    background: var(--card-bg);
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.collapsible-table.is-collapsed > .stat-table {
+    display: none;
+}
+
+.tab-table-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tab-table-container .stat-table {
+    width: 100%;
+    min-width: 520px;
+}
+
+.tabbed-table.is-collapsed .tab-nav,
+.tabbed-table.is-collapsed .tab-table-container {
+    display: none;
 }
 
 .tab-button {
     position: relative;
+    flex: 0 0 auto;
+    max-width: min(42vw, 180px);
     padding: 10px 20px;
     background: #2a2a2a;
     color: #888;
@@ -2773,6 +2971,8 @@ input:checked + .slider:before {
     cursor: pointer;
     font-size: 14px;
     font-weight: 500;
+    white-space: normal;
+    overflow-wrap: anywhere;
     transition: color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
     outline: none;
 }
@@ -5052,6 +5252,109 @@ h2, h3,
 }
 
 @media (max-width: 768px) {
+    .tab-nav {
+        margin-left: 0;
+        max-width: 100%;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-button {
+        flex: 0 0 auto;
+        max-width: min(68vw, 220px);
+        padding: 9px 12px;
+        white-space: normal;
+        line-height: 1.25;
+    }
+
+    .tab-table-container {
+        overflow: visible;
+    }
+
+    .tab-table-container .stat-table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        table-layout: auto;
+        border: 0;
+        background: transparent;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .tabbed-stat-table > tr.tabbed-stat-table-header {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .tabbed-stat-table > tr:not(.tabbed-stat-table-header) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        margin: 0 0 12px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        background: var(--card-bg);
+    }
+
+    .tabbed-stat-table td {
+        display: grid;
+        grid-template-columns: minmax(88px, 34%) minmax(0, 1fr);
+        gap: 10px;
+        width: auto;
+        min-width: 0;
+        padding: 10px 12px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border-color);
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .tabbed-stat-table td:first-child {
+        width: auto;
+        white-space: normal;
+    }
+
+    #gridtable.tabbed-stat-table td:first-child {
+        width: auto;
+        min-width: 0;
+        white-space: normal;
+    }
+
+    .stat-table.tabbed-stat-table td:nth-child(2) {
+        min-width: 0;
+        word-break: normal;
+    }
+
+    #gridtable.tabbed-stat-table td:nth-child(2) {
+        min-width: 0;
+        word-break: normal;
+    }
+
+    .tabbed-stat-table td::before {
+        content: attr(data-label);
+        color: var(--text-secondary);
+        font-size: 0.78rem;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    .tabbed-stat-table tr > td:last-child {
+        border-bottom: 0;
+    }
+
+    body.light-mode .tabbed-stat-table > tr:not(.tabbed-stat-table-header) {
+        background: #fff;
+    }
+
     .resource-index {
         padding-top: 82px;
     }
@@ -6619,12 +6922,33 @@ h2, h3,
     font-weight: 700;
 }
 
+.rc-piece-level > span {
+    white-space: nowrap;
+}
+
 .rc-piece-level .rc-big-select {
     min-width: 54px;
     padding: 4px 6px;
     border-width: 1px;
     border-radius: 8px;
     font-size: 17px;
+}
+
+.rc-piece-armor-select {
+    max-width: 128px;
+    padding: 6px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--primary-color);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.rc-piece-armor-select:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
 }
 
 .rc-range {
@@ -6703,6 +7027,33 @@ h2, h3,
     gap: 8px;
 }
 
+.rc-material-budgets {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.rc-material-budget-group {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.rc-material-budget-title {
+    flex-basis: 100%;
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+}
+
 .rc-material-budget {
     display: flex;
     flex-direction: column;
@@ -6729,6 +7080,19 @@ h2, h3,
     flex-direction: column;
     gap: 0px;
     text-align: left;
+}
+
+.rc-material-cost-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.rc-material-cost-options {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .rc-res-subtitle {
@@ -6848,6 +7212,98 @@ h2, h3,
     padding-top: 18px;
     border-top: 1px dashed rgba(255, 255, 255, 0.15);
 }
+
+.rc-saved-setups {
+    display: grid;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.rc-saved-setups-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.rc-saved-setups-heading h3 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+
+.rc-save-setup,
+.rc-saved-setup button {
+    min-height: 34px;
+    padding: 6px 11px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: rgba(255, 224, 102, 0.08);
+    color: var(--primary-color);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.rc-save-status,
+.rc-saved-setups-list > p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+
+.rc-saved-setups-list {
+    display: grid;
+    gap: 8px;
+}
+
+.rc-saved-setup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.rc-saved-setup-info {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+}
+
+.rc-saved-setup strong {
+    overflow-wrap: anywhere;
+    color: var(--text-color);
+}
+
+.rc-saved-setup-info > span {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+
+.rc-saved-setup-pieces {
+    grid-column: 1;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+    line-height: 1.45;
+}
+
+.rc-saved-setup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
 .rc-option {
     display: flex;
     align-items: center;
@@ -6882,6 +7338,9 @@ h2, h3,
     .rc-material-budget { flex: 1; min-width: 0; }
     .rc-input-wide { width: 100%; }
     .rc-results { grid-template-columns: 1fr; gap: 8px; }
+    .rc-saved-setup { grid-template-columns: minmax(0, 1fr); }
+    .rc-saved-setup-actions { grid-column: 1; grid-row: auto; justify-content: flex-start; }
+    .rc-saved-setup-pieces { grid-column: 1; }
     .rc-res-col + .rc-res-col {
         border-left: none;
         border-top: 1px solid rgba(255, 255, 255, 0.07);
@@ -7284,4 +7743,1131 @@ h2, h3,
     line-height: 1.4;
     color: #999;
     margin-top: 4px;
+}
+
+.crit-res-limit-warning {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.progression-checklist-trigger {
+    display: grid;
+    width: 50px;
+    height: 50px;
+    place-items: center;
+    border: 1px solid var(--primary-color);
+    border-radius: 14px;
+    background: var(--card-bg);
+    color: var(--primary-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.progression-checklist-trigger:hover,
+.progression-checklist-trigger:focus-visible {
+    transform: translateY(-2px);
+    background: var(--primary-color);
+    color: #20202a;
+    outline: none;
+}
+
+.progression-checklist-trigger svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.progression-checklist-desktop {
+    position: fixed;
+    z-index: 1100;
+    bottom: 96px;
+    left: 24px;
+}
+
+.progression-checklist-mobile {
+    display: none;
+}
+
+.progression-checklist-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.progression-checklist-overlay[hidden] {
+    display: none;
+}
+
+.progression-checklist-panel {
+    display: flex;
+    width: min(1040px, 100%);
+    max-height: min(92dvh, 960px);
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.progression-checklist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.progression-checklist-heading {
+    min-width: 0;
+}
+
+.progression-checklist-heading h2 {
+    margin: 0;
+    color: var(--primary-color);
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+.progression-checklist-summary {
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.progression-checklist-close {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-color);
+    cursor: pointer;
+    font: inherit;
+    font-size: 24px;
+}
+
+.progression-checklist-content {
+    display: grid;
+    gap: 14px;
+    overflow-y: auto;
+    padding: 20px 22px 24px;
+}
+
+.progression-checklist-tabs {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    padding: 0 0 2px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.progression-checklist-tab {
+    padding: 10px 12px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.progression-checklist-tab.is-active {
+    border-bottom-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.progression-checklist-tab:focus-visible,
+.progression-checklist-tier-arrow:focus-visible,
+.progression-checklist-piece-controls button:focus-visible,
+.progression-checklist-save:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.progression-checklist-panel-content[hidden] {
+    display: none;
+}
+
+.progression-checklist-panel-content {
+    display: grid;
+    align-content: start;
+    gap: 18px;
+}
+
+.progression-checklist-profile,
+.progression-checklist-priority-group,
+.progression-checklist-gear-section {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.progression-checklist-profile {
+    padding: 16px;
+}
+
+.progression-checklist-profile h3,
+.progression-checklist-priorities > h3,
+.progression-checklist-gear-title {
+    margin: 0 0 12px;
+    color: var(--primary-color);
+    font-size: 1.05rem;
+}
+
+.progression-checklist-profile-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.progression-checklist-profile-fields > .progression-checklist-field {
+    align-content: start;
+}
+
+.progression-checklist-field {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+    color: var(--text-color);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.progression-checklist-field input,
+.progression-checklist-field select,
+.progression-checklist-raid-controls select {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font: inherit;
+}
+
+.progression-checklist-field input:disabled {
+    color: var(--text-secondary);
+    opacity: 0.72;
+}
+
+.progression-checklist-field small,
+.progression-checklist-check-row small,
+.progression-checklist-raid-details small {
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.progression-checklist-priority-list {
+    display: grid;
+    gap: 12px;
+}
+
+.progression-checklist-priority-group {
+    padding: 14px;
+}
+
+.progression-checklist-priority-group h4 {
+    margin: 0 0 10px;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+}
+
+.progression-checklist-priority-group.is-high h4 {
+    color: #f0a176;
+}
+
+.progression-checklist-priority-group.is-required h4 {
+    color: var(--primary-color);
+}
+
+.progression-checklist-priority-group.is-low h4,
+.progression-checklist-priority-group.is-optional h4 {
+    color: var(--text-secondary);
+}
+
+.progression-checklist-priority-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.progression-checklist-priority-item {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--primary-color);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.is-high .progression-checklist-priority-item {
+    border-left-color: #f0a176;
+}
+
+.progression-checklist-priority-item > input,
+.progression-checklist-check-row input,
+.progression-checklist-obtained input {
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    accent-color: var(--primary-color);
+}
+
+.progression-checklist-priority-item strong {
+    font-size: 0.9rem;
+}
+
+.progression-checklist-priority-item p {
+    margin: 4px 0 8px;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+.progression-checklist-priority-item.is-complete {
+    opacity: 0.72;
+}
+
+.progression-checklist-priority-item.is-complete strong {
+    text-decoration: line-through;
+}
+
+.progression-checklist-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.progression-checklist-link,
+.progression-checklist-links > span {
+    padding: 4px 7px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: rgba(255, 224, 102, 0.04);
+    color: var(--primary-color);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.progression-checklist-link:hover,
+.progression-checklist-link:focus-visible,
+.progression-checklist-close:focus-visible,
+.progression-checklist-field input:focus-visible,
+.progression-checklist-field select:focus-visible,
+.progression-checklist-raid-controls select:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.progression-checklist-gear-title {
+    margin-bottom: -8px;
+}
+
+.progression-checklist-gear-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.progression-checklist-group-title {
+    grid-column: 1 / -1;
+    margin: 6px 0 -4px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--primary-color);
+    font-size: 0.92rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.progression-checklist-gear-section {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-width: 0;
+    padding: 14px;
+}
+
+.progression-checklist-tier-nav {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    align-items: center;
+    gap: 8px;
+}
+
+.progression-checklist-tier-selection {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+    text-align: center;
+}
+
+.progression-checklist-tier-icon {
+    display: grid;
+    width: 76px;
+    height: 76px;
+    place-items: center;
+    justify-self: center;
+    margin: 6px 0;
+    color: var(--primary-color);
+}
+
+.progression-checklist-tier-icon img,
+.progression-checklist-icon-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.progression-checklist-tier-icon.is-accessory-strip {
+    width: min(100%, 360px);
+    height: auto;
+    margin: 6px auto;
+}
+
+.progression-checklist-icon-grid.is-inline {
+    display: grid;
+    width: min(100%, 360px);
+    grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+    justify-content: center;
+    gap: 4px;
+    margin: 0 auto;
+}
+
+.progression-checklist-icon-grid.is-inline.is-count-2 {
+    width: min(100%, 152px);
+}
+
+.progression-checklist-icon-grid.is-inline.is-count-3 {
+    width: min(100%, 240px);
+}
+
+.progression-checklist-item-icon-toggle.is-icon-only {
+    display: grid;
+    width: 100%;
+    max-width: 68px;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1;
+    justify-self: center;
+    padding: 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.progression-checklist-item-icon-toggle.is-icon-only > img,
+.progression-checklist-item-icon-toggle.is-icon-only > .progression-checklist-icon-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.progression-checklist-icon-svg {
+    color: currentColor;
+}
+
+.progression-checklist-tier-subtitle {
+    color: var(--primary-color);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.progression-checklist-tier-name {
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+}
+
+.progression-checklist-tier-arrow,
+.progression-checklist-piece-controls button {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: rgba(255, 224, 102, 0.05);
+    color: var(--primary-color);
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.progression-checklist-tier-arrow:hover,
+.progression-checklist-piece-controls button:not(:disabled):hover {
+    background: var(--primary-color);
+    color: #20202a;
+}
+
+.progression-checklist-piece-controls button:disabled {
+    cursor: default;
+    opacity: 0.4;
+}
+
+.progression-checklist-tier-details {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+
+.progression-checklist-piece-counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--text-color);
+    font-size: 0.86rem;
+}
+
+.progression-checklist-set-count {
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.progression-checklist-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(62px, 1fr));
+    gap: 8px;
+}
+
+.progression-checklist-item-icon-toggle {
+    display: grid;
+    min-width: 0;
+    min-height: 82px;
+    justify-items: center;
+    align-content: center;
+    gap: 5px;
+    padding: 7px 4px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.025);
+    color: var(--primary-color);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.72rem;
+    text-align: center;
+    transition: background 140ms ease, opacity 140ms ease, filter 140ms ease;
+}
+
+.progression-checklist-item-icon-toggle > img,
+.progression-checklist-item-icon-toggle > .progression-checklist-icon-svg {
+    width: 54px;
+    height: 54px;
+    filter: grayscale(1);
+    opacity: 0.45;
+    transition: filter 140ms ease, opacity 140ms ease;
+}
+
+.progression-checklist-item-icon-toggle.is-owned {
+    border-color: transparent;
+    background: transparent;
+}
+
+.progression-checklist-item-icon-toggle.is-owned > img,
+.progression-checklist-item-icon-toggle.is-owned > .progression-checklist-icon-svg {
+    filter: none;
+    opacity: 1;
+}
+
+.progression-checklist-item-icon-toggle.is-superseded {
+    cursor: not-allowed;
+    opacity: 0.52;
+}
+
+.progression-checklist-item-icon-toggle:focus-visible,
+.progression-checklist-secondary:focus-visible,
+.progression-checklist-mark-done:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.progression-checklist-ring-slot {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+}
+
+.progression-checklist-ring-slot + .progression-checklist-ring-slot {
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.progression-checklist-ring-display {
+    width: 100%;
+}
+
+.progression-checklist-ring-slot .progression-checklist-tier-nav {
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    gap: 5px;
+}
+
+.progression-checklist-ring-slot .progression-checklist-tier-arrow {
+    width: 32px;
+    height: 32px;
+}
+
+.progression-checklist-armor-piece {
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.progression-checklist-armor-piece-title {
+    padding: 11px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.progression-checklist-armor-piece-title::marker {
+    color: var(--primary-color);
+}
+
+.progression-checklist-armor-piece-fields {
+    display: grid;
+    gap: 9px;
+    padding: 0 11px 11px;
+}
+
+.progression-checklist-armor-piece[open] > .progression-checklist-armor-piece-title {
+    margin-bottom: 9px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.progression-checklist-armor-piece h5 {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.progression-checklist-ring-slot select,
+.progression-checklist-reforge-tools select,
+.progression-checklist-reforge-tools input {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 7px 9px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font: inherit;
+}
+
+.progression-checklist-armor-pieces {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.progression-checklist-reforge-tools {
+    display: grid;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.progression-checklist-reforge-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 8px;
+}
+
+.progression-checklist-secondary {
+    min-height: 38px;
+    padding: 7px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: rgba(255, 224, 102, 0.08);
+    color: var(--primary-color);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.progression-checklist-secondary:disabled {
+    cursor: default;
+    opacity: 0.45;
+}
+
+.progression-checklist-erp-target {
+    margin: 10px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+
+.progression-checklist-piece-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.progression-checklist-piece-controls strong {
+    min-width: 42px;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.progression-checklist-armor-summary,
+.progression-checklist-pet-count {
+    color: var(--primary-color);
+    font-size: 0.88rem;
+}
+
+.progression-checklist-game-note {
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+.progression-checklist-raid-progress {
+    width: 100%;
+    min-height: 38px;
+    padding: 7px 9px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font: inherit;
+}
+
+.progression-checklist-save-row {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 6px;
+}
+
+.progression-checklist-save-status {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+
+.progression-checklist-save {
+    min-width: 100px;
+    padding: 10px 20px;
+    border: 1px solid var(--primary-color);
+    border-radius: 9px;
+    background: var(--primary-color);
+    color: #20202a;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+}
+
+.progression-checklist-gear-section h4 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 0.95rem;
+}
+
+.progression-checklist-section-note {
+    margin: -4px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.45;
+}
+
+.progression-checklist-check-row {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 0.88rem;
+}
+
+.progression-checklist-check-row small {
+    grid-column: 2;
+}
+
+.progression-checklist-raid-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(190px, auto);
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.progression-checklist-raid-details {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+    font-size: 0.86rem;
+}
+
+.progression-checklist-raid-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.progression-checklist-obtained {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.progression-checklist-obtained input {
+    margin: 0;
+}
+
+.progression-checklist-empty {
+    margin: 0;
+    padding: 14px;
+    border: 1px dashed var(--border-color);
+    border-radius: 9px;
+    color: var(--text-secondary);
+}
+
+.progression-checklist-content-list {
+    display: grid;
+    gap: 12px;
+}
+
+.progression-checklist-content-item {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: 10px;
+    overflow: hidden;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background-color: var(--card-bg);
+    background-image: linear-gradient(90deg, rgba(20, 20, 29, 0.96), rgba(20, 20, 29, 0.76)), var(--progression-content-bg, none);
+    background-position: center;
+    background-size: cover;
+    color: var(--text-color);
+}
+
+.progression-checklist-content-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.progression-checklist-content-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.progression-checklist-content-heading h3 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+
+.progression-checklist-frequency,
+.progression-checklist-priority,
+.progression-checklist-content-erp,
+.progression-checklist-done {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 4px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.progression-checklist-priority.is-high {
+    border-color: rgba(255, 224, 102, 0.72);
+    color: var(--primary-color);
+}
+
+.progression-checklist-priority.is-medium {
+    border-color: rgba(255, 224, 102, 0.48);
+    color: #e8d58a;
+}
+
+.progression-checklist-priority.is-low,
+.progression-checklist-priority.is-optional {
+    border-color: rgba(178, 178, 195, 0.45);
+    color: var(--text-secondary);
+}
+
+.progression-checklist-frequency.is-daily {
+    border-color: rgba(109, 190, 160, 0.65);
+    color: #86d7b6;
+}
+
+.progression-checklist-frequency.is-weekly {
+    border-color: rgba(120, 164, 235, 0.65);
+    color: #9dc0ff;
+}
+
+.progression-checklist-content-item > p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    line-height: 1.45;
+}
+
+.progression-checklist-content-erp {
+    border-color: rgba(255, 224, 102, 0.45);
+    color: var(--primary-color);
+}
+
+.progression-checklist-rewards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.progression-checklist-reward {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 7px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.28);
+    color: var(--text-color);
+    font-size: 0.72rem;
+}
+
+.progression-checklist-reward img,
+.progression-checklist-reward .progression-checklist-icon-svg {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    object-fit: contain;
+}
+
+.progression-checklist-reward .progression-checklist-icon-svg {
+    color: var(--primary-color);
+}
+
+.progression-checklist-mark-done {
+    justify-self: end;
+    min-width: 88px;
+    padding: 8px 13px;
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    background: var(--primary-color);
+    color: #20202a;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+}
+
+.progression-checklist-done {
+    border-color: rgba(109, 190, 160, 0.65);
+    color: #86d7b6;
+}
+
+.progression-checklist-content-item.is-complete {
+    opacity: 0.72;
+}
+
+.progression-checklist-completed-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.progression-checklist-completed summary {
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.progression-checklist-completed {
+    border-top: 1px solid var(--border-color);
+    padding-top: 10px;
+}
+
+body.progression-checklist-open {
+    overflow: hidden;
+}
+
+body.light-mode .progression-checklist-panel,
+body.light-mode .progression-checklist-profile,
+body.light-mode .progression-checklist-priority-group,
+body.light-mode .progression-checklist-gear-section,
+body.light-mode .progression-checklist-priority-item {
+    background: #ffffff;
+    border-color: #d2d2dc;
+    color: #333340;
+}
+
+body.light-mode .progression-checklist-tab.is-active,
+body.light-mode .progression-checklist-group-title,
+body.light-mode .progression-checklist-tier-subtitle,
+body.light-mode .progression-checklist-piece-controls strong,
+body.light-mode .progression-checklist-armor-summary,
+body.light-mode .progression-checklist-pet-count {
+    color: var(--primary-dark);
+}
+
+body.light-mode .progression-checklist-field input,
+body.light-mode .progression-checklist-field select,
+body.light-mode .progression-checklist-raid-controls select {
+    background: #f7f7fa;
+    border-color: #d2d2dc;
+    color: #333340;
+}
+
+body.light-mode .progression-checklist-content-item {
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.78)), var(--progression-content-bg, none);
+}
+
+body.light-mode .progression-checklist-ring-slot select,
+body.light-mode .progression-checklist-reforge-tools select,
+body.light-mode .progression-checklist-reforge-tools input {
+    background: #f7f7fa;
+    border-color: #d2d2dc;
+    color: #333340;
+}
+
+body.light-mode .progression-checklist-armor-piece {
+    background: #f7f7fa;
+    border-color: #d2d2dc;
+}
+
+body.light-mode .progression-checklist-armor-piece[open] > .progression-checklist-armor-piece-title {
+    border-color: #d2d2dc;
+}
+
+body.light-mode .progression-checklist-item-icon-toggle.is-icon-only,
+body.light-mode .progression-checklist-item-icon-toggle.is-owned {
+    border-color: transparent;
+    background: transparent;
+}
+
+body.light-mode .progression-checklist-reward {
+    background: rgba(255, 255, 255, 0.78);
+    border-color: rgba(70, 70, 90, 0.2);
+    color: #333340;
+}
+
+body.light-mode .progression-checklist-summary,
+body.light-mode .progression-checklist-field small,
+body.light-mode .progression-checklist-check-row small,
+body.light-mode .progression-checklist-raid-details small,
+body.light-mode .progression-checklist-priority-item p,
+body.light-mode .progression-checklist-content-item > p,
+body.light-mode .progression-checklist-erp-target,
+body.light-mode .progression-checklist-priority.is-low,
+body.light-mode .progression-checklist-priority.is-optional {
+    color: #666680;
+}
+
+@media (max-width: 900px) {
+    .progression-checklist-desktop {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .progression-checklist-overlay {
+        align-items: end;
+        padding: 8px;
+    }
+
+    .progression-checklist-panel {
+        max-height: calc(100dvh - 16px);
+        border-radius: 14px;
+    }
+
+    .progression-checklist-header {
+        padding: 13px 14px;
+    }
+
+    .progression-checklist-tabs {
+        padding: 0 14px;
+    }
+
+    .progression-checklist-content {
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .progression-checklist-profile-fields,
+    .progression-checklist-priority-items,
+    .progression-checklist-gear-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .progression-checklist-profile-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .progression-checklist-raid-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .progression-checklist-raid-controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .progression-checklist-armor-pieces {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .progression-checklist-content-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }

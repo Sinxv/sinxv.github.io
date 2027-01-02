@@ -1,4 +1,5 @@
 import { data } from '/EHD.js';
+import { setupProgressionChecklist } from '/progression-checklist.js';
 import './table-briefing.js';
 
 const progressionRegionThemes = {
@@ -456,6 +457,95 @@ function setupProgressiveSectionLoading() {
     sections.forEach((section) => sectionObserver.observe(section));
 }
 
+function readSavedValue(key) {
+    try {
+        const stored = localStorage.getItem(key);
+        if (stored !== null) return stored;
+    } catch (error) {
+        console.warn(`Could not read saved value "${key}" from local storage.`, error);
+    }
+
+    const cookie = document.cookie.split('; ').find((part) => part.startsWith(`${key}=`));
+    return cookie ? decodeURIComponent(cookie.slice(key.length + 1)) : null;
+}
+
+function saveValue(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch (error) {
+        console.warn(`Could not save "${key}" to local storage.`, error);
+    }
+
+    const consent = document.cookie.split('; ').find((part) => part.startsWith('elhelper-cookie-consent='));
+    if (consent && decodeURIComponent(consent.slice(consent.indexOf('=') + 1)) === 'accept') {
+        document.cookie = `${key}=${encodeURIComponent(value)}; max-age=31536000; path=/; samesite=lax`;
+    }
+}
+
+function setupProgressionScrollPersistence() {
+    if (!document.querySelector('.progression-layout')) return;
+
+    const key = 'elhelper-scroll-s1';
+    const restore = () => {
+        if (window.location.hash) return;
+        const position = Number(readSavedValue(key));
+        if (Number.isFinite(position) && position > 0) window.scrollTo(0, position);
+    };
+    let saveTimer;
+    const save = () => {
+        window.clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(() => saveValue(key, String(Math.round(window.scrollY))), 180);
+    };
+
+    window.addEventListener('scroll', save, { passive: true });
+    window.addEventListener('pagehide', () => {
+        window.clearTimeout(saveTimer);
+        saveValue(key, String(Math.round(window.scrollY)));
+    });
+    if (document.readyState === 'complete') {
+        window.setTimeout(restore, 250);
+    } else {
+        window.addEventListener('load', () => window.setTimeout(restore, 250), { once: true });
+    }
+}
+
+function setupMediaLoadingPlaceholders() {
+    const initialize = (media) => {
+        if (media.dataset.mediaPlaceholderReady === 'true') return;
+        media.dataset.mediaPlaceholderReady = 'true';
+        media.classList.add('media-loading');
+        const markLoaded = () => {
+            media.classList.remove('media-loading');
+            media.classList.add('media-loaded');
+        };
+
+        if (media instanceof HTMLImageElement) {
+            const width = Number(media.getAttribute('width'));
+            const height = Number(media.getAttribute('height'));
+            if (width > 0 && height > 0 && !media.style.aspectRatio) {
+                media.style.aspectRatio = `${width} / ${height}`;
+            }
+            media.addEventListener('load', markLoaded, { once: true });
+            if (media.complete && media.naturalWidth > 0) markLoaded();
+        } else if (media instanceof HTMLVideoElement) {
+            media.addEventListener('loadeddata', markLoaded, { once: true });
+            media.addEventListener('canplay', markLoaded, { once: true });
+            if (media.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) markLoaded();
+        }
+    };
+    const scan = (node) => {
+        if (!(node instanceof Element)) return;
+        if (node.matches('img, video')) initialize(node);
+        node.querySelectorAll('img, video').forEach(initialize);
+    };
+
+    scan(document.documentElement);
+    const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => mutation.addedNodes.forEach(scan));
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+}
+
 function setupPresentationalAnimations() {
     const pageLoader = document.createElement('div');
     pageLoader.className = 'page-loading';
@@ -476,6 +566,10 @@ function setupPresentationalAnimations() {
     const revealTargets = document.querySelectorAll(
         '.hero-banner, .resource-index-header, .feature-card, .guide-card, .guide-section, .stat-table, .progression-phase, .progression-region, .guide-modal-scroll > *'
     );
+
+    setupMediaLoadingPlaceholders();
+    setupProgressionScrollPersistence();
+    setupProgressionChecklist();
 
     if (!('IntersectionObserver' in window)) {
         revealTargets.forEach((element) => element.classList.add('reveal-visible'));

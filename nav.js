@@ -131,6 +131,15 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 `;
     document.body.prepend(navMobile);
+    if (document.querySelector('.progression-layout')) {
+        const checklistButton = document.createElement('button');
+        checklistButton.type = 'button';
+        checklistButton.className = 'progression-checklist-trigger progression-checklist-mobile';
+        checklistButton.setAttribute('aria-label', 'Open progression checklist');
+        checklistButton.title = 'Progression checklist';
+        checklistButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="m7.5 12.5 3 3 6-7"></path></svg>';
+        navMobile.querySelector('.hamburger-nav').appendChild(checklistButton);
+    }
     navMobile.querySelectorAll("ul a").forEach((a) => {
         const inProgression = a.pathname.startsWith("/prog/") && location.pathname.startsWith("/prog/");
         if (a.pathname === location.pathname || inProgression) a.setAttribute("aria-current", "page");
@@ -503,7 +512,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     hamburgerNav.addEventListener("click", (event) => {
-        if (event.target.closest("a")) {
+        if (event.target.closest("a, .progression-checklist-trigger")) {
             hamburgerNav.classList.remove("open");
             overlay.classList.remove("open");
             document.body.style.overflow = "";

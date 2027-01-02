@@ -105,6 +105,37 @@ function getStatChance(statName, mode) {
     return ((max - min) / totalWidth) * 100;
 }
 
+const SAVED_ROLLS_COOKIE = 'scc_saved_rolls';
+
+function readSavedRolls() {
+    const cookie = document.cookie.split('; ').find(part => part.startsWith(`${SAVED_ROLLS_COOKIE}=`));
+    if (!cookie) return [];
+    try {
+        const parsed = JSON.parse(decodeURIComponent(cookie.slice(cookie.indexOf('=') + 1)));
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+        console.warn('Could not parse saved stat-change rolls.', error);
+        return [];
+    }
+}
+
+export function readSavedWeaponRolls() {
+    return readSavedRolls()
+        .filter(roll => roll && (!roll.mode || roll.mode === 'weapon'))
+        .map(roll => {
+            const score = (Array.isArray(roll.lines) ? roll.lines : []).reduce((total, line) => {
+                if (!line || typeof line.statName !== 'string' || !Number.isFinite(Number(line.value))) return total;
+                return total + calculateScore(line.statName, Number(line.value), Number(roll.enh) || 12, 'weapon').score;
+            }, 0);
+            return {
+                id: String(roll.id || ''),
+                name: String(roll.name || 'Saved roll'),
+                score: Math.round(score * 2) / 2
+            };
+        })
+        .filter(roll => roll.id);
+}
+
 // ------- Public API -------
 export function renderStatChangeCalculator(container) {
     const state = {
@@ -291,7 +322,7 @@ export function renderStatChangeCalculator(container) {
         select.className = 'scc-line-select';
         const ph = document.createElement('option');
         ph.value = '';
-        ph.textContent = '— Select a stat —';
+        ph.textContent = 'Unweighted stat';
         select.appendChild(ph);
         opts().forEach(([name]) => {
             const o = document.createElement('option');
@@ -411,19 +442,6 @@ export function renderStatChangeCalculator(container) {
         }
         footer.appendChild(actions);
         return footer;
-    }
-
-    const SAVED_ROLLS_COOKIE = 'scc_saved_rolls';
-
-    function readSavedRolls() {
-        const cookie = document.cookie.split('; ').find(part => part.startsWith(`${SAVED_ROLLS_COOKIE}=`));
-        if (!cookie) return [];
-        try {
-            const parsed = JSON.parse(decodeURIComponent(cookie.slice(cookie.indexOf('=') + 1)));
-            return Array.isArray(parsed) ? parsed : [];
-        } catch {
-            return [];
-        }
     }
 
     function writeSavedRolls(rolls) {

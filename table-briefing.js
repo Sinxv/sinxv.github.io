@@ -125,7 +125,8 @@
 
     function setupTableCollapse(table) {
         const titleCell = table.querySelector('th.table-title-collapser');
-        if (!titleCell) return;
+        if (!titleCell || titleCell.dataset.collapseReady === 'true') return;
+        titleCell.dataset.collapseReady = 'true';
 
         const isImportant = table.dataset.important === 'true';
 

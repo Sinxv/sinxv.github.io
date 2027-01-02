@@ -116,6 +116,53 @@ const FALLBACK = {
     'ui.max': 'MAX'
 };
 
+const SETUP_COPY = {
+    en: {
+        savedSetups: 'Saved reforge setups',
+        saveCurrent: 'Save current setup',
+        setupLoaded: 'Setup loaded into the selected armor.',
+        setupSaved: 'Setup saved.',
+        setupUpdated: 'Saved setup updated from the current values.',
+        setupPrompt: 'Name for this reforge setup:',
+        defaultSetup: 'Saved setup',
+        emptySetups: 'No saved reforge setups.',
+        piece: 'Piece',
+        loadSetup: 'Load',
+        updateSetup: 'Update',
+        removeSetup: 'Remove',
+        removeSetupLabel: name => `Remove saved setup ${name}`
+    },
+    es: {
+        savedSetups: 'Configuraciones de refinamiento guardadas',
+        saveCurrent: 'Guardar configuración actual',
+        setupLoaded: 'Configuración cargada en la armadura seleccionada.',
+        setupSaved: 'Configuración guardada.',
+        setupUpdated: 'Configuración guardada actualizada con los valores actuales.',
+        setupPrompt: 'Nombre para esta configuración de refinamiento:',
+        defaultSetup: 'Configuración guardada',
+        emptySetups: 'No hay configuraciones de refinamiento guardadas.',
+        piece: 'Pieza',
+        loadSetup: 'Cargar',
+        updateSetup: 'Actualizar',
+        removeSetup: 'Eliminar',
+        removeSetupLabel: name => `Eliminar configuración guardada ${name}`
+    }
+};
+
+function setupText(key, ...args) {
+    const language = window.translationManager?.currentLang || 'en';
+    const value = SETUP_COPY[language === 'es' ? 'es' : 'en'][key];
+    return typeof value === 'function' ? value(...args) : value;
+}
+
+function armorPieceName(index) {
+    const language = window.translationManager?.currentLang === 'es' ? 'es' : 'en';
+    const names = language === 'es'
+        ? ['Parte superior', 'Parte inferior', 'Guantes', 'Botas']
+        : ['Top', 'Bottom', 'Gloves', 'Shoes'];
+    return names[index] || `${setupText('piece')} ${index + 1}`;
+}
+
 function t(path) {
     const keys = `system.simulator.reforge.${path}`.split('.');
     let node = data.translations;
@@ -132,6 +179,61 @@ function t(path) {
 const MAX_LV = 21;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const SAVED_REFORGE_SETUPS_COOKIE = 'rc_saved_setups';
+const CROSS_LOAD_ARMORS = new Set(['exascale', 'nebulonsuit']);
+
+export function readSavedReforgeSetups() {
+    const cookie = document.cookie.split('; ').find(part => part.startsWith(`${SAVED_REFORGE_SETUPS_COOKIE}=`));
+    if (!cookie) return [];
+    try {
+        const parsed = JSON.parse(decodeURIComponent(cookie.slice(cookie.indexOf('=') + 1)));
+        return Array.isArray(parsed)
+            ? parsed.filter(entry => entry && typeof entry.id === 'string' && typeof entry.name === 'string' && entry.setup && typeof entry.setup === 'object')
+            : [];
+    } catch (error) {
+        console.warn('Could not parse saved reforge setups.', error);
+        return [];
+    }
+}
+
+function writeSavedReforgeSetups(setups) {
+    const encoded = encodeURIComponent(JSON.stringify(setups));
+    document.cookie = `${SAVED_REFORGE_SETUPS_COOKIE}=${encoded}; path=/; max-age=31536000; SameSite=Lax`;
+}
+
+function validateReforgeSetup(setup) {
+    if (!setup || typeof setup !== 'object' || !Array.isArray(setup.pieces)) {
+        throw new Error('A reforge setup must include piece values.');
+    }
+}
+
+export function saveReforgeSetup(name, setup) {
+    const normalizedName = String(name || '').trim();
+    if (!normalizedName) throw new Error('A reforge setup name is required.');
+    validateReforgeSetup(setup);
+    const entry = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        name: normalizedName,
+        setup
+    };
+    writeSavedReforgeSetups([...readSavedReforgeSetups(), entry]);
+    return entry;
+}
+
+export function updateSavedReforgeSetup(id, setup) {
+    if (typeof id !== 'string' || !id) throw new Error('A saved reforge setup ID is required.');
+    validateReforgeSetup(setup);
+    const setups = readSavedReforgeSetups();
+    const index = setups.findIndex(entry => entry.id === id);
+    if (index < 0) throw new Error(`Saved reforge setup "${id}" was not found.`);
+    setups[index] = { ...setups[index], setup };
+    writeSavedReforgeSetups(setups);
+    return setups[index];
+}
+
+export function removeSavedReforgeSetup(id) {
+    writeSavedReforgeSetups(readSavedReforgeSetups().filter(entry => entry.id !== id));
+}
 
 // ---------- Pure calculation helpers ----------
 const emptyCost = () => ({ m1: 0, m2: 0, crystals: 0, ed: 0, clicks: 0 });
@@ -155,6 +257,10 @@ function costBetween(armorKey, from, to, startProgress = 0) {
     return cost;
 }
 
+function reforgeClicksAt(armorKey, level) {
+    return level >= MAX_LV ? 0 : ARMOR_DATA[armorKey].stages[level].clicks;
+}
+
 function addCost(target, source) {
     target.m1 += source.m1;
     target.m2 += source.m2;
@@ -170,24 +276,31 @@ function addMaterialAttempts(cost, stage, clicks, matKey) {
     cost.clicks += clicks;
 }
 
-function simulateMaterials(armorKey, startingPieces, budget) {
-    const stages = ARMOR_DATA[armorKey].stages;
+function simulateMaterials(startingPieces, budgets) {
     const cost = emptyCost();
-    const remaining = {
-        m1: budget.m1 * startingPieces.length,
-        m2: budget.m2 * startingPieces.length
-    };
-    const weeklyKey = ARMOR_DATA[armorKey].weeklyMat;
-    const otherKey = weeklyKey === 'm1' ? 'm2' : 'm1';
+    const armorKeys = [...new Set(startingPieces.map(piece => piece.armor))];
+    const pieceCounts = startingPieces.reduce((counts, piece) => {
+        counts[piece.armor] = (counts[piece.armor] || 0) + 1;
+        return counts;
+    }, {});
+    const remaining = Object.fromEntries(armorKeys.map(armorKey => {
+        const budget = budgets[armorKey] || {};
+        const count = pieceCounts[armorKey];
+        return [armorKey, {
+            m1: (Number(budget.m1) || 0) * count,
+            m2: (Number(budget.m2) || 0) * count
+        }];
+    }));
 
     const pieces = startingPieces.map(start => {
+        const stages = ARMOR_DATA[start.armor].stages;
         let level = start.level;
         let progress = start.progress;
         while (level < MAX_LV && progress >= stages[level].clicks) {
             progress -= stages[level].clicks;
             level++;
         }
-        return { level, progress, clicks: 0 };
+        return { armor: start.armor, level, progress, clicks: 0 };
     });
 
     for (let threshold = 3; threshold <= MAX_LV; threshold += 3) {
@@ -197,19 +310,24 @@ function simulateMaterials(armorKey, startingPieces, budget) {
             for (const piece of pieces) {
                 if (piece.level >= threshold) continue;
 
+                const armor = ARMOR_DATA[piece.armor];
+                const stages = armor.stages;
+                const pieceRemaining = remaining[piece.armor];
+                const weeklyKey = armor.weeklyMat;
+                const otherKey = weeklyKey === 'm1' ? 'm2' : 'm1';
                 const stage = stages[piece.level];
                 const weeklyClicks = Math.min(
                     1,
-                    Math.floor(remaining[weeklyKey] / stage[weeklyKey])
+                    Math.floor(pieceRemaining[weeklyKey] / stage[weeklyKey])
                 );
-                remaining[weeklyKey] -= weeklyClicks * stage[weeklyKey];
+                pieceRemaining[weeklyKey] -= weeklyClicks * stage[weeklyKey];
                 addMaterialAttempts(cost, stage, weeklyClicks, weeklyKey);
 
                 const otherClicks = Math.min(
                     1 - weeklyClicks,
-                    Math.floor(remaining[otherKey] / stage[otherKey])
+                    Math.floor(pieceRemaining[otherKey] / stage[otherKey])
                 );
-                remaining[otherKey] -= otherClicks * stage[otherKey];
+                pieceRemaining[otherKey] -= otherClicks * stage[otherKey];
                 addMaterialAttempts(cost, stage, otherClicks, otherKey);
 
                 if (weeklyClicks + otherClicks === 0) continue;
@@ -245,8 +363,13 @@ export function renderReforgeCalculator(container) {
         pieceCount: 1,
         differentLevels: false,
         pieceLevels: [0],
-        m1Mats: 0,
-        m2Mats: 0,
+        pieceProgress: [0],
+        pieceArmors: ['tenebrous'],
+        materialBudgets: {
+            tenebrous: { m1: 0, m2: 0 },
+            exascale: { m1: 0, m2: 0 },
+            nebulonsuit: { m1: 0, m2: 0 }
+        },
         discount: 0,
         durability: 100
     };
@@ -266,7 +389,7 @@ export function renderReforgeCalculator(container) {
                 <div class="rc-title">${t('ui.reforge')}</div>
                 <div class="rc-range">
                     <div class="rc-field">
-                        <span class="rc-label">${t('ui.from')}</span>
+                        <span class="rc-label" data-ref="startLabel">${t('ui.from')}</span>
                         <div class="rc-level-controls" data-ref="startField">
                             <select class="rc-big-select" data-ref="start" aria-label="${t('ui.from')}"></select>
                             <select class="rc-pct-select" data-ref="startProgress" aria-label="Starting level progress"></select>
@@ -279,16 +402,7 @@ export function renderReforgeCalculator(container) {
                     </div>
 
                     <div class="rc-field rc-mats-field" data-ref="matsField">
-                        <label class="rc-material-budget">
-                            <span class="rc-label" data-ref="m1Label"></span>
-                            <input type="number" min="0" step="1" class="rc-input rc-input-wide"
-                                   data-ref="m1Mats" value="0">
-                        </label>
-                        <label class="rc-material-budget">
-                            <span class="rc-label" data-ref="m2Label"></span>
-                            <input type="number" min="0" step="1" class="rc-input rc-input-wide"
-                                   data-ref="m2Mats" value="0">
-                        </label>
+                        <div class="rc-material-budgets" data-ref="materialBudgets"></div>
                     </div>
                 </div>
             </div>
@@ -328,6 +442,14 @@ export function renderReforgeCalculator(container) {
                 <input type="number" min="0" max="100" class="rc-input" data-ref="durability" value="100">
             </label>
         </div>
+        <section class="rc-saved-setups" aria-label="${setupText('savedSetups')}">
+            <div class="rc-saved-setups-heading">
+                <h3>${setupText('savedSetups')}</h3>
+                <button type="button" class="rc-save-setup" data-ref="saveSetup">${setupText('saveCurrent')}</button>
+            </div>
+            <p class="rc-save-status" data-ref="saveStatus" aria-live="polite"></p>
+            <div class="rc-saved-setups-list" data-ref="savedSetups"></div>
+        </section>
     `;
     container.appendChild(root);
 
@@ -335,86 +457,155 @@ export function renderReforgeCalculator(container) {
     const els = {
         armor: $('armor'), start: $('start'), target: $('target'),
         targetField: $('targetField'), matsField: $('matsField'),
-        startField: $('startField'),
+        materialBudgets: $('materialBudgets'),
+        startField: $('startField'), startLabel: $('startLabel'),
         startProgress: $('startProgress'),
         differentLevels: $('differentLevels'), pieceLevels: $('pieceLevels'),
-        m1Mats: $('m1Mats'), m2Mats: $('m2Mats'),
-        m1Label: $('m1Label'), m2Label: $('m2Label'),
         summary: $('summary'), results: $('results'), attempts: $('attempts'),
         discount: $('discount'), durability: $('durability'),
         icon: root.querySelector('.rc-icon-box'),
         tabs: root.querySelectorAll('.rc-tab'),
-        pieceButtons: root.querySelectorAll('.rc-piece-button')
+        pieceButtons: root.querySelectorAll('.rc-piece-button'),
+        saveSetup: $('saveSetup'),
+        saveStatus: $('saveStatus'),
+        savedSetups: $('savedSetups')
     };
 
     // ---------- Option lists ----------
     Object.entries(ARMOR_DATA).forEach(([key, a]) => els.armor.add(new Option(a.label, key)));
-    for (let i = 0; i < MAX_LV; i++) els.start.add(new Option(i, i));
+    for (let i = 0; i <= MAX_LV; i++) els.start.add(new Option(i, i));
 
     function fillTargetOptions() {
-        const highestStart = state.differentLevels
-            ? Math.max(...state.pieceLevels.slice(0, state.pieceCount))
-            : state.start;
+        const startingLevels = state.differentLevels
+            ? state.pieceLevels.slice(0, state.pieceCount)
+            : [state.start];
+        const activeLevels = startingLevels.filter(level => level < MAX_LV);
         els.target.innerHTML = '';
+        if (!activeLevels.length) {
+            state.target = MAX_LV;
+            els.target.add(new Option(MAX_LV, MAX_LV));
+            els.target.value = state.target;
+            els.target.disabled = true;
+            return;
+        }
+        els.target.disabled = false;
+        const highestStart = Math.max(...activeLevels);
         for (let i = highestStart + 1; i <= MAX_LV; i++) els.target.add(new Option(i, i));
         state.target = clamp(state.target, highestStart + 1, MAX_LV);
         els.target.value = state.target;
     }
 
     function fillProgressOptions() {
-        const maxClicks = ARMOR_DATA[state.armor].stages[state.start].clicks;
+        const maxClicks = reforgeClicksAt(state.armor, state.start);
         els.startProgress.innerHTML = '';
         for (let progressed = 0; progressed <= maxClicks; progressed++) {
-            const pct = (progressed / maxClicks) * 100;
+            const pct = maxClicks ? (progressed / maxClicks) * 100 : 0;
             const digits = pct < 10 ? 2 : 1;
             const label = `${Number(pct.toFixed(digits))}%`;
-            els.startProgress.add(new Option(label, progressed));
+            els.startProgress.add(new Option(maxClicks ? label : '0%', progressed));
         }
         state.startProgress = clamp(state.startProgress, 0, maxClicks);
         els.startProgress.value = state.startProgress;
+        els.startProgress.disabled = maxClicks === 0;
     }
 
     function fillPieceLevelOptions() {
-        state.pieceLevels = Array.from({ length: state.pieceCount }, (_, index) =>
-            clamp(state.pieceLevels[index] ?? state.start, 0, MAX_LV - 1)
+        state.pieceArmors = Array.from({ length: state.pieceCount }, (_, index) =>
+            state.armor === 'nebulonsuit'
+                ? (CROSS_LOAD_ARMORS.has(state.pieceArmors[index]) ? state.pieceArmors[index] : state.armor)
+                : state.armor
         );
+        state.pieceLevels = Array.from({ length: state.pieceCount }, (_, index) =>
+            clamp(state.pieceLevels[index] ?? state.start, 0, MAX_LV)
+        );
+        state.pieceProgress = Array.from({ length: state.pieceCount }, (_, index) => {
+            const maxProgress = reforgeClicksAt(state.pieceArmors[index], state.pieceLevels[index]);
+            return clamp(state.pieceProgress[index] ?? 0, 0, maxProgress);
+        });
         els.pieceLevels.replaceChildren();
 
         state.pieceLevels.forEach((level, index) => {
-            const label = document.createElement('label');
-            label.className = 'rc-piece-level';
+            const piece = document.createElement('div');
+            piece.className = 'rc-piece-level';
 
             const caption = document.createElement('span');
-            caption.textContent = `Piece ${index + 1}`;
+            caption.textContent = armorPieceName(index);
+            piece.appendChild(caption);
+
+            if (state.pieceCount > 1 && state.armor === 'nebulonsuit') {
+                const armorSelect = document.createElement('select');
+                armorSelect.className = 'rc-piece-armor-select';
+                armorSelect.setAttribute('aria-label', `${armorPieceName(index)} armor type`);
+                for (const armorKey of CROSS_LOAD_ARMORS) {
+                    armorSelect.add(new Option(ARMOR_DATA[armorKey].label, armorKey));
+                }
+                armorSelect.value = state.pieceArmors[index];
+                armorSelect.addEventListener('change', event => {
+                    state.pieceArmors[index] = event.target.value;
+                    updateMaterialBudgetInputs();
+                    calculate();
+                });
+                piece.appendChild(armorSelect);
+            }
+
+            if (!state.differentLevels) {
+                els.pieceLevels.appendChild(piece);
+                return;
+            }
 
             const select = document.createElement('select');
             select.className = 'rc-big-select';
             select.dataset.pieceIndex = String(index);
-            select.setAttribute('aria-label', `Piece ${index + 1} starting reforge level`);
+            select.setAttribute('aria-label', `${armorPieceName(index)} starting reforge level`);
             for (let lv = 0; lv < MAX_LV; lv++) {
                 select.add(new Option(lv, lv));
             }
+            select.add(new Option(MAX_LV, MAX_LV));
             select.value = level;
             select.addEventListener('change', event => {
                 state.pieceLevels[index] = parseInt(event.target.value, 10);
+                state.pieceProgress[index] = 0;
+                fillPieceLevelOptions();
                 fillTargetOptions();
                 calculate();
             });
 
-            label.append(caption, select);
-            els.pieceLevels.appendChild(label);
+            const progressSelect = document.createElement('select');
+            progressSelect.className = 'rc-pct-select';
+            progressSelect.setAttribute('aria-label', `${armorPieceName(index)} starting level progress`);
+            const maxClicks = reforgeClicksAt(state.pieceArmors[index], level);
+            for (let progressed = 0; progressed <= maxClicks; progressed++) {
+                const pct = maxClicks ? (progressed / maxClicks) * 100 : 0;
+                const digits = pct < 10 ? 2 : 1;
+                progressSelect.add(new Option(maxClicks ? `${Number(pct.toFixed(digits))}%` : '0%', progressed));
+            }
+            progressSelect.value = state.pieceProgress[index];
+            progressSelect.disabled = maxClicks === 0;
+            progressSelect.addEventListener('change', event => {
+                state.pieceProgress[index] = parseInt(event.target.value, 10);
+                calculate();
+            });
+
+            piece.append(select, progressSelect);
+            els.pieceLevels.appendChild(piece);
         });
     }
 
     function updatePieceLevelVisibility() {
         els.startField.style.display = state.differentLevels ? 'none' : '';
-        els.pieceLevels.hidden = !state.differentLevels;
+        const canChoosePieceArmor = state.pieceCount > 1 && state.armor === 'nebulonsuit';
+        els.pieceLevels.hidden = !state.differentLevels && !canChoosePieceArmor;
     }
 
     function getStartingPieces() {
         return state.differentLevels
-            ? state.pieceLevels.slice(0, state.pieceCount).map(level => ({ level, progress: 0 }))
-            : Array.from({ length: state.pieceCount }, () => ({
+            ? state.pieceLevels.slice(0, state.pieceCount).map((level, index) => ({
+                armor: state.pieceArmors[index],
+                level,
+                progress: state.pieceProgress[index] ?? 0
+            }))
+            : Array.from({ length: state.pieceCount }, (_, index) => ({
+                armor: state.pieceArmors[index] || state.armor,
                 level: state.start,
                 progress: state.startProgress
             }));
@@ -422,20 +613,20 @@ export function renderReforgeCalculator(container) {
 
     function groupPieceResults(pieces) {
         const groups = new Map();
+        const mixedArmors = new Set(pieces.map(piece => piece.armor)).size > 1;
         pieces.forEach((piece, index) => {
-            const pct = piece.progress && ARMOR_DATA[state.armor].stages[piece.level]
-                ? (piece.progress / ARMOR_DATA[state.armor].stages[piece.level].clicks) * 100
+            const pct = piece.progress && ARMOR_DATA[piece.armor].stages[piece.level]
+                ? (piece.progress / ARMOR_DATA[piece.armor].stages[piece.level].clicks) * 100
                 : 0;
-            const key = `${piece.level}:${pct.toFixed(1)}`;
-            const group = groups.get(key) || { level: piece.level, pct, indexes: [] };
+            const key = `${piece.armor}:${piece.level}:${pct.toFixed(1)}`;
+            const group = groups.get(key) || { armor: piece.armor, level: piece.level, pct, indexes: [] };
             group.indexes.push(index + 1);
             groups.set(key, group);
         });
 
         return Array.from(groups.values()).map(group => {
-            const pieceLabel = group.indexes.length === 1
-                ? `Piece ${group.indexes[0]}`
-                : `Pieces ${group.indexes.join(', ')}`;
+            const typeLabel = mixedArmors ? ` (${ARMOR_DATA[group.armor].label})` : '';
+            const pieceLabel = group.indexes.map(index => armorPieceName(index - 1)).join(', ') + typeLabel;
             const progressLabel = group.pct > 0
                 ? ` + ${group.pct.toFixed(1)}% → ${group.level + 1}`
                 : '';
@@ -443,12 +634,42 @@ export function renderReforgeCalculator(container) {
         }).join('<br>');
     }
 
-    function updateMaterialLabels() {
-        const a = ARMOR_DATA[state.armor];
-        els.m1Label.textContent = a.mat1.label;
-        els.m2Label.textContent = a.mat2.label;
-        els.m1Mats.setAttribute('aria-label', a.mat1.label);
-        els.m2Mats.setAttribute('aria-label', a.mat2.label);
+    function updateMaterialBudgetInputs() {
+        const armorKeys = [...new Set(getStartingPieces().map(piece => piece.armor))];
+        els.materialBudgets.replaceChildren();
+        armorKeys.forEach(armorKey => {
+            const armor = ARMOR_DATA[armorKey];
+            const budget = state.materialBudgets[armorKey];
+            const group = document.createElement('div');
+            group.className = 'rc-material-budget-group';
+            const heading = document.createElement('span');
+            heading.className = 'rc-material-budget-title';
+            heading.textContent = armor.label;
+            group.appendChild(heading);
+
+            [['m1', armor.mat1], ['m2', armor.mat2]].forEach(([key, material]) => {
+                const label = document.createElement('label');
+                label.className = 'rc-material-budget';
+                const text = document.createElement('span');
+                text.className = 'rc-label';
+                text.textContent = material.label;
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.min = '0';
+                input.step = '1';
+                input.className = 'rc-input rc-input-wide';
+                input.value = budget[key];
+                input.setAttribute('aria-label', `${material.label} available per piece`);
+                input.addEventListener('focus', () => input.select());
+                input.addEventListener('input', event => {
+                    budget[key] = Math.max(0, parseInt(event.target.value, 10) || 0);
+                    calculate();
+                });
+                label.append(text, input);
+                group.appendChild(label);
+            });
+            els.materialBudgets.appendChild(group);
+        });
     }
 
     function updateIcon() {
@@ -488,7 +709,6 @@ export function renderReforgeCalculator(container) {
 
     // ---------- Calculation + render ----------
     function calculate() {
-        const a = ARMOR_DATA[state.armor];
         let cost;
         let summary = '';
         let materialsHtml = '';
@@ -496,9 +716,12 @@ export function renderReforgeCalculator(container) {
 
         if (state.mode === 'target') {
             cost = emptyCost();
-            getStartingPieces().forEach(start => {
+            const startingPieces = getStartingPieces();
+            const materialCosts = {};
+            startingPieces.forEach(start => {
+                if (start.level >= MAX_LV) return;
                 const pieceCost = costBetween(
-                    state.armor,
+                    start.armor,
                     start.level,
                     state.target,
                     start.progress
@@ -507,13 +730,26 @@ export function renderReforgeCalculator(container) {
                     cost,
                     pieceCost
                 );
+                materialCosts[start.armor] ||= emptyCost();
+                addCost(materialCosts[start.armor], pieceCost);
                 pieceClickCounts.push(pieceCost.clicks);
             });
+            materialsHtml = Object.entries(materialCosts).map(([armorKey, armorCost]) => {
+                const armor = ARMOR_DATA[armorKey];
+                return `
+                    <div class="rc-material-cost-group">
+                        <span class="rc-material-budget-title">${armor.label}</span>
+                        <div class="rc-material-cost-options">
+                            ${item(armor.mat1.icon, armorCost.m1)}
+                            <div class="rc-res-or">${t('ui.or')}</div>
+                            ${item(armor.mat2.icon, armorCost.m2, true)}
+                        </div>
+                    </div>`;
+            }).join('');
         } else {
             const sim = simulateMaterials(
-                state.armor,
                 getStartingPieces(),
-                { m1: state.m1Mats, m2: state.m2Mats }
+                state.materialBudgets
             );
             cost = sim.cost;
             pieceClickCounts = sim.pieces.map(piece => piece.clicks);
@@ -521,8 +757,11 @@ export function renderReforgeCalculator(container) {
             if (sim.pieces.every(piece => piece.level >= MAX_LV)) {
                 summary += `<br><span class="rc-pct">${t('ui.max')}</span>`;
             }
-            if (sim.remaining.m1 > 0) materialsHtml += remainingItem(a.mat1, sim.remaining.m1);
-            if (sim.remaining.m2 > 0) materialsHtml += remainingItem(a.mat2, sim.remaining.m2);
+            Object.entries(sim.remaining).forEach(([armorKey, remaining]) => {
+                const armor = ARMOR_DATA[armorKey];
+                if (remaining.m1 > 0) materialsHtml += remainingItem(armor.mat1, remaining.m1);
+                if (remaining.m2 > 0) materialsHtml += remainingItem(armor.mat2, remaining.m2);
+            });
         }
 
         const ed = Math.floor(cost.ed * (1 - state.discount / 100));
@@ -533,16 +772,6 @@ export function renderReforgeCalculator(container) {
 
         els.summary.innerHTML = summary;
         els.summary.style.display = summary ? '' : 'none';
-
-        // Build the materials section dynamically based on mode
-        if (state.mode === 'target') {
-            // Target Mode: Show both materials side by side with the "or" divider
-            materialsHtml = `
-                ${item(a.mat1.icon, cost.m1)}
-                <div class="rc-res-or">${t('ui.or')}</div>
-                ${item(a.mat2.icon, cost.m2, true)}
-            `;
-        }
 
         // Append materials and the rest of the stats
         els.results.innerHTML = `
@@ -561,6 +790,7 @@ export function renderReforgeCalculator(container) {
         
         // Hide target input if in mats mode
         els.targetField.style.display = state.mode === 'target' ? '' : 'none';
+        els.startLabel.hidden = state.mode === 'mats' || state.differentLevels;
         updatePieceLevelVisibility();
         
         // Show material inputs only in materials mode.
@@ -571,13 +801,12 @@ export function renderReforgeCalculator(container) {
     els.armor.addEventListener('change', e => {
         state.armor = e.target.value;
         state.startProgress = 0;
-        state.m1Mats = 0;
-        state.m2Mats = 0;
-        els.m1Mats.value = 0;
-        els.m2Mats.value = 0;
+        state.pieceArmors = Array(state.pieceCount).fill(state.armor);
         updateIcon();
         fillProgressOptions();
-        updateMaterialLabels();
+        fillPieceLevelOptions();
+        updateMaterialBudgetInputs();
+        updatePieceLevelVisibility();
         calculate();
     });
 
@@ -595,6 +824,8 @@ export function renderReforgeCalculator(container) {
             pieceButton.setAttribute('aria-pressed', String(isActive));
         });
         fillPieceLevelOptions();
+        updateMaterialBudgetInputs();
+        updatePieceLevelVisibility();
         fillTargetOptions();
         calculate();
     }));
@@ -612,6 +843,7 @@ export function renderReforgeCalculator(container) {
         state.start = parseInt(e.target.value, 10);
         state.startProgress = 0;
         state.pieceLevels = Array(state.pieceCount).fill(state.start);
+        state.pieceProgress = Array(state.pieceCount).fill(0);
         fillTargetOptions();
         fillProgressOptions();
         fillPieceLevelOptions();
@@ -628,16 +860,6 @@ export function renderReforgeCalculator(container) {
         calculate();
     });
 
-    els.m1Mats.addEventListener('input', e => {
-        state.m1Mats = Math.max(0, parseInt(e.target.value, 10) || 0);
-        calculate();
-    });
-
-    els.m2Mats.addEventListener('input', e => {
-        state.m2Mats = Math.max(0, parseInt(e.target.value, 10) || 0);
-        calculate();
-    });
-
     els.discount.addEventListener('input', e => {
         state.discount = clamp(parseInt(e.target.value, 10) || 0, 0, 10);
         calculate();
@@ -651,15 +873,253 @@ export function renderReforgeCalculator(container) {
     root.querySelectorAll('.rc-input').forEach(inp =>
         inp.addEventListener('focus', () => inp.select()));
 
+    function currentSetupSnapshot() {
+        const pieces = getStartingPieces().map(piece => {
+            const clicks = reforgeClicksAt(piece.armor, piece.level);
+            return {
+                armor: piece.armor,
+                level: piece.level,
+                progress: piece.progress,
+                percent: clicks ? Number(((piece.progress / clicks) * 100).toFixed(1)) : 0
+            };
+        });
+        return {
+            armor: state.armor,
+            mode: state.mode,
+            start: state.start,
+            target: state.target,
+            startProgress: state.startProgress,
+            pieceCount: state.pieceCount,
+            differentLevels: state.differentLevels,
+            pieces,
+            materialBudgets: JSON.parse(JSON.stringify(state.materialBudgets)),
+            m1Mats: state.materialBudgets[state.armor].m1,
+            m2Mats: state.materialBudgets[state.armor].m2,
+            discount: state.discount,
+            durability: state.durability
+        };
+    }
+
+    function loadSetup(setup) {
+        if (!Object.prototype.hasOwnProperty.call(ARMOR_DATA, setup.armor)) return;
+        const loadedPieces = Array.isArray(setup.pieces) ? setup.pieces.slice(0, 4) : [];
+        const pieceCount = clamp(Number(setup.pieceCount) || loadedPieces.length || 1, 1, 4);
+        const canLoadAcrossArmors = state.armor === 'nebulonsuit' && CROSS_LOAD_ARMORS.has(setup.armor);
+        const targetArmor = canLoadAcrossArmors ? state.armor : setup.armor;
+        const hasPieceArmors = loadedPieces.some(piece => Object.prototype.hasOwnProperty.call(ARMOR_DATA, piece.armor));
+        const sourceArmorFor = piece => Object.prototype.hasOwnProperty.call(ARMOR_DATA, piece.armor)
+            ? piece.armor
+            : setup.armor;
+        const pieceProgressRatio = (piece, level, sourceArmor) => {
+            if (level >= MAX_LV) return 0;
+            if (piece.percent !== undefined && piece.percent !== null && Number.isFinite(Number(piece.percent))) {
+                return clamp(Number(piece.percent), 0, 100) / 100;
+            }
+            const sourceClicks = reforgeClicksAt(sourceArmor, level);
+            const sourceProgress = Number(piece.progress);
+            return Number.isFinite(sourceProgress)
+                ? clamp(sourceProgress, 0, sourceClicks) / sourceClicks
+                : 0;
+        };
+        state.armor = targetArmor;
+        state.mode = setup.mode === 'mats' ? 'mats' : 'target';
+        state.pieceCount = pieceCount;
+        state.differentLevels = typeof setup.differentLevels === 'boolean'
+            ? setup.differentLevels
+            : loadedPieces.length > 1;
+        state.pieceArmors = Array.from({ length: pieceCount }, (_, index) => {
+            const piece = loadedPieces[index] || {};
+            const savedArmor = sourceArmorFor(piece);
+            if (targetArmor !== 'nebulonsuit') return targetArmor;
+            if (hasPieceArmors) return CROSS_LOAD_ARMORS.has(savedArmor) ? savedArmor : targetArmor;
+            return targetArmor;
+        });
+        state.pieceLevels = Array.from({ length: pieceCount }, (_, index) =>
+            clamp(Number(loadedPieces[index]?.level) || 0, 0, MAX_LV)
+        );
+        state.pieceProgress = state.pieceLevels.map((level, index) => {
+            const piece = loadedPieces[index] || {};
+            const sourceArmor = sourceArmorFor(piece);
+            const targetPieceArmor = state.pieceArmors[index];
+            const maxProgress = reforgeClicksAt(targetPieceArmor, level);
+            const convertsArmor = sourceArmor !== targetPieceArmor &&
+                CROSS_LOAD_ARMORS.has(sourceArmor) && CROSS_LOAD_ARMORS.has(targetPieceArmor);
+            if (convertsArmor) {
+                return Math.round(pieceProgressRatio(piece, level, sourceArmor) * maxProgress);
+            }
+            if (piece.progress !== undefined && piece.progress !== null && Number.isFinite(Number(piece.progress))) {
+                return clamp(Number(piece.progress), 0, maxProgress);
+            }
+            return Math.round(pieceProgressRatio(piece, level, sourceArmor) * maxProgress);
+        });
+        const savedStart = Number(setup.start);
+        state.start = clamp(Number.isFinite(savedStart) ? savedStart : state.pieceLevels[0], 0, MAX_LV);
+        const savedStartProgress = Number(setup.startProgress);
+        const startPiece = loadedPieces[0] || {};
+        const startSourceArmor = sourceArmorFor(startPiece);
+        const startTargetArmor = state.pieceArmors[0] || targetArmor;
+        const startMaxProgress = reforgeClicksAt(startTargetArmor, state.start);
+        const convertsStartArmor = startSourceArmor !== startTargetArmor &&
+            CROSS_LOAD_ARMORS.has(startSourceArmor) && CROSS_LOAD_ARMORS.has(startTargetArmor);
+        if (convertsStartArmor) {
+            const sourceClicks = reforgeClicksAt(startSourceArmor, state.start);
+            const progressRatio = loadedPieces.length
+                ? pieceProgressRatio(startPiece, state.start, startSourceArmor)
+                : Number.isFinite(savedStartProgress)
+                    ? (sourceClicks ? clamp(savedStartProgress, 0, sourceClicks) / sourceClicks : 0)
+                    : 0;
+            state.startProgress = Math.round(progressRatio * startMaxProgress);
+        } else {
+            state.startProgress = clamp(
+                Number.isFinite(savedStartProgress) ? savedStartProgress : 0,
+                0,
+                startMaxProgress
+            );
+        }
+        const savedTarget = Number(setup.target);
+        state.target = clamp(Number.isFinite(savedTarget) ? savedTarget : MAX_LV, 1, MAX_LV);
+        const defaults = {
+            tenebrous: { m1: 0, m2: 0 },
+            exascale: { m1: 0, m2: 0 },
+            nebulonsuit: { m1: 0, m2: 0 }
+        };
+        Object.keys(defaults).forEach(armorKey => {
+            const savedBudget = setup.materialBudgets?.[armorKey] || {};
+            defaults[armorKey] = {
+                m1: Math.max(0, Number(savedBudget.m1) || 0),
+                m2: Math.max(0, Number(savedBudget.m2) || 0)
+            };
+        });
+        if (!setup.materialBudgets) {
+            defaults[setup.armor] = {
+                m1: Math.max(0, Number(setup.m1Mats) || 0),
+                m2: Math.max(0, Number(setup.m2Mats) || 0)
+            };
+        }
+        state.materialBudgets = defaults;
+        const savedDiscount = Number(setup.discount);
+        state.discount = clamp(Number.isFinite(savedDiscount) ? savedDiscount : 0, 0, 10);
+        const savedDurability = Number(setup.durability);
+        state.durability = clamp(Number.isFinite(savedDurability) ? savedDurability : 100, 0, 100);
+        els.armor.value = state.armor;
+        els.start.value = state.start;
+        els.discount.value = state.discount;
+        els.durability.value = state.durability;
+        els.differentLevels.checked = state.differentLevels;
+        els.pieceButtons.forEach(button => {
+            const active = Number(button.dataset.pieceCount) === state.pieceCount;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
+        });
+        fillProgressOptions();
+        fillPieceLevelOptions();
+        updateMaterialBudgetInputs();
+        fillTargetOptions();
+        els.startProgress.value = state.startProgress;
+        updateIcon();
+        refreshMode();
+        calculate();
+        els.saveStatus.textContent = setupText('setupLoaded');
+    }
+
+    function savedPiecesSummary(setup) {
+        if (!Array.isArray(setup.pieces) || !setup.pieces.length) return '';
+        const pieceArmors = setup.pieces.map(piece =>
+            Object.prototype.hasOwnProperty.call(ARMOR_DATA, piece.armor) ? piece.armor : setup.armor
+        );
+        const mixedArmors = new Set(pieceArmors).size > 1;
+        return setup.pieces.map((piece, index) => {
+            const level = Number(piece.level);
+            const levelText = Number.isFinite(level) ? `R${level}` : 'R—';
+            let percent = Number(piece.percent);
+            if (!Number.isFinite(percent)) {
+                const progress = Number(piece.progress);
+                const armor = ARMOR_DATA[pieceArmors[index]];
+                if (Number.isFinite(progress) && armor && Number.isFinite(level)) {
+                    const clicks = armor.stages[level]?.clicks;
+                    percent = clicks ? (progress / clicks) * 100 : NaN;
+                }
+            }
+            const progressText = Number.isFinite(percent) ? ` - ${Number(percent.toFixed(1))}%` : '';
+            const armorText = mixedArmors ? ` (${ARMOR_DATA[pieceArmors[index]].label})` : '';
+            return `${armorPieceName(index)}${armorText}: ${levelText}${progressText}`;
+        }).join(' - ');
+    }
+
+    function renderSavedSetups() {
+        els.savedSetups.replaceChildren();
+        const setups = readSavedReforgeSetups();
+        if (!setups.length) {
+            const empty = document.createElement('p');
+            empty.textContent = setupText('emptySetups');
+            els.savedSetups.appendChild(empty);
+            return;
+        }
+        setups.forEach(entry => {
+            const row = document.createElement('div');
+            row.className = 'rc-saved-setup';
+            const info = document.createElement('div');
+            info.className = 'rc-saved-setup-info';
+            const name = document.createElement('strong');
+            name.textContent = entry.name;
+            const armor = document.createElement('span');
+            const pieceArmors = new Set((entry.setup.pieces || []).map(piece =>
+                Object.prototype.hasOwnProperty.call(ARMOR_DATA, piece.armor) ? piece.armor : entry.setup.armor
+            ));
+            armor.textContent = pieceArmors.size > 1
+                ? [...pieceArmors].map(armorKey => ARMOR_DATA[armorKey].label).join(' + ')
+                : ARMOR_DATA[entry.setup.armor]?.label || entry.setup.armor || '';
+            info.append(name, armor);
+            const pieces = document.createElement('p');
+            pieces.className = 'rc-saved-setup-pieces';
+            pieces.textContent = savedPiecesSummary(entry.setup);
+            const actions = document.createElement('div');
+            actions.className = 'rc-saved-setup-actions';
+            const load = document.createElement('button');
+            load.type = 'button';
+            load.textContent = setupText('loadSetup');
+            load.addEventListener('click', () => loadSetup(entry.setup));
+            const update = document.createElement('button');
+            update.type = 'button';
+            update.textContent = setupText('updateSetup');
+            update.addEventListener('click', () => {
+                updateSavedReforgeSetup(entry.id, currentSetupSnapshot());
+                els.saveStatus.textContent = setupText('setupUpdated');
+                renderSavedSetups();
+            });
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.textContent = setupText('removeSetup');
+            remove.setAttribute('aria-label', setupText('removeSetupLabel', entry.name));
+            remove.addEventListener('click', () => {
+                removeSavedReforgeSetup(entry.id);
+                renderSavedSetups();
+            });
+            actions.append(load, update, remove);
+            row.append(info, pieces, actions);
+            els.savedSetups.appendChild(row);
+        });
+    }
+
+    els.saveSetup.addEventListener('click', () => {
+        const name = window.prompt(setupText('setupPrompt'), setupText('defaultSetup'));
+        if (!name?.trim()) return;
+        saveReforgeSetup(name, currentSetupSnapshot());
+        els.saveStatus.textContent = setupText('setupSaved');
+        renderSavedSetups();
+    });
+
     // ---------- Init ----------
     els.start.value = state.start;
     fillTargetOptions();
     fillProgressOptions();
     fillPieceLevelOptions();
-    updateMaterialLabels();
+    updateMaterialBudgetInputs();
+    updatePieceLevelVisibility();
     updateIcon();
     refreshMode();
     calculate();
+    renderSavedSetups();
 
     return root;
 }

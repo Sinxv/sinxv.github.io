@@ -309,6 +309,16 @@ nav#main-nav-mobile .settings-icon {
 .hamburger-nav {
   padding-top: 70px;
 }
+nav#main-nav-mobile .progression-checklist-mobile {
+  display: grid;
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 1003;
+}
+.hamburger-nav.settings-open .progression-checklist-mobile {
+  display: none;
+}
 /* Animated settings menu for mobile hamburger nav */
 /* Animación de salida para los elementos del menú hamburguesa */
 .hamburger-nav.menu-slide-out a,

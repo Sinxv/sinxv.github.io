@@ -750,11 +750,11 @@ export const data = {
                 br: "Ver calculadoras"
             },
             update_title: {
-                en: "Hedgyhelper v2.0.3",
-                es: "Hedgyhelper v2.0.3",
-                kr: "Hedgyhelper v2.0.3",
-                jp: "Hedgyhelper v2.0.3",
-                br: "Hedgyhelper v2.0.3"
+                en: "Hedgyhelper v2.1",
+                es: "Hedgyhelper v2.1",
+                kr: "Hedgyhelper v2.1",
+                jp: "Hedgyhelper v2.1",
+                br: "Hedgyhelper v2.1"
             },
             update_date: {
                 en: "December 28, 2026",
@@ -772,10 +772,7 @@ export const data = {
             },
             update_content: {
                 en: [
-                    "Fixed issues with the Game Progression's TOC (List of Content).",
-                    "Improved UDW Stat Calculator.",
-                    "Added TOC to Raid Guides.",
-                    "Dec 29, 2026 Hotfix: Fixed TOC on Raid Guides breaking mobile display, and menu button not working on mobile... (sigh)"
+                    "Too many things, so i won't list them here. Check the changelog in Elsword Official Discord's Hedgyhelper Forum for details."
                 ],
                 es: [
                     "Se mejoró la legibilidad del modo claro en la navegación, la progresión y las misiones.",
@@ -1388,9 +1385,9 @@ export const data = {
                         },
                         table: {
                             titleKey: 'stage3.table_headers.arti_equip_headers.add_effect',
-                            labelColumnKey: 'stat',
                             columns: [
-                                { key: 'stat',    labelKey: 'stage3.table_headers.arti_equip_headers.piece' },
+                                { key: 'piece',    labelKey: 'stage3.table_headers.arti_equip_headers.piece' },
+                                { key: 'stat',   labelKey: 'Stat' },
                                 { key: 'value',   labelKey: 'Value' }
                             ],
                             rowHeaders: [
@@ -1400,32 +1397,32 @@ export const data = {
                                 { rowKey: 'ring', labelKey: 'stage3.table_headers.arti_equip_headers.ring', rowspan: 9 }
                             ],
                             rows: [
-                                { labelKey: 'stage3.stats.artifact_s1ms', value: '3% - 8%' },
-                                { labelKey: 'stage3.stats.artifact_s2ms', value: '3% - 8%' },
-                                { labelKey: 'stage3.stats.artifact_amsd', value: '[2 x Growth Stage]%' },
-                                { labelKey: 'stage3.stats.artifact_hasd', value: '5% - 10%' },
-                                { labelKey: 'stage3.stats.artifact_crit', value: '8% - 12%', goodStat: true },
-                                { labelKey: 'stage3.stats.artifact_maxi', value: '8% - 12%', goodStat: true },
-                                { labelKey: 'stage3.stats.artifact_s2ms', value: '3% - 8%' },
-                                { labelKey: 'stage3.stats.artifact_s3ms', value: '3% - 8%' },
-                                { labelKey: 'stage3.stats.artifact_amsd', value: '[2 x Growth Stage]%' },
-                                { labelKey: 'stage3.stats.artifact_hasd', value: '5% - 10%' },
-                                { labelKey: 'stage3.stats.artifact_maxhp', value: '8% - 12%', goodStat: true },
-                                { labelKey: 'stage3.stats.dmg_red', value: '8% - 12%', goodStat: true },
-                                { labelKey: 'stage3.stats.artifact_s3ms', value: '3% - 8%' },
-                                { labelKey: 'stage3.stats.artifact_s4ms', value: '3% - 8%' },
-                                { labelKey: 'stage3.stats.artifact_amsd', value: '[2 x Growth Stage]%' },
-                                { labelKey: 'stage3.stats.artifact_hasd', value: '5% - 10%' },
-                                { labelKey: 'stage3.stats.artifact_cmscdr', value: '3% - 8%' },
-                                { labelKey: 'stage3.stats.artifact_cmsmpr', value: '3% - 8%' },
-                                { labelKey: 'stage3.stats.artifact_s1ms', value: '1% - 4%' },
-                                { labelKey: 'stage3.stats.artifact_s2ms', value: '1% - 4%' },
-                                { labelKey: 'stage3.stats.artifact_s3ms', value: '1% - 4%' },
-                                { labelKey: 'stage3.stats.artifact_s4ms', value: '1% - 4%' },
-                                { labelKey: 'stage3.stats.artifact_amsdefign', value: '2% - 5%' },
-                                { labelKey: 'stage3.stats.artifact_cdmg', value: '2% - 5%', goodStat: true },
-                                { labelKey: 'stage3.stats.artifact_elementres', value: '30 / 35 / 40 / 45 / 50' },
-                                { labelKey: 'stage3.stats.artifact_adapt', value: '1%', hidden: true }
+                                { stat: 'stage3.stats.artifact_s1ms', value: '3% - 8%' },
+                                { stat: 'stage3.stats.artifact_s2ms', value: '3% - 8%' },
+                                { stat: 'stage3.stats.artifact_amsd', value: '[2 x Growth Stage]%' },
+                                { stat: 'stage3.stats.artifact_hasd', value: '5% - 10%' },
+                                { stat: 'stage3.stats.artifact_crit', value: '8% - 12%', goodStat: true },
+                                { stat: 'stage3.stats.artifact_maxi', value: '8% - 12%', goodStat: true },
+                                { stat: 'stage3.stats.artifact_s2ms', value: '3% - 8%' },
+                                { stat: 'stage3.stats.artifact_s3ms', value: '3% - 8%' },
+                                { stat: 'stage3.stats.artifact_amsd', value: '[2 x Growth Stage]%' },
+                                { stat: 'stage3.stats.artifact_hasd', value: '5% - 10%' },
+                                { stat: 'stage3.stats.artifact_maxhp', value: '8% - 12%', goodStat: true },
+                                { stat: 'stage3.stats.dmg_red', value: '8% - 12%', goodStat: true },
+                                { stat: 'stage3.stats.artifact_s3ms', value: '3% - 8%' },
+                                { stat: 'stage3.stats.artifact_s4ms', value: '3% - 8%' },
+                                { stat: 'stage3.stats.artifact_amsd', value: '[2 x Growth Stage]%' },
+                                { stat: 'stage3.stats.artifact_hasd', value: '5% - 10%' },
+                                { stat: 'stage3.stats.artifact_cmscdr', value: '3% - 8%' },
+                                { stat: 'stage3.stats.artifact_cmsmpr', value: '3% - 8%' },
+                                { stat: 'stage3.stats.artifact_s1ms', value: '1% - 4%' },
+                                { stat: 'stage3.stats.artifact_s2ms', value: '1% - 4%' },
+                                { stat: 'stage3.stats.artifact_s3ms', value: '1% - 4%' },
+                                { stat: 'stage3.stats.artifact_s4ms', value: '1% - 4%' },
+                                { stat: 'stage3.stats.artifact_amsdefign', value: '2% - 5%' },
+                                { stat: 'stage3.stats.artifact_cdmg', value: '2% - 5%', goodStat: true },
+                                { stat: 'stage3.stats.artifact_elementres', value: '30 / 35 / 40 / 45 / 50' },
+                                { stat: 'stage3.stats.artifact_adapt', value: '1%', hidden: true }
                             ]
                         }
                     },
@@ -1466,9 +1463,9 @@ export const data = {
                         },
                         table: {
                             titleKey: 'stage3.table_headers.hp_headers.hptitle',
-                            labelColumnKey: 'stat',
                             columns: [
-                                { key: 'stat',    labelKey: 'stage3.table_headers.hp_headers.rows' },
+                                { key: 'line',    labelKey: 'stage3.table_headers.hp_headers.rows' },
+                                { key: 'stat',   labelKey: 'Stat' },
                                 { key: 'value',   labelKey: 'Value' }
                             ],
                             rowHeaders: [
@@ -1477,20 +1474,20 @@ export const data = {
                                 { rowKey: 'row3', labelKey: 'stage3.table_headers.hp_headers.row3', rowspan: 9 }
                             ],
                             rows: [
-                                { labelKey: 'stage3.stats.artifact_amsd', value: '5% - 15%', goodStat: true },
-                                { labelKey: 'stage3.stats.artifact_cmsd', value: '5% - 15%' },
-                                { labelKey: 'stage3.stats.artifact_amscdr', value: '6% / 8% / 10% / 12% / 14% / 16% / 18% / 20%', goodStat: true },
-                                { labelKey: 'stage3.stats.artifact_cmscdr', value: '6% / 8% / 10% / 12% / 14% / 16% / 18% / 20%' },
-                                { labelKey: 'stage3.stats.artifact_ams_size', value: '6% / 8% / 10% / 12% / 14% / 16% / 18% / 20%' },
-                                { labelKey: 'stage3.stats.artifact_cms_size', value: '6% / 8% / 10% / 12% / 14% / 16% / 18% / 20%' },
-                                { labelKey: 'stage3.stats.artifact_phys', value: '100 / 200 / 300 / 400 / 500 / 600' },
-                                { labelKey: 'stage3.stats.artifact_mag', value: '100 / 200 / 300 / 400 / 500 / 600' },
-                                { labelKey: 'stage3.stats.artifact_cdmg', value: '1% - 5%' },
-                                { labelKey: 'stage3.stats.artifact_bdmg', value: '1% - 15%', goodStat: true },
-                                { labelKey: 'stage3.stats.artifact_adapt', value: '1% - 3%' },
-                                { labelKey: 'stage3.stats.artifact_aspd', value: '1% - 8%' },
-                                { labelKey: 'stage3.stats.artifact_mspd', value: '1% - 12%' },
-                                { labelKey: 'stage3.stats.artifact_ma_exp', value: '10% / 12% / 14% / 16% / 18% / 20% / 22% / 24% / 26% / 28% / 30%' }
+                                { stat: 'stage3.stats.artifact_amsd', value: '5% - 15%', goodStat: true },
+                                { stat: 'stage3.stats.artifact_cmsd', value: '5% - 15%' },
+                                { stat: 'stage3.stats.artifact_amscdr', value: '6% / 8% / 10% / 12% / 14% / 16% / 18% / 20%', goodStat: true },
+                                { stat: 'stage3.stats.artifact_cmscdr', value: '6% / 8% / 10% / 12% / 14% / 16% / 18% / 20%' },
+                                { stat: 'stage3.stats.artifact_ams_size', value: '6% / 8% / 10% / 12% / 14% / 16% / 18% / 20%' },
+                                { stat: 'stage3.stats.artifact_cms_size', value: '6% / 8% / 10% / 12% / 14% / 16% / 18% / 20%' },
+                                { stat: 'stage3.stats.artifact_phys', value: '100 / 200 / 300 / 400 / 500 / 600' },
+                                { stat: 'stage3.stats.artifact_mag', value: '100 / 200 / 300 / 400 / 500 / 600' },
+                                { stat: 'stage3.stats.artifact_cdmg', value: '1% - 5%' },
+                                { stat: 'stage3.stats.artifact_bdmg', value: '1% - 15%', goodStat: true },
+                                { stat: 'stage3.stats.artifact_adapt', value: '1% - 3%' },
+                                { stat: 'stage3.stats.artifact_aspd', value: '1% - 8%' },
+                                { stat: 'stage3.stats.artifact_mspd', value: '1% - 12%' },
+                                { stat: 'stage3.stats.artifact_ma_exp', value: '10% / 12% / 14% / 16% / 18% / 20% / 22% / 24% / 26% / 28% / 30%' }
                             ]
                         }
                     },
@@ -1523,9 +1520,9 @@ export const data = {
                         },
                         table: {
                             titleKey: 'stage3.table_headers.arti_equip_headers.spiritstoneassembly',
-                            labelColumnKey: 'stat',
                             columns: [
-                                { key: 'stat',    labelKey: 'stage3.table_headers.arti_equip_headers.piece' },
+                                { key: 'piece',    labelKey: 'stage3.table_headers.arti_equip_headers.piece' },
+                                { key: 'stat',   labelKey: 'Stat' },
                                 { key: 'value',   labelKey: 'Value' }
                             ],
                             rowHeaders: [
@@ -1535,26 +1532,26 @@ export const data = {
                                 { rowKey: 'ring', labelKey: 'stage3.table_headers.arti_equip_headers.ring', rowspan: 6 }
                             ],
                             rows: [
-                                { labelKey: 'stage3.stats.artifact_ascdr', value: '0.5% / 1% / 1.5% / 2% / 2.5% / 3% / 3.5% / 4% / 4.5% / 5%', goodStat: true },
-                                { labelKey: 'stage3.stats.artifact_smpcost', value: '0.5% / 1% / 1.5% / 2% / 2.5% / 3% / 3.5% / 4% / 4.5% / 5%' },
-                                { labelKey: 'stage3.stats.artifact_aspd', value: '3.5% / 4% / 4.5% / 5% / 5.5% / 6% / 6.5% / 7% / 7.5% / 8%' },
-                                { labelKey: 'stage3.stats.artifact_maxi', value: '3.5% / 4% / 4.5% / 5% / 5.5% / 6% / 6.5% / 7% / 7.5% / 8%' },
-                                { labelKey: 'stage3.stats.artifact_crit', value: '3.5% / 4% / 4.5% / 5% / 5.5% / 6% / 6.5% / 7% / 7.5% / 8%' },
-                                { labelKey: 'stage3.stats.artifact_maxhp', value: '3.5% / 4% / 4.5% / 5% / 5.5% / 6% / 6.5% / 7% / 7.5% / 8%' },
-                                { labelKey: 'stage3.stats.dmg_red', value: '3.5% / 4% / 4.5% / 5% / 5.5% / 6% / 6.5% / 7% / 7.5% / 8%', goodStat: true },
-                                { labelKey: 'stage3.stats.artifact_phys_mag_def', value: '3.5% / 4% / 4.5% / 5% / 5.5% / 6% / 6.5% / 7% / 7.5% / 8%' },
-                                { labelKey: 'stage3.stats.artifact_dfb', value: '3.5% / 4% / 4.5% / 5% / 5.5% / 6% / 6.5% / 7% / 7.5% / 8%', hidden: true },
-                                { labelKey: 'stage3.stats.artifact_elementres', value: '5 / 10 / 15 / 20 / 25 / 30 / 35 / 40 / 45 / 50' },
-                                { labelKey: 'stage3.stats.artifact_cmd_act_sd', value: '0.5% / 1% / 1.5% / 2% / 2.5% / 3% / 3.5% / 4% / 4.5% / 5%' },
-                                { labelKey: 'stage3.stats.artifact_tsd', value: '0.5% / 1% / 1.5% / 2% / 2.5% / 3% / 3.5% / 4% / 4.5% / 5%' },
-                                { labelKey: 'stage3.stats.artifact_ssd', value: '0.5% / 1% / 1.5% / 2% / 2.5% / 3% / 3.5% / 4% / 4.5% / 5%', hidden: true },
-                                { labelKey: 'stage3.stats.artifact_bsd', value: '0.5% / 1% / 1.5% / 2% / 2.5% / 3% / 3.5% / 4% / 4.5% / 5%', goodStat: true },
-                                { labelKey: 'stage3.stats.artifact_ha_ms_sd', value: '0.5% / 1% / 1.5% / 2% / 2.5% / 3% / 3.5% / 4% / 4.5% / 5%' },
-                                { labelKey: 'stage3.stats.artifact_phys_mag_atk', value: '0.2% / 0.4% / 0.6% / 0.8% / 1% / 1.2% / 1.4% / 1.6% / 1.8% / 2%', hidden: true },
-                                { labelKey: 'stage3.stats.artifact_igndef', value: '0.2% / 0.4% / 0.6% / 0.8% / 1% / 1.2% / 1.4% / 1.6% / 1.8% / 2%', hidden: true },
-                                { labelKey: 'stage3.stats.artifact_cdmg', value: '0.2% / 0.4% / 0.6% / 0.8% / 1% / 1.2% / 1.4% / 1.6% / 1.8% / 2%' },
-                                { labelKey: 'stage3.stats.artifact_asd', value: '0.2% / 0.4% / 0.6% / 0.8% / 1% / 1.2% / 1.4% / 1.6% / 1.8% / 2%' },
-                                { labelKey: 'stage3.stats.artifact_pola', value: '0.2% / 0.4% / 0.6% / 0.8% / 1% / 1.2% / 1.4% / 1.6% / 1.8% / 2%', goodStat: true }
+                                { stat: 'stage3.stats.artifact_ascdr', value: '0.5% / 1% / 1.5% / 2% / 2.5% / 3% / 3.5% / 4% / 4.5% / 5%', goodStat: true },
+                                { stat: 'stage3.stats.artifact_smpcost', value: '0.5% / 1% / 1.5% / 2% / 2.5% / 3% / 3.5% / 4% / 4.5% / 5%' },
+                                { stat: 'stage3.stats.artifact_aspd', value: '3.5% / 4% / 4.5% / 5% / 5.5% / 6% / 6.5% / 7% / 7.5% / 8%' },
+                                { stat: 'stage3.stats.artifact_maxi', value: '3.5% / 4% / 4.5% / 5% / 5.5% / 6% / 6.5% / 7% / 7.5% / 8%' },
+                                { stat: 'stage3.stats.artifact_crit', value: '3.5% / 4% / 4.5% / 5% / 5.5% / 6% / 6.5% / 7% / 7.5% / 8%' },
+                                { stat: 'stage3.stats.artifact_maxhp', value: '3.5% / 4% / 4.5% / 5% / 5.5% / 6% / 6.5% / 7% / 7.5% / 8%' },
+                                { stat: 'stage3.stats.dmg_red', value: '3.5% / 4% / 4.5% / 5% / 5.5% / 6% / 6.5% / 7% / 7.5% / 8%' },
+                                { stat: 'stage3.stats.artifact_phys_mag_def', value: '3.5% / 4% / 4.5% / 5% / 5.5% / 6% / 6.5% / 7% / 7.5% / 8%' },
+                                { stat: 'stage3.stats.artifact_dfb', value: '3.5% / 4% / 4.5% / 5% / 5.5% / 6% / 6.5% / 7% / 7.5% / 8%', hidden: true },
+                                { stat: 'stage3.stats.artifact_elementres', value: '5 / 10 / 15 / 20 / 25 / 30 / 35 / 40 / 45 / 50' },
+                                { stat: 'stage3.stats.artifact_cmd_act_sd', value: '0.5% / 1% / 1.5% / 2% / 2.5% / 3% / 3.5% / 4% / 4.5% / 5%' },
+                                { stat: 'stage3.stats.artifact_tsd', value: '0.5% / 1% / 1.5% / 2% / 2.5% / 3% / 3.5% / 4% / 4.5% / 5%' },
+                                { stat: 'stage3.stats.artifact_ssd', value: '0.5% / 1% / 1.5% / 2% / 2.5% / 3% / 3.5% / 4% / 4.5% / 5%', hidden: true },
+                                { stat: 'stage3.stats.artifact_bsd', value: '0.5% / 1% / 1.5% / 2% / 2.5% / 3% / 3.5% / 4% / 4.5% / 5%', goodStat: true },
+                                { stat: 'stage3.stats.artifact_ha_ms_sd', value: '0.5% / 1% / 1.5% / 2% / 2.5% / 3% / 3.5% / 4% / 4.5% / 5%' },
+                                { stat: 'stage3.stats.artifact_phys_mag_atk', value: '0.2% / 0.4% / 0.6% / 0.8% / 1% / 1.2% / 1.4% / 1.6% / 1.8% / 2%', hidden: true },
+                                { stat: 'stage3.stats.artifact_igndef', value: '0.2% / 0.4% / 0.6% / 0.8% / 1% / 1.2% / 1.4% / 1.6% / 1.8% / 2%', hidden: true },
+                                { stat: 'stage3.stats.artifact_cdmg', value: '0.2% / 0.4% / 0.6% / 0.8% / 1% / 1.2% / 1.4% / 1.6% / 1.8% / 2%' },
+                                { stat: 'stage3.stats.artifact_asd', value: '0.2% / 0.4% / 0.6% / 0.8% / 1% / 1.2% / 1.4% / 1.6% / 1.8% / 2%' },
+                                { stat: 'stage3.stats.artifact_pola', value: '0.2% / 0.4% / 0.6% / 0.8% / 1% / 1.2% / 1.4% / 1.6% / 1.8% / 2%', goodStat: true }
                             ]
                         }
                     },
@@ -9813,7 +9810,7 @@ export const data = {
                         rows: [
                             { stage: '1>2',    hyperED: '10,000,000\n20,000,000 (Hyper Cartridge)', hyperPoints: '100\n200 (Hyper Cartridge)'},
                             { stage: '2>3',    hyperED: '25,000,000\n50,000,000 (Hyper Cartridge)', hyperPoints: '300\n600 (Hyper Cartridge)'},
-                            { stage: '3>4',    hyperED: '65,000,000\n130,000,000 (Hyper Cartridge)', hyperPoints: '5,000\n1,000 (Hyper Cartridge)'},
+                            { stage: '3>4',    hyperED: '65,000,000\n130,000,000 (Hyper Cartridge)', hyperPoints: '500\n1,000 (Hyper Cartridge)'},
                             { stage: '4>5',    hyperED: '200,000,000\n400,000,000 (Hyper Cartridge)', hyperPoints: '700\n1,400 (Hyper Cartridge)'},
                             { stage: '5>MAX',  hyperED: '450,000,000\n900,000,000 (Hyper Cartridge)', hyperPoints: '1,100\n2,200 (Hyper Cartridge)'}
                         ]

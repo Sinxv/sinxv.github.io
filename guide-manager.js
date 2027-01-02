@@ -635,6 +635,65 @@ function createCellLines(lines) {
     return lines.map(line => createElement('div', {}, [line]));
 }
 
+function appendCollapsibleTableTitle(wrapper, titleText) {
+    const heading = createElement('div', { class: 'collapsible-table-heading' }, []);
+    const title = createElement('h2', { class: 'table-section-title' }, [titleText]);
+    const toggle = createElement('button', {
+        class: 'table-collapse-toggle',
+        type: 'button',
+        'aria-expanded': 'true',
+        'aria-label': `Collapse table: ${titleText}`
+    }, ['−']);
+    toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        toggle.setAttribute('aria-label', `${expanded ? 'Expand' : 'Collapse'} table: ${titleText}`);
+        toggle.textContent = expanded ? '+' : '−';
+        wrapper.classList.toggle('is-collapsed', expanded);
+    });
+    heading.append(title, toggle);
+    wrapper.appendChild(heading);
+}
+
+function appendClassicCollapsibleTableTitle(table, titleText, columnCount) {
+    const titleCell = createElement('th', {
+        class: 'table-title-collapser',
+        colspan: String(columnCount),
+        role: 'button',
+        tabindex: '0',
+        'aria-label': `Collapse table: ${titleText}`
+    }, [titleText]);
+    const titleRow = createElement('tr', {}, [titleCell]);
+    const expanded = table.dataset.important === 'true';
+    titleCell.dataset.collapseReady = 'true';
+    titleCell.setAttribute('aria-expanded', String(expanded));
+    titleCell.classList.toggle('collapsed', !expanded);
+    table.appendChild(titleRow);
+
+    const setExpanded = nextExpanded => {
+        titleCell.setAttribute('aria-expanded', String(nextExpanded));
+        titleCell.setAttribute('aria-label', `${nextExpanded ? 'Collapse' : 'Expand'} table: ${titleText}`);
+        titleCell.classList.toggle('collapsed', !nextExpanded);
+        Array.from(table.rows).slice(1).forEach(row => {
+            row.style.display = nextExpanded ? '' : 'none';
+        });
+        if (nextExpanded) window.updateTableVisibility?.(table.parentElement);
+    };
+    const toggle = () => setExpanded(titleCell.getAttribute('aria-expanded') !== 'true');
+    titleCell.addEventListener('click', toggle);
+    titleCell.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        toggle();
+    });
+
+    if (!expanded) {
+        Array.from(table.rows).slice(1).forEach(row => {
+            row.style.display = 'none';
+        });
+    }
+}
+
 function renderRowGroupsTable(tableSpec) {
     const wrapper = createElement('div', { class: 'collapsible-table' }, []);
     const dataset = { brief: 'true' };
@@ -647,13 +706,9 @@ function renderRowGroupsTable(tableSpec) {
         dataset: dataset
     }, []);
     table.classList.add('rowgroups-table');
-    const totalCols = tableSpec.columns ? tableSpec.columns.length : 4;
-
     if (tableSpec.titleKey || tableSpec.title) {
         const titleText = tableSpec.titleKey ? getTranslation(tableSpec.titleKey) : getLocalizedValue(tableSpec.title, tableSpec);
-        table.appendChild(createElement('tr', {}, [
-            createElement('th', { class: 'table-title-collapser', colspan: String(totalCols) }, [titleText])
-        ]));
+        appendClassicCollapsibleTableTitle(table, titleText, tableSpec.columns?.length || 4);
     }
 
     if (Array.isArray(tableSpec.columns)) {
@@ -919,23 +974,31 @@ function renderTableFromSpec(tableSpec) {
 
     if (tableSpec.titleKey || tableSpec.title) {
         const titleText = tableSpec.titleKey ? getTranslation(tableSpec.titleKey) : getLocalizedValue(tableSpec.title, tableSpec);
-        table.appendChild(createElement('tr', {}, [
-            createElement('th', { class: 'table-title-collapser', colspan: String(tableSpec.columns.length) }, [titleText])
-        ]));
+        appendClassicCollapsibleTableTitle(table, titleText, tableSpec.columns.length);
     }
 
+    const hasRowHeaders = Array.isArray(tableSpec.rowHeaders) && tableSpec.rowHeaders.length > 0;
+
     if (tableSpec.headerRow !== false) {
-        table.appendChild(createElement('tr', {}, tableSpec.columns.map(col =>
+        const headerCells = tableSpec.columns.map(col =>
             createElement('th', {}, [resolveHeaderLabel(col)])
-        )));
+        );
+        table.appendChild(createElement('tr', {}, headerCells));
     }
 
         const labelColKey = tableSpec.labelColumnKey || tableSpec.columns[0].key;
     const valueCols = tableSpec.columns.filter(col => col.key !== labelColKey);
 
-    function renderRow(row, includeLabel) {
+    function renderRow(row, includeLabel, rowHeader = null) {
         const cells = [];
+        if (rowHeader) {
+            cells.push(createElement('th', { rowspan: String(rowHeader.rowspan) }, [rowHeader.label]));
+        }
         tableSpec.columns.forEach(col => {
+            // Row headers use the label column's space rather than adding a
+            // separate column before the table's configured columns.
+            if (hasRowHeaders && col.key === labelColKey) return;
+
             let raw = row.cells ? row.cells[col.key] : row[col.key];
             if (raw === undefined && col.key === labelColKey) {
                 raw = row.labelKey ? getTranslation(row.labelKey) : row.label;
@@ -990,16 +1053,47 @@ function renderTableFromSpec(tableSpec) {
     }
 
     if (Array.isArray(tableSpec.rowHeaders) && tableSpec.rowHeaders.length) {
-        let cursor = 0;
+        const hasRowContent = row => tableSpec.columns.some(col => {
+            if (row[`${col.key}Hidden`] === true) return false;
+            let raw = row.cells ? row.cells[col.key] : row[col.key];
+            if (raw === undefined && col.key === labelColKey) {
+                raw = row.labelKey ? getTranslation(row.labelKey) : row.label;
+            }
+            return raw !== undefined && raw !== null && String(raw).trim() !== '';
+        });
+        const rowHeadersByIndex = new Map();
+        let rowIndex = 0;
+
         tableSpec.rowHeaders.forEach(group => {
             const label = group.labelKey ? getTranslation(group.labelKey) : getLocalizedValue(group.label, group);
-            table.appendChild(createElement('tr', {}, [
-                createElement('th', { rowspan: String(group.rowspan || 1) }, [label])
-            ]));
+            const requestedRows = Math.max(Number(group.rowspan) || 1, 1);
+            let assignedRows = 0;
+            let segmentStart = null;
+            let segmentLength = 0;
 
-            const dataCount = Math.max((group.rowspan || 1) - 1, 0);
-            tableSpec.rows.slice(cursor, cursor + dataCount).forEach(row => renderRow(row, false));
-            cursor += dataCount;
+            while (rowIndex < tableSpec.rows.length && assignedRows < requestedRows) {
+                const index = rowIndex++;
+                if (!hasRowContent(tableSpec.rows[index])) {
+                    if (segmentStart !== null) {
+                        rowHeadersByIndex.set(segmentStart, { label, rowspan: segmentLength });
+                        segmentStart = null;
+                        segmentLength = 0;
+                    }
+                    continue;
+                }
+
+                if (segmentStart === null) segmentStart = index;
+                segmentLength++;
+                assignedRows++;
+            }
+
+            if (segmentStart !== null) {
+                rowHeadersByIndex.set(segmentStart, { label, rowspan: segmentLength });
+            }
+        });
+
+        tableSpec.rows.forEach((row, index) => {
+            renderRow(row, false, rowHeadersByIndex.get(index) || null);
         });
     } else {
         tableSpec.rows.forEach(row => renderRow(row, true));
@@ -1014,7 +1108,7 @@ function renderTabbedTable(tableSpec) {
 
     if (tableSpec.titleKey || tableSpec.title) {
         const titleText = tableSpec.titleKey ? getTranslation(tableSpec.titleKey) : getLocalizedValue(tableSpec.title, tableSpec);
-        wrapper.appendChild(createElement('h2', { class: 'table-section-title' }, [titleText]));
+        appendCollapsibleTableTitle(wrapper, titleText);
     }
 
     // Tab navigation
@@ -1045,18 +1139,19 @@ function renderTabbedTable(tableSpec) {
         }
         const table = createElement('table', {
             id: tableSpec.id || 'gridtable',
-            class: 'stat-table',
-            dataset: tableDataset
+            class: 'stat-table tabbed-stat-table',
+            dataset: { ...tableDataset, hasHeader: tab.headerRow !== false ? 'true' : 'false' }
         }, []);
+        const headerLabels = tab.columns.map(resolveHeaderLabel);
 
         if (tab.headerRow !== false) {
-            table.appendChild(createElement('tr', {}, tab.columns.map(col =>
-                createElement('th', {}, [resolveHeaderLabel(col)])
+            table.appendChild(createElement('tr', { class: 'tabbed-stat-table-header' }, tab.columns.map((col, columnIndex) =>
+                createElement('th', { scope: 'col' }, [headerLabels[columnIndex]])
             )));
         }
 
         tab.rows.forEach(row => {
-            const cells = tab.columns.map(col => {
+            const cells = tab.columns.map((col, columnIndex) => {
                 const raw = row[col.key];
                 let content = [];
                 if (raw !== undefined && raw !== null) {
@@ -1065,13 +1160,16 @@ function renderTabbedTable(tableSpec) {
                         ? lines.map(line => createElement('div', {}, [line]))
                         : [String(raw)];
                 }
-                return createElement('td', {}, content);
+                return createElement('td', { dataset: { label: headerLabels[columnIndex] } }, content);
             });
 
             table.appendChild(createElement('tr', {}, cells));
         });
 
         tableContainer.appendChild(table);
+        if (window.updateTableVisibility) {
+            window.updateTableVisibility(tableContainer);
+        }
     }
 
     // Create tab buttons
@@ -1326,6 +1424,13 @@ function handleEscapeKey(event) {
     }
 
     if (event.key === 'Escape') {
+        const openToc = document.querySelector('.guide-raid-toc.is-open');
+        if (openToc) {
+            closeRaidGuideTableOfContents(openToc);
+            openToc.closest('.guide-modal')?.querySelector('.guide-raid-toc-toggle')?.focus();
+            return;
+        }
+
         const lightbox = document.getElementById('image-lightbox-overlay');
         if (lightbox) {
             closeImageLightbox();
@@ -1685,7 +1790,53 @@ function createGuideModal(entry) {
     overlay.appendChild(modal);
     if (isRaidGuide) {
         const toc = createRaidGuideTableOfContents(entry);
-        if (toc) overlay.appendChild(toc);
+        if (toc) {
+            const tocBackdrop = createElement('button', {
+                type: 'button',
+                class: 'guide-raid-toc-backdrop',
+                'aria-label': 'Close guide contents'
+            }, []);
+            overlay.appendChild(toc);
+            overlay.appendChild(tocBackdrop);
+            const tocToggle = createElement('button', {
+                type: 'button',
+                class: 'guide-raid-toc-toggle',
+                'aria-label': 'Open guide contents',
+                'aria-expanded': 'false',
+                'aria-controls': 'guide-raid-toc'
+            }, [
+                createElement('span', { 'aria-hidden': 'true' }, ['›']),
+                createElement('span', { class: 'guide-raid-toc-toggle-label' }, ['Contents'])
+            ]);
+            const setTocOpen = isOpen => {
+                toc.classList.toggle('is-open', isOpen);
+                tocBackdrop.classList.toggle('is-open', isOpen);
+                tocToggle.setAttribute('aria-expanded', String(isOpen));
+            };
+            tocToggle.addEventListener('click', () => {
+                setTocOpen(!toc.classList.contains('is-open'));
+            });
+            tocBackdrop.addEventListener('click', () => setTocOpen(false));
+            modal.appendChild(tocToggle);
+
+            let touchStart = null;
+            modal.addEventListener('touchstart', event => {
+                const touch = event.changedTouches[0];
+                if (touch.clientX <= 56) {
+                    touchStart = { x: touch.clientX, y: touch.clientY };
+                }
+            }, { passive: true });
+            modal.addEventListener('touchend', event => {
+                if (!touchStart) return;
+                const touch = event.changedTouches[0];
+                const deltaX = touch.clientX - touchStart.x;
+                const deltaY = Math.abs(touch.clientY - touchStart.y);
+                touchStart = null;
+                if (deltaX > 72 && deltaY < 64) {
+                    setTocOpen(true);
+                }
+            }, { passive: true });
+        }
     }
 
     // Now that the modal is in the DOM, resolve mech references
@@ -1704,7 +1855,18 @@ function createGuideModal(entry) {
 
 function createRaidGuideTableOfContents(entry) {
     if (!entry.raidKeys?.length) return null;
-    const toc = createElement('nav', { class: 'guide-raid-toc', 'aria-label': 'Guide contents' }, []);
+    const toc = createElement('nav', {
+        id: 'guide-raid-toc',
+        class: 'guide-raid-toc',
+        'aria-label': 'Guide contents'
+    }, []);
+    const closeButton = createElement('button', {
+        type: 'button',
+        class: 'guide-raid-toc-close',
+        'aria-label': 'Close guide contents'
+    }, ['×']);
+    closeButton.addEventListener('click', () => closeRaidGuideTableOfContents(toc));
+    toc.appendChild(closeButton);
     toc.appendChild(createElement('h3', {}, ['Contents']));
 
     entry.raidKeys.forEach(key => {
@@ -1714,13 +1876,15 @@ function createRaidGuideTableOfContents(entry) {
             const phaseName = getLocalizedValue(phaseData.phasenum, phaseData)
                 || getLocalizedValue(phaseData.phasebname, phaseData)
                 || `Phase ${index + 1}`;
-            const phaseLink = createElement('a', {
+            const phaseTargetId = `${entry.id}-phase-${index + 1}`;
+            const phaseLink = createElement('button', {
+                type: 'button',
                 class: 'guide-raid-toc-phase',
-                href: `#${entry.id}-phase-${index + 1}`
+                dataset: { targetId: phaseTargetId }
             }, [phaseName]);
-            phaseLink.addEventListener('click', event => {
-                event.preventDefault();
-                document.getElementById(`${entry.id}-phase-${index + 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            phaseLink.addEventListener('click', () => {
+                document.getElementById(phaseTargetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                closeRaidGuideTableOfContents(toc);
             });
             toc.appendChild(phaseLink);
 
@@ -1730,13 +1894,15 @@ function createRaidGuideTableOfContents(entry) {
                 [phaseData.forcedmechs, 'forced-mechanics', getSectionLabel('forcedmechs')]
             ].forEach(([data, suffix, label]) => {
                 if (!data) return;
-                const link = createElement('a', {
+                const targetId = `${entry.id}-phase-${index + 1}-${suffix}`;
+                const link = createElement('button', {
+                    type: 'button',
                     class: 'guide-raid-toc-subitem',
-                    href: `#${entry.id}-phase-${index + 1}-${suffix}`
+                    dataset: { targetId }
                 }, [label]);
-                link.addEventListener('click', event => {
-                    event.preventDefault();
-                    document.getElementById(`${entry.id}-phase-${index + 1}-${suffix}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                link.addEventListener('click', () => {
+                    document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    closeRaidGuideTableOfContents(toc);
                 });
                 toc.appendChild(link);
             });
@@ -1744,6 +1910,71 @@ function createRaidGuideTableOfContents(entry) {
     });
 
     return toc;
+}
+
+function closeRaidGuideTableOfContents(toc) {
+    const overlay = toc.closest('.guide-modal-overlay');
+    toc.classList.remove('is-open');
+    overlay?.querySelector('.guide-raid-toc-backdrop')?.classList.remove('is-open');
+    overlay?.querySelector('.guide-raid-toc-toggle')?.setAttribute('aria-expanded', 'false');
+}
+
+function readGuideScrollPosition(key) {
+    try {
+        const stored = localStorage.getItem(key);
+        if (stored !== null) return stored;
+    } catch (error) {
+        console.warn(`Could not read guide scroll position "${key}" from local storage.`, error);
+    }
+    const cookie = document.cookie.split('; ').find(part => part.startsWith(`${key}=`));
+    return cookie ? decodeURIComponent(cookie.slice(key.length + 1)) : null;
+}
+
+function saveGuideScrollPosition(key, position) {
+    const value = String(Math.round(position));
+    try {
+        localStorage.setItem(key, value);
+    } catch (error) {
+        console.warn(`Could not save guide scroll position "${key}" to local storage.`, error);
+    }
+    const consent = document.cookie.split('; ').find(part => part.startsWith('elhelper-cookie-consent='));
+    if (consent && decodeURIComponent(consent.slice(consent.indexOf('=') + 1)) === 'accept') {
+        document.cookie = `${key}=${encodeURIComponent(value)}; max-age=31536000; path=/; samesite=lax`;
+    }
+}
+
+function setupRaidGuideScrollPersistence(modal) {
+    if (!modal.classList.contains('is-raid-guide')) return;
+    const key = `elhelper-raid-scroll-${modal.dataset.guideId}`;
+    const scrollContent = modal.querySelector('.guide-modal-scroll');
+    if (!scrollContent) return;
+
+    let saveTimer;
+    const save = () => {
+        window.clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(() => saveGuideScrollPosition(key, scrollContent.scrollTop), 180);
+    };
+    scrollContent.addEventListener('scroll', save, { passive: true });
+    window.addEventListener('pagehide', () => {
+        window.clearTimeout(saveTimer);
+        saveGuideScrollPosition(key, scrollContent.scrollTop);
+    }, { once: true });
+
+    const restore = () => {
+        const position = Number(readGuideScrollPosition(key));
+        if (Number.isFinite(position) && position > 0) scrollContent.scrollTop = position;
+    };
+    const content = scrollContent.querySelector('.guide-content');
+    if (!content?.querySelector('.guide-loading-skeleton')) {
+        requestAnimationFrame(restore);
+        return;
+    }
+    const observer = new MutationObserver(() => {
+        if (content.querySelector('.guide-loading-skeleton')) return;
+        observer.disconnect();
+        restore();
+    });
+    observer.observe(content, { childList: true, subtree: true });
 }
 
 function createGuideLoadingSkeleton(rest = false) {
@@ -2332,6 +2563,7 @@ function openGuide(guideId, { updateHistory = true } = {}) {
 
     const overlay = createGuideModal(entry);
     document.body.appendChild(overlay);
+    setupRaidGuideScrollPersistence(overlay.querySelector('.guide-modal'));
     overlay.querySelector('.guide-modal-close')?.focus();
     
     // Apply raid color theme
