@@ -556,7 +556,7 @@ const CONTENT = {
 const REWARD = {
     ed: { key: 'ed', image: '/images/EDico.png', type: 'coin' },
     mysticEnhancement: { key: 'mysticEnhancement', image: '/images/mysticico.png', type: 'magic' },
-    mysticTransfer: { key: 'mysticTransfer', image: '/images/mysticico.png', type: 'magic' },
+    mysticTransfer: { key: 'mysticTransfer', image: '/images/transfer.png', type: 'magic' },
     imprint: { key: 'imprint', image: '/images/imprintico.png', type: 'magic' },
     faceguard: { key: 'faceguardReward', image: '/images/faceguard.webp', type: 'gear' },
     atma: { key: 'atmaStone', image: '/images/AtmaMagicStone.webp', type: 'magic' },
